@@ -8,13 +8,15 @@
 <aside><div class="tag">01 / PARCELA 40 × 30 m</div><h2 id="state" aria-live="polite"></h2>
 <div id="demo"><label>Broj spratova <b id="count"></b><input id="floors" type="range" min="2" max="11" value="7"></label><label>Pomeraj po X osi <b id="shift"></b><input id="offset" type="range" min="-10" max="10" value="0"></label></div>
 <hr><label class="row">Maksimalna kota (m)<input type="number" id="height" min="0" max="500" step=".001" value="25"></label>
-<label class="row">Obavezan odmak (m)<input type="number" id="inset" min="0" max="14.99" step="any" value="5"></label>
+<label class="row">Obavezan odmak (m)<input type="number" id="inset" min="0" max="14.99" step=".001" value="5"></label>
 <div class="metric"><div class="row">Najviša tačka <b id="topval"></b></div><small id="dz"></small></div>
 <div class="metric"><div class="row">Najmanji odmak <b id="gap"></b></div><small id="dx"></small></div>
+<div class="sides" id="sides"><span>Levo<b id="west"></b></span><span>Desno<b id="east"></b></span><span>Dole<b id="south"></b></span><span>Gore<b id="north"></b></span></div>
+<button id="repair" hidden></button>
 <div class="row"><button id="save">Izveštaj · JSON</button><small>Bez ZK dokaza</small></div></aside></section>
 PANEL
 <p class="notice">Izveštaj sadrži mere i otisak geometrije. Dokaz ne potvrđuje potpunost modela ili usklađenost sa propisima. Koristi samo nepoverljive primere. <a href="README.txt">Uputstvo</a> · <a href="https://github.com/dragan2234/proofbim">GitHub</a></p>
-<details><summary>Kako pripremiti OBJ u 3ds Maxu</summary><p>Izvezi samo objekat, bez terena, drveća i pomoćnih objekata. U modelu postavi centar parcele u (0, 0, 0), a referentno tlo na visinu 0. Ivica duž ose X je 40 m. Odaberi jedinicu i osu visine prema izvozu. Za Y-up koristi se (X, −Z, Y). Promena izbora ponovo obrađuje učitani fajl.</p><p>Podržan je tekstualni OBJ sa trouglovima ili poligonima, do 12 MB, 150.000 temena i 250.000 trouglova. Sva temena, uključujući neiskorišćena, ulaze u račun. Koordinate se ne centriraju automatski. Za velike modele prikaz uzorkuje površine.</p></details>
+<details><summary>Kako pripremiti OBJ u 3ds Maxu</summary><p>Izvezi samo objekat, bez terena, drveća i pomoćnih objekata. U modelu postavi centar parcele u (0, 0, 0), a referentno tlo na visinu 0. Ivica duž ose X je 40 m. Odaberi jedinicu i osu visine prema izvozu. Za Y-up koristi se (X, −Z, Y). Promena izbora ponovo obrađuje učitani fajl.</p><p>Podržan je tekstualni OBJ sa trouglovima ili poligonima, do 12 MB, 150.000 temena i 250.000 trouglova. U osnovi je +X desno, a +Y gore. Sva temena, uključujući neiskorišćena, ulaze u račun. Koordinate se ne centriraju automatski. Za velike modele prikaz uzorkuje površine.</p></details>
 <details><summary>Šta tačno proveravamo?</summary><p>Najveći Z se meri od nulte kote. Horizontalni uslov za svako teme je |X| ≤ 20 − odmak i |Y| ≤ 15 − odmak. Granica je dozvoljena. Negativan odmak označava izlazak sa parcele. Pošto je prostor konveksan, trougao sa sva tri temena unutra takođe ostaje unutra.</p><p>Proračun koristi brojeve sa pokretnim zarezom, uz toleranciju 0,000000001 m. Pravila su ilustrativna. Prototip ne proverava potpunost modela, izvedeno stanje, BIM semantiku ili lokalne propise. Otisak se računa nad koordinatama u metrima i indeksima trouglova, bez materijala i tekstura.</p></details></main>
 <script>
 'use strict'
@@ -50,7 +52,7 @@ function refresh(full=true){
  invalidate(full)
  for(let k of ['reset','tall','edge'])$(k).setAttribute('aria-pressed',String(source===null&&num('height')===25&&num('inset')===5&&num('floors')===(k==='tall'?9:7)&&num('offset')===(k==='edge'?6:0)))
  $('dx').textContent=$('dz').textContent=''
- $('quick').disabled=true
+ $('repair').hidden=$('sides').hidden=$('quick').disabled=true
  $('err').textContent='';report=null;$('save').disabled=true;active=null
  $('demo').hidden=source!==null
  try{
@@ -67,17 +69,39 @@ function refresh(full=true){
  let H=num('height'),D=num('inset'),z=-Infinity,d=Infinity,eps=1e-9
  let bad=V.map(([x,y,h])=>{let gap=Math.min(20-Math.abs(x),15-Math.abs(y));d=Math.min(d,gap);z=Math.max(z,h);return gap<D-eps||h>H+eps})
  let pass=!bad.some(Boolean)
- for(let [id,ok,label] of [['state',pass,pass?'✓ U granicama':'! Prekoračenje'],['topval',z<=H+eps,z.toFixed(3)+' m'],['gap',d>=D-eps,d.toFixed(3)+' m']]){
+ for(let [id,ok,label] of [['state',pass,pass?'✓ U granicama':'! Prekoračenje'],['topval',z<=H+eps,z.toLocaleString('sr-Latn')+' m'],['gap',d>=D-eps,d.toLocaleString('sr-Latn')+' m']]){
  $(id).className=ok?'ok':'bad';$(id).textContent=label}
  active={H,D,bad};report={format:'ProofBIM-local-v1',verifiedZK:false,parcel_m:[40,30],maxZ_m:H,minSetback_m:D,tolerance_m:eps,observedMaxZ_m:z,observedSetback_m:d,pass,vertices:V.length,triangles:F.length,export:source===null?'demo':[$('axis').value,num('unit')]}
  const margin=(n,yes,no)=>Math.abs(n)<1e-9?'Tačno na granici':(n>0?yes:no)+' '+Number(Math.abs(n).toFixed(3)).toLocaleString('sr-Latn')+' m'
  $('dz').textContent=margin(H-z,'Rezerva','Previsoka za')
  $('dx').textContent=margin(d-D,'Rezerva','Nedostaje još')
- $('quick').disabled=V.length>256||z>H+eps
- if(V.length>256)say('Dokaz podržava do 256 temena. Za ovaj model dostupna je lokalna provera.')
- else if(z>H+eps)say('Visina prelazi limit. Smanji broj spratova ili promeni limit.')
- else if(d<D-eps)say('Visina zadovoljava uslov, ali odmak je premali. Dokaz pokriva samo visinu.')
- else if(!model)say('Spremno za proveru · '+V.length+' temena · limit '+H+' m')
+ const margins=[Infinity,Infinity,Infinity,Infinity]
+ for(const [x,y] of V){
+  margins[0]=Math.min(margins[0],20+x);margins[1]=Math.min(margins[1],20-x)
+  margins[2]=Math.min(margins[2],15+y);margins[3]=Math.min(margins[3],15-y)
+ }
+ report.sideDistances_m=margins
+ $('sides').hidden=false
+ for(let [i,k] of ['west','east','south','north'].entries()){
+  $(k).textContent=margins[i].toLocaleString('sr-Latn',{maximumFractionDigits:3})+' m'
+  $(k).className=margins[i]+eps<D?'bad':'ok'
+ }
+ if(!pass&&source===null){
+  const n=Math.min(num('floors'),Math.floor((H-1.2+eps)/3.2))
+  const x=Math.sign(num('offset'))*Math.min(Math.abs(num('offset')),Math.floor(8-D+eps))
+  if(n>=2&&D<=7.5){
+   const changes=[]
+   if(n!==num('floors'))changes.push('spratovi '+num('floors')+' → '+n)
+   if(x!==num('offset'))changes.push('X '+num('offset')+' → '+x+' m')
+   $('repair').textContent='Primeni korekciju · '+changes.join(', ')
+   $('repair').hidden=false
+   $('repair').onclick=()=>{$('floors').value=n;$('offset').value=x;refresh()}
+  }
+ }
+ $('quick').disabled=V.length>256||!pass
+ if(V.length>256)say('Za dokaz izaberi najviše 256 temena. Dostupna je lokalna provera.')
+ else if(!pass)say('Uslovi nisu ispunjeni. Proveri crveno označene mere pre generisanja dokaza.')
+ else say('Spremno · '+V.length+' temena · kota ≤ '+H+' m · odmak ≥ '+D+' m')
  $('save').disabled=false;draw()
  }catch(e){$('err').textContent=e.message;$('state').className='bad';$('state').textContent='Nema rezultata';for(let k of ['topval','gap','name','meta'])$(k).textContent='—';g.clearRect(0,0,c.width,c.height)}
 }
@@ -146,9 +170,9 @@ $('file').onchange=async e=>{
 for(let k of ['reset','tall','edge'])$(k).onclick=()=>{
  version++;source=null;angle=.62
  for(let [field,value] of Object.entries({height:25,inset:5,floors:k==='tall'?9:7,offset:k==='edge'?6:0}))$(field).value=value
- refresh();setView('iso')
+ refresh();setView(k==='edge'?'plan':k==='tall'?'front':'iso')
 }
-for(let k of ['height','inset','floors','offset','unit','axis'])$(k).oninput=()=>{refresh(!['height','inset'].includes(k));$('generate').disabled=!model||!report}
+for(let k of ['height','inset','floors','offset','unit','axis'])$(k).oninput=()=>{refresh(!['height','inset'].includes(k));$('generate').disabled=!model||!report?.pass}
 $('save').onclick=async()=>{
  if(!report)return
  try{const current=report,bytes=new TextEncoder().encode(JSON.stringify([V,F]))

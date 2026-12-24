@@ -1,25 +1,32 @@
 <!doctype html><html lang="sr-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Verifier</title>
 <style>STYLE
 main{max-width:780px}.hero{display:block}form label{display:block}form input,main>button,form button{display:block;width:100%;margin:6px 0 14px}form button,main>button{background:#007561;color:white}output,#demoResult{display:block;font-weight:600;color:#007561}p{margin:12px 0}</style><main>HEADER
-<div class="hero"><h1>Proveri dokaz o visini</h1><p>Proveri da li su sve vezane tačke ispod zadate kote ili na njoj. Nije potreban originalni 3D model.</p></div>
-<button id="sample" type="button">Isprobaj javni dokaz za 24 m</button><p id="demoResult" role="status"></p><form><h2>Provera primljenog dokaza</h2><p>Koristi ID i limit koje si unapred dogovorio sa autorom.</p><label>Dogovoreni ID modela<input id="id" required pattern="[a-f0-9]{64}" placeholder="64 heksadecimalna znaka" autocomplete="off"></label><label>Očekivani limit u metrima<input type="number" required min="0" max="500" step=".001" value="25" id="h"></label><label>Dokaz u JSON formatu<input type="file" required id="proof" accept=".json"></label><button>Proveri dokaz</button><output role="status"></output></form>
-<p>Eksperimentalni dokaz potvrđuje samo da je za svako vezano teme Z između limita umanjenog za 1.048.575 mm i samog limita. Važi za zaokružene milimetre. Ne potvrđuje identitet autora, kompletnost modela, odmak ili usklađenost sa propisima.</p>
+<div class="hero"><h1>Proveri visinu i odmak</h1><p>Proveri da li su sve vezane tačke unutar dozvoljenog prostora na parceli 40 × 30 m. Nije potreban originalni 3D model.</p></div>
+<button id="sample" type="button">Isprobaj javni dokaz · 24 m visine i 5 m odmaka</button><p id="demoResult" role="status"></p><form><h2>Provera primljenog dokaza</h2><p>Koristi ID, limit visine i odmak koje si unapred dogovorio sa autorom.</p><label>Vrsta dokaza <select id="mode"><option value="parcel">Visina i odmak · 0.4</option><option value="legacy">Samo visina · 0.2 / 0.3</option></select></label><br><br><label>Dogovoreni ID modela<input id="id" required pattern="[a-f0-9]{64}" placeholder="64 heksadecimalna znaka" autocomplete="off"></label><label>Maksimalna kota (m)<input type="number" required min="0" max="500" step=".001" value="25" id="h"></label><label id="distance">Minimalni odmak (m)<input type="number" required min="0" max="14.99" step=".001" value="5" id="d"></label><label>Dokaz u JSON formatu<input type="file" required id="proof" accept=".json"></label><button>Proveri dokaz</button><output role="status"></output></form>
+<p>Verzija 0.4 proverava odmak sa sve četiri strane i kotu Z u intervalu od limita umanjenog za 1.048.575 mm do samog limita. Stariji dokazi potvrđuju samo kotu. Sve provere važe za vezane koordinate zaokružene na milimetar. Ne potvrđuju poreklo, potpunost modela ili usklađenost sa propisima.</p>
 </main><script>
 CORE
 const $=x=>document.querySelector(x),form=$('form'),out=$('output')
 let version=0
-form.oninput=()=>{version++;out.textContent='';$('button').disabled=false}
+form.oninput=()=>{$('#distance').hidden=$('#d').disabled=$('#mode').value==='legacy';version++;out.textContent='';$('form button').disabled=false}
 form.onsubmit=async e=>{
  e.preventDefault();const v=++version
  const file=$('#proof').files[0],id=$('#id').value,h=Math.round(Number($('#h').value)*1000)
- $('button').disabled=true;out.style.color='#173739';out.textContent='Proveravam…'
+ $('form button').disabled=true;out.style.color='#173739';out.textContent='Proveravam…'
  try{
- if(file.size>2200000)throw Error()
+ const old=$('#mode').value==='legacy',d=Math.round(Number($('#d').value)*1000)
+ if(file.size>8500000)throw Error()
  const p=JSON.parse(await file.text())
- await Proof.verify(p,id,h,(i,n)=>{if(v!==version)throw Error();out.textContent='Provera · '+i+' / '+n})
- if(v===version){out.style.color='#006958';out.textContent='✓ Dokaz važi za zadati ID i limit od '+h+' mm ('+p.C.length+' temena).'}
- }catch{if(v===version){out.style.color='#aa3717';out.textContent='Provera nije uspela. Proveri ID, limit i sadržaj dokaza.'}}
- finally{if(v===version)$('button').disabled=false}
+ const tick=(i,n)=>{if(v!==version)throw Error();out.textContent='Provera · '+i+' / '+n}
+ if(old)await Proof.legacy(p,id,h,tick)
+ else await Proof.verify(p,id,h,d,tick)
+ if(v===version){
+  out.style.color='#006958'
+  out.textContent=old?'✓ Potvrđena samo visina do '+h/1000+' m. Odmak nije proveren.':
+    '✓ Potvrđeno za zadati ID · kota ≤ '+h/1000+' m · odmak ≥ '+d/1000+' m sa sve četiri strane.'
+ }
+ }catch{if(v===version){out.style.color='#aa3717';out.textContent='Provera nije uspela. Proveri verziju, ID, oba uslova i sadržaj dokaza.'}}
+ finally{if(v===version)$('form button').disabled=false}
 }
 if(typeof location!=='undefined' && location.protocol!=='file:'){
  const sample=$('#sample'),result=$('#demoResult')
@@ -27,9 +34,9 @@ if(typeof location!=='undefined' && location.protocol!=='file:'){
   sample.disabled=true
   result.textContent='Učitavam javni primer…'
   try{
-   const [id,p]=await Promise.all([fetch('./Example-ID.txt').then(r=>r.text()),fetch('./Example-proof.json').then(r=>r.json())])
-   await Proof.verify(p,id.trim(),24000,(i,n)=>result.textContent='Provera primera · '+i+' / '+n)
-   result.textContent='✓ Javni primer je prošao proveru za 24 m. Za svoj dokaz koristi obrazac ispod.'
+   const [id,p]=await Promise.all([fetch('./Parcel-ID.txt').then(r=>r.text()),fetch('./Parcel-proof.json').then(r=>r.json())])
+   await Proof.verify(p,id.trim(),24000,5000,(i,n)=>result.textContent='Provera primera · '+i+' / '+n)
+   result.textContent='✓ Javni primer je prošao proveru za kotu do 24 m i odmak od najmanje 5 m. Za svoj dokaz koristi obrazac ispod.'
   }catch{result.textContent='Provera primera nije uspela.'}finally{sample.disabled=false}
  }
 }else{$('#sample').hidden=true}

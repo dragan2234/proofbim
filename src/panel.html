@@ -1,7 +1,7 @@
-<aside class="proof" id="zk"><div class="row"><div><div class="tag">02 / ZK DOKAZ</div><h2>Potvrdi visinu bez slanja modela</h2></div><a href="Verifier.html" target="_blank" rel="noopener">Otvori verifier ↗</a></div>
-<p>Pregledač pravi ID modela, generiše dokaz i proverava ga lokalno. Dokaz obuhvata samo visinu do 256 temena, zaokruženu na milimetar. Odmak se proverava zasebno.</p>
+<aside class="proof" id="zk"><div class="row"><div><div class="tag">02 / ZK DOKAZ</div><h2>Potvrdi visinu i odmak bez slanja modela</h2></div><a href="Verifier.html?v=04" target="_blank" rel="noopener">Otvori verifier ↗</a></div>
+<p>Pregledač pravi ID modela, generiše dokaz i proverava ga lokalno. Za svako teme proverava pet granica na parceli 40 × 30 m. Koordinate se zaokružuju na milimetar. Najviše 256 temena.</p>
 <div class="inline"><button id="quick" class="primary">Generiši i proveri dokaz</button><button id="cancel" hidden>Prekini</button><button id="download" disabled>Preuzmi dokaz</button></div>
 <progress id="progress" hidden></progress><p id="msg" role="status"></p>
-<div id="idrow" hidden><div class="inline"><input id="identity" readonly aria-label="ID modela"><button id="copy">Kopiraj ID</button></div><p>Za nezavisnu proveru primalac treba da zna ID i visinski limit iz pouzdanog izvora. Pošalji mu samo dokaz i link do verifiera.</p></div>
+<div id="idrow" hidden><div class="inline"><input id="identity" readonly aria-label="ID modela"><button id="copy">Kopiraj ID</button></div><p>Za nezavisnu proveru primalac treba da zna ID, limit visine i odmak iz pouzdanog izvora. Pošalji mu samo dokaz i link do verifiera.</p></div>
 <details><summary>Odvojeni koraci i čuvanje ID-ja</summary><p>Svaki novi ID koristi drugu slučajnu vrednost. Dogovori ID sa primaocem pre generisanja dokaza. Za kasniju obnovu sačuvaj privatne podatke uz originalni model. Nikome ih ne šalji.</p>
 <div class="inline"><button id="pin">Napravi novi ID</button><button id="generate" disabled>Generiši dokaz</button><button id="secret" disabled>Sačuvaj privatne podatke</button><label class="btn">Obnovi ID<input hidden type="file" id="restore" accept=".json"></label></div></details></aside>

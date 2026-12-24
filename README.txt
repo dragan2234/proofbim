@@ -1,54 +1,45 @@
-ProofBIM 0.3 · eksperimentalni dokaz visine
-===========================================
+ProofBIM 0.4 · Visina i odmak
 
-Raspakuj ZIP. Otvaraj lokalne HTML fajlove u savremenom Chrome-u. Svi resursi su priloženi.
-Za demonstraciju koristi samo probne ili nepoverljive modele.
+1. Isprobaj korekciju
+Otvori index.html, izaberi Preblizu ivici i pogledaj osnovu. Desno ostaje 2 m.
+Primeni korekciju pomera zgradu 3 m ulevo. Sada desno ostaje tačno 5 m.
+Izaberi Generiši i proveri dokaz. Kod primera Previsoka korekcija smanjuje broj
+spratova. Korekcije su dostupne samo za demo zgradu i ne menjaju uslove.
 
-1. PROVERA BEZ MODELA
-Otvori Verifier.html. Kopiraj ID iz Example-ID.txt (bez novog reda).
-Upiši 24 kao limit u metrima. Izaberi Example-proof.json i klikni Proveri dokaz.
-Promeni limit na 23 i ponovi. Dokaz mora biti odbijen. Svaki dokaz je za tačan
-limit, pa ga i promena na 25 čini neodgovarajućim za novu proveru.
-Primer ID-ja u paketu je demonstracija, a ne potvrda porekla.
+2. Proveri dokaz bez modela
+U Verifier.html izaberi javni primer ili ručno unesi ID iz Parcel-ID.txt,
+kotu 24 m i odmak 5 m, pa izaberi Parcel-proof.json. Ako promeniš jedan uslov,
+čak i na blaži, taj dokaz više ne odgovara zahtevu. Automatski primer je dostupan
+na sajtu. Za rad bez mreže preuzmi HTML i prateće probne fajlove.
+Za Example-ID.txt i Example-proof.json izaberi staru verziju i 24 m. Ta provera
+pokriva samo visinu. Za stari model napravi novi ID u 0.4 jer stariji privatni
+fajlovi za obnovu nisu kompatibilni.
 
-2. NAPRAVI NOVI DOKAZ
-Otvori ProofBIM-MVP.html. Učitaj Example.obj (metri, Z gore) ili svoj jednostavni
-OBJ bez okruženja. Koristi pravougaonu parcelu centriranu u (0,0,0). Izaberi
-ispravne jedinice i osu visine. Postavi kotu 24 za primer.
-U odeljku 02 napravi ID modela preko odvojenih koraka ili izaberi Generiši i proveri dokaz. ID kopiraj i dogovori sa primaocem pre provere.
-Otvori Kako sačuvati identitet modela i sačuvaj PRIVATE-opening.json samo kod sebe.
-Generiši dokaz i preuzmi ga. Primaocu prosledi samo fajl dokaza. Verifier radi
-bez OBJ-a. Ne šalji lokalni izveštaj ako ne želiš da otkriješ mere.
-Svako novo vezivanje daje novi ID. Za obnovu učitaj isti OBJ sa istim postavkama
-i izaberi Obnovi ID sa privatnim fajlom. Promena limita ne menja ID.
-Kod velikih scena eksportuj probni model malog broja poligona. Dokaz tada
-važi isključivo za taj izvoz. Nema automatskog prenosa na celu scenu.
+3. Sopstveni model
+Izvezi jednostavan OBJ iz 3ds Maxa bez terena i okruženja. Centar parcele je
+(0,0,0), X je duža osa. Izaberi jedinice i osu visine. Example.obj koristi m i Z.
+Za dokaz koristi 3–256 temena. Kod većih modela dostupna je lokalna provera.
+Ako koristiš pojednostavljen izvoz, dokaz važi samo za njega.
+U odvojenim koracima napravi ID i sačuvaj PRIVATE-opening.json samo kod sebe.
+Za obnovu ID-ja upotrebi isti model, postavke i privatni fajl. Promena pravila
+zadržava ID. Promena geometrije zahteva novi ID.
+Primalac treba nezavisno da utvrdi ID i oba uslova pre prijema dokaza.
+Pošalji mu JSON dokaza. Lokalni izveštaj otkriva mere i nije dokaz.
 
-3. GRANICE
-Lokalna provera visine i odmaka koristi decimalne koordinate. Za dokaz se Z
-zaokružuje na najbliži mm (Math.round, na pola ka +beskonačnosti). Manja
-odstupanja mogu dati drugačiji rezultat. Dokazuje se samo da su sve vezane
-Z vrednosti u intervalu [limit_mm - 1048575, limit_mm]. Nema provere odmaka
-u dokazu. Broj temena, limit i ID su javni. Lokalni SHA-256 izveštaj nije ID.
-ID je vezan za listu Pedersenovih obaveza za Z i zasoljen otisak XY i površina.
-Verifier ne proverava otvaranje tog otiska, postojanje validnog OBJ-a, jedinice,
-orijentaciju, poreklo ili potpunost objekta. Bez nezavisno prihvaćenog ID-ja
-autor može odabrati proizvoljan drugi skup tačaka. Nije za građevinske dozvole.
-Ovo je istraživački prototip bez nezavisne revizije ili formalnog dokaza
-bezbednosti. Ne koristiti kao zaštitu poverljivih ili ugovornih podataka.
+4. Granice
+Lokalna provera koristi decimalne koordinate uz toleranciju 1e-9 m. Za dokaz
+se XYZ zaokružuju na milimetar (Math.round). Svako vezano teme mora zadovoljiti
+|X| ≤ 20000 − d, |Y| ≤ 15000 − d i h − 1048575 ≤ Z ≤ h u milimetrima.
+Javni su ID, uslovi i broj temena. ID povezuje Pedersenove obaveze za XYZ sa
+zasoljenim otiskom trouglova. Verifier ne proverava otvaranje tog otiska,
+postojanje validnog OBJ-a, jedinice, orijentaciju, poreklo ili potpunost modela.
+Bez nezavisno prihvaćenog ID-ja autor može izabrati drugi skup tačaka.
+Prototip nema nezavisnu reviziju. Koristi samo nepoverljive primere.
+Ovo nije provera urbanističkih propisa i ne služi za građevinske dozvole.
 
-4. IMPLEMENTACIJA
-Za svaki Z postoji C = rG + ZH na secp256k1. H je deterministički izvedena tačka
-iz javnog domena. Za svaku od 20 binarnih cifara razlike limit - Z generiše se
-obaveza D sa težinom 2^j i Schnorr OR dokaz za 0 ili 2^j. Fiat–Shamir izazov
-uključuje domen, ID, limit, indekse, D i oba najavna elementa. Verifier proverava
-i zbir D = limit*H - C za svako teme. Vreme i veličina dokaza rastu linearno.
-Ograničenje 256 temena važi za dokaz. Geometrijski pregled podržava veće modele.
-Biblioteka @noble/secp256k1 2.2.3, MIT, Paul Miller. Originalni index.js umotan
-u lokalnu funkciju umesto ESM izvoza. https://github.com/paulmillr/noble-secp256k1/tree/2.2.3
-Biblioteka obezbeđuje operacije na krivoj. Protokol i integracija su eksperimentalni.
-
-5. RAZVOJ
-python3 build.py regeneriše oba HTML fajla iz src/.
-node tests.cjs pokreće testove u Node 24 sa simuliranim DOM-om i proverava priloženi
-par Example-ID.txt i Example-proof.json. Nije test renderovanja u pravom browseru.
+5. Razvoj
+Za pet granica koriste se bitni Schnorr OR dokazi na secp256k1. Vreme i veličina
+dokaza rastu linearno sa brojem temena. Biblioteka @noble/secp256k1 2.2.3,
+MIT, Paul Miller. Originalni index.js umotan u lokalnu funkciju umesto ESM izvoza.
+https://github.com/paulmillr/noble-secp256k1/tree/2.2.3
+python3 build.py regeneriše HTML iz src/. node tests.cjs pokreće testove u Node 24.
