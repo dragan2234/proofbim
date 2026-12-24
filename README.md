@@ -10,5 +10,5 @@ Protokol nije nezavisno pregledan. Koristi samo nepoverljive primere. Privatne p
 
 ## Razvoj
 
-Pokreni `python3 build.py` pa `node tests.cjs` (Node 24). Testovi obnavljaju primer i ID zajedno.
+Pokreni `python3 build.py` pa `node tests.cjs` (Node 24). Testovi proveravaju i priloženi primer.
 Priložena biblioteka noble-secp256k1 2.2.3 koristi [MIT licencu](src/LICENSE-noble.txt).

@@ -1,9 +1,12 @@
 from pathlib import Path
-def read(s):return Path('src/'+s).read_text()
+def read(name):
+    return Path('src',name).read_text()
 core='/*'+read('LICENSE-noble.txt')+'*/\n'+read('noble.js')+read('proof.js')
-Path('Verifier.html').write_text(read('verify.html').replace('CORE',core))
-s=Path('src/base.html').read_text()
-s=s.replace('01 / LOKALNA PROVERA · BEZ ZK DOKAZA','01 / GEOMETRIJA + 02 / ZK KOTA').replace('Preuzmi izveštaj · JSON','Lokalni izveštaj · bez dokaza').replace('<p>Model ostaje',read('panel.html')+'<p>Model ostaje').replace('Za nezavisnu proveru potreban je isti model.','Za proveru lokalnog izveštaja potreban je isti model. Odvojeni ZK dokaz ne sadrži koordinate.').replace('function refresh(){','function refresh(full=true){\n invalidate(full)').replace('$(k).oninput=refresh',"""$(k).oninput=()=>{refresh(k!=='height'&&k!=='inset');$('generate').disabled=!model||!report}""").replace('window.onresize=draw;',core+read('ui.js')+'\nwindow.onresize=draw;')
-Path('ProofBIM-MVP.html').write_text(s)
-
-Path('index.html').write_text(s)
+def render(template,link):
+    header=read('header.html').replace('LINK',link)
+    return (read(template).replace('STYLE',read('style.css')).replace('HEADER',header)
+            .replace('PANEL',read('panel.html')).replace('CORE',core).replace('UI_SCRIPT',read('ui.js')))
+Path('Verifier.html').write_text(render('verify.html','<a href="index.html">← Provera modela</a>'))
+demo=render('base.html','<a href="Verifier.html" target="_blank" rel="noopener">Proveri dokaz ↗</a>')
+for name in ['index.html','ProofBIM-MVP.html']:
+    Path(name).write_text(demo)

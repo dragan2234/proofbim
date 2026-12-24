@@ -1,10 +1,10 @@
 <!doctype html><html lang="sr-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Verifier</title>
-<style>body{background:#102e34;color:white;font:16px/1.55 system-ui;margin:6vh auto;max-width:680px;padding:22px}small{font:13px monospace;color:#81e0c2}h1{letter-spacing:-1px;margin-bottom:4px}form{padding:24px;border-radius:16px;background:#f3f6f4;color:#173739}input,button{padding:13px;border-radius:8px;font:inherit;box-sizing:border-box;width:100%;margin:6px 0 18px;border:1px solid #bdcdcb}button{background:#05725f;color:white;cursor:pointer}output{display:block;font-weight:600}p{color:#c3d7d6}button:disabled{opacity:.55}</style>
-<small>◈ ProofBIM / NEZAVISNA PROVERA</small><h1>Potvrdi maksimalnu kotu</h1>
-<p>Uzmi ID modela iz prethodno dogovorenog izvora. Limit unesi samostalno. Originalni model i privatni podaci ostaju kod autora.</p>
-<p><a style="color:#81e0c2" href="./">← Provera gabarita</a></p><button id="sample" type="button">Isprobaj javni dokaz za 24 m</button><p id="demoResult" role="status"></p><form><label>Dogovoreni ID modela<input id="id" required pattern="[a-f0-9]{64}" placeholder="64 heksadecimalna znaka" autocomplete="off"></label><label>Očekivani limit u metrima<input type="number" required min="0" max="500" step=".001" value="25" id="h"></label><label>Dokaz u JSON formatu<input type="file" required id="proof" accept=".json"></label><button>Proveri dokaz</button><output role="status"></output></form>
+<style>STYLE
+main{max-width:780px}.hero{display:block}form label{display:block}form input,main>button,form button{display:block;width:100%;margin:6px 0 14px}form button,main>button{background:#007561;color:white}output,#demoResult{display:block;font-weight:600;color:#007561}p{margin:12px 0}</style><main>HEADER
+<div class="hero"><h1>Proveri dokaz o visini</h1><p>Proveri da li su sve vezane tačke ispod zadate kote ili na njoj. Nije potreban originalni 3D model.</p></div>
+<button id="sample" type="button">Isprobaj javni dokaz za 24 m</button><p id="demoResult" role="status"></p><form><h2>Provera primljenog dokaza</h2><p>Koristi ID i limit koje si unapred dogovorio sa autorom.</p><label>Dogovoreni ID modela<input id="id" required pattern="[a-f0-9]{64}" placeholder="64 heksadecimalna znaka" autocomplete="off"></label><label>Očekivani limit u metrima<input type="number" required min="0" max="500" step=".001" value="25" id="h"></label><label>Dokaz u JSON formatu<input type="file" required id="proof" accept=".json"></label><button>Proveri dokaz</button><output role="status"></output></form>
 <p>Eksperimentalni dokaz potvrđuje samo da je za svako vezano teme Z između limita umanjenog za 1.048.575 mm i samog limita. Važi za zaokružene milimetre. Ne potvrđuje identitet autora, kompletnost modela, odmak ili usklađenost sa propisima.</p>
-<script>
+</main><script>
 CORE
 const $=x=>document.querySelector(x),form=$('form'),out=$('output')
 let version=0

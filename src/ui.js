@@ -6,7 +6,10 @@ function saveJSON(name,data){
 let model=null,artifact=null,job=0
 const say=s=>$('msg').textContent=s
 function invalidate(full=true){
- job++;artifact=null;$('download').disabled=true;$('pin').disabled=false
+ job++;artifact=null;$('progress').hidden=$('cancel').hidden=true
+ $('quick').disabled=!report||V.length>256||report.observedMaxZ_m>report.maxZ_m+1e-9
+ $('idrow').hidden=full||!model
+ $('download').disabled=true;$('pin').disabled=false
  if(full){model=null;$('identity').value='';$('secret').disabled=true}
  $('generate').disabled=!model||!report
  say(model?'ID ostaje isti. Generiši dokaz za izabranu kotu.':'Napravi ID za prikazani model.')
@@ -22,7 +25,7 @@ async function bindModel(file){
  const result=await Proof.commit(V,F,prev)
  if(id!==job)return
  if(file&&result.id!==prev.id)throw Error('Izabrani model se ne poklapa sa sačuvanim ID-jem.')
- model=result;$('identity').value=model.id;$('generate').disabled=$('secret').disabled=false
+ model=result;$('idrow').hidden=false;$('identity').value=model.id;$('generate').disabled=$('secret').disabled=false
  say('ID je spreman. Sačuvaj ga pre generisanja dokaza.')
  }catch(e){if(job===id)say(e.message)}
 }
@@ -30,18 +33,41 @@ $('identity').onclick=e=>e.target.select()
 $('pin').onclick=()=>bindModel()
 $('restore').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)bindModel(f)}
 $('secret').onclick=()=>saveJSON('PRIVATE-opening.json',{id:model.id,salt:model.salt,r:model.r.map(v=>v.toString(16).padStart(64,'0'))})
-$('generate').onclick=async()=>{
+async function generate(auto){
  invalidate(false);const id=job
  try{
  if(!report||!model)throw Error('Proveri ulaz.')
  const h=Math.round(num('height')*1000)
  if(Math.abs(h-num('height')*1000)>1e-7)throw Error('Limit mora biti u celim milimetrima.')
- $('generate').disabled=true
+ $('generate').disabled=$('quick').disabled=true
+ $('progress').max=auto?2:1;$('progress').value=0
+ $('progress').hidden=$('cancel').hidden=false
  const t=performance.now()
- const result=await Proof.prove(model,h,(i,n)=>{if(job!==id)throw Error('Prekinuto');say('Generisanje · '+i+' / '+n+' temena')})
+ const result=await Proof.prove(model,h,(i,n)=>{if(job!==id)throw Error('Prekinuto');$('progress').value=i/n;say('Generisanje · '+i+' / '+n+' temena')})
  if(job!==id)return
+ if(auto){
+  await Proof.verify(result,model.id,h,(i,n)=>{
+   if(job!==id)throw Error('Prekinuto')
+   $('progress').value=1+i/n;say('Provera · '+i+' / '+n+' temena')
+  })
+  if(job!==id)return
+ }
  artifact=result;$('download').disabled=false
- say('Dokaz generisan za '+h+' mm · '+((performance.now()-t)/1000).toFixed(1)+' s · '+Math.ceil(JSON.stringify(result).length/1024)+' KiB. Otvori Verifier.html za nezavisnu proveru.')
- }catch(e){if(job===id)say(e.message)}finally{if(job===id)$('generate').disabled=!model}
+ say((auto?'✓ Dokaz visine je prošao proveru · ':'Dokaz je generisan · ')+h/1000+' m · '+((performance.now()-t)/1000).toFixed(1)+' s · '+Math.ceil(JSON.stringify(result).length/1024)+' KiB.'+(report.pass?'':' Odmak ne zadovoljava uslov.'))
+ }catch(e){if(job===id)say(e.message)}finally{if(job===id){$('generate').disabled=!model;$('progress').hidden=$('cancel').hidden=true;$('quick').disabled=!report||V.length>256||report.observedMaxZ_m>report.maxZ_m+1e-9}}
 }
 $('download').onclick=()=>saveJSON('ProofBIM-'+model.id.slice(0,8)+'.json',artifact)
+$('generate').onclick=()=>generate(false)
+$('quick').onclick=async()=>{
+ if(!model){
+  const expected=job+1
+  await bindModel()
+  if(job!==expected||!model)return
+ }
+ await generate(true)
+}
+$('cancel').onclick=()=>{invalidate(false);say('Postupak prekinut.')}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(model.id);$('copy').textContent='Kopirano ✓';setTimeout(()=>$('copy').textContent='Kopiraj ID',1500)}
+ catch{$('identity').select();say('ID je označen. Kopiraj ga ručno.')}
+}

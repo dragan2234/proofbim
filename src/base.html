@@ -1,17 +1,19 @@
-<!doctype html><html lang="sr-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM • Provera gabarita</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#eff2ef;color:#152f31;font:15px system-ui}main{max-width:1200px;margin:auto;padding:22px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid #cbd5d3}strong{font-size:22px;letter-spacing:-1px}strong span{color:#13816f}small,.tag{font:12px monospace;letter-spacing:.5px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-1.4px;margin:22px 0 4px}p{line-height:1.55;margin:7px 0 16px;color:#475f60}section{display:grid;grid-template-columns:1fr 330px;gap:16px}article,aside{border-radius:16px;overflow:hidden;min-width:0}article{background:#102e34;color:white;display:flex;flex-direction:column}aside,details{background:white;padding:20px;border:1px solid #d5dedc}canvas{width:100%;height:420px;touch-action:none;cursor:grab}nav,footer{padding:16px 20px}nav{border-bottom:1px solid #2d4b50}footer{color:#bcdbda;font-size:13px;margin-top:auto}button,.btn,select,input{border:1px solid #c9d6d5;border-radius:8px;padding:10px;font:inherit;background:white;color:inherit}button,.btn,select,summary{cursor:pointer}.btn,#save{background:#087765;color:white;border:none;font-weight:600}nav button{background:#20434a;border:none;font-size:13px}button:hover,.btn:hover{filter:brightness(1.12)}label{display:block;font-size:14px}input[type=number]{width:84px}input[type=range]{width:100%;accent-color:#087765}aside .row{margin:12px 0}aside h2{margin:0;font-size:20px}hr{border:none;border-top:1px solid #d9e0e0;margin:18px 0}.ok,.bad{color:#006956;background:#def6eb;padding:9px;border-radius:7px;font-weight:600}.bad{color:#982811;background:#ffe1d9}#save{width:100%;margin-top:10px}#err{color:#a3321a}details{margin-top:14px;border-radius:12px}summary{font-weight:600}#name{overflow-wrap:anywhere}select{font-size:13px;padding:7px}#meta{color:#accdca}button:disabled{opacity:.5}@media(max-width:800px){section{grid-template-columns:1fr}main{padding:12px}canvas{height:330px}}
-</style><main><header><strong>◈ Proof<span>BIM</span></strong><small>01 / LOKALNA PROVERA · BEZ ZK DOKAZA</small><a href="Verifier.html" style="color:#087765;font-weight:bold" target="_blank" rel="noopener">Proveri dokaz ↗</a></header><p>Eksperimentalna verzija · Koristi samo probne modele. <a href="Example.obj" download>Primer OBJ</a> · <a href="README.txt">Uputstvo</a> · <a href="https://github.com/dragan2234/proofbim">GitHub</a></p>
-<div class="row"><div><h1>Provera gabarita</h1><p>Da li model staje u dozvoljeni prostor?</p></div><div class="row"><label>Jedinica <select id="unit"><option value="1">m</option><option value=".01">cm</option><option value=".001">mm</option></select></label><label>Visina <select id="axis"><option>Z</option><option>Y</option></select></label><label class="btn">↑ Učitaj OBJ<input hidden type="file" id="file" accept=".obj"></label></div></div>
+<!doctype html><html lang="sr-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Provera 3D modela</title>
+<style>STYLE</style><main>HEADER
+<div class="row hero"><div><h1>Da li zgrada staje na parcelu?</h1><p>Izaberi primer ili učitaj svoj OBJ. Promeni visinu i položaj zgrade da vidiš gde prelazi granicu.</p></div>
+<details id="upload"><summary class="btn">↑ Učitaj OBJ</summary><div class="inline"><label>Jedinica <select id="unit"><option value="1">m</option><option value=".01">cm</option><option value=".001">mm</option></select></label><label>Osa visine <select id="axis"><option>Z</option><option>Y</option></select></label><input type="file" id="file" accept=".obj" aria-label="OBJ fajl"><a href="Example.obj" download>Preuzmi primer</a></div><p>Koristi probni model bez poverljivih podataka. Fajl se obrađuje u pregledaču.</p></details></div>
+<div class="controls"><button id="reset">U granicama</button><button id="tall">Previsoka</button><button id="edge">Preblizu ivici</button><a style="margin-left:auto;font-size:14px" href="#zk">ZK dokaz ↓</a></div>
 <div id="err" role="alert"></div>
-<section><article><nav class="row"><div><b id="name"></b><br><small id="meta"></small></div><button id="reset">Vrati primer</button></nav><canvas id="scene"></canvas><footer class="row"><span>↔ Prevuci za rotaciju</span><span style="color:#73e8c9">┄ Dozvoljeni prostor</span><span style="color:#ffa788">● Prekoračenje</span></footer></article>
-<aside><div class="tag">PARCELA · 40 × 30 m</div><h2 id="state" style="margin:12px 0" aria-live="polite"></h2>
-<label class="row">Najviša kota (m)<input type="number" id="height" min="0" max="500" step="any" value="25"></label>
-<label class="row">Odmak od ivice (m)<input type="number" id="inset" min="0" max="14.99" step="any" value="5"></label>
-<hr><div class="row">Najviša tačka <span id="topval"></span></div><div class="row">Najmanji odmak <span id="gap"></span></div>
-<hr><div id="demo"><label>Spratovi u primeru <b id="count"></b><input id="floors" type="range" min="2" max="11" value="7"></label><label>Pomeraj po X osi <b id="shift"></b><input id="offset" type="range" min="-10" max="10" value="0"></label></div>
-<button id="save">Preuzmi izveštaj · JSON</button></aside></section>
-<p>Model ostaje u pregledaču. Izveštaj sadrži dimenzije, rezultate i SHA-256 otisak modela. Svako može izmeniti izveštaj. Za nezavisnu proveru potreban je isti model.</p>
+<section><article><nav><div><b id="name"></b><br><small id="meta"></small></div><div class="inline"><button id="iso" aria-pressed="true">3D</button><button id="plan">Osnova</button><button id="front">Fasada</button></div></nav><canvas id="scene" aria-label="Model i dozvoljene granice gradnje"></canvas><footer><span style="color:#7ef2d0">┄ Dozvoljene granice</span><span style="color:#ffad91">● Prekoračenje</span><span class="wide">↔ Prevuci za rotaciju</span></footer></article>
+<aside><div class="tag">01 / PARCELA 40 × 30 m</div><h2 id="state" aria-live="polite"></h2>
+<div id="demo"><label>Broj spratova <b id="count"></b><input id="floors" type="range" min="2" max="11" value="7"></label><label>Pomeraj po X osi <b id="shift"></b><input id="offset" type="range" min="-10" max="10" value="0"></label></div>
+<hr><label class="row">Maksimalna kota (m)<input type="number" id="height" min="0" max="500" step=".001" value="25"></label>
+<label class="row">Obavezan odmak (m)<input type="number" id="inset" min="0" max="14.99" step="any" value="5"></label>
+<div class="metric"><div class="row">Najviša tačka <b id="topval"></b></div><small id="dz"></small></div>
+<div class="metric"><div class="row">Najmanji odmak <b id="gap"></b></div><small id="dx"></small></div>
+<div class="row"><button id="save">Izveštaj · JSON</button><small>Bez ZK dokaza</small></div></aside></section>
+PANEL
+<p class="notice">Izveštaj sadrži mere i otisak geometrije. Dokaz ne potvrđuje potpunost modela ili usklađenost sa propisima. Koristi samo nepoverljive primere. <a href="README.txt">Uputstvo</a> · <a href="https://github.com/dragan2234/proofbim">GitHub</a></p>
 <details><summary>Kako pripremiti OBJ u 3ds Maxu</summary><p>Izvezi samo objekat, bez terena, drveća i pomoćnih objekata. U modelu postavi centar parcele u (0, 0, 0), a referentno tlo na visinu 0. Ivica duž ose X je 40 m. Odaberi jedinicu i osu visine prema izvozu. Za Y-up koristi se (X, −Z, Y). Promena izbora ponovo obrađuje učitani fajl.</p><p>Podržan je tekstualni OBJ sa trouglovima ili poligonima, do 12 MB, 150.000 temena i 250.000 trouglova. Sva temena, uključujući neiskorišćena, ulaze u račun. Koordinate se ne centriraju automatski. Za velike modele prikaz uzorkuje površine.</p></details>
 <details><summary>Šta tačno proveravamo?</summary><p>Najveći Z se meri od nulte kote. Horizontalni uslov za svako teme je |X| ≤ 20 − odmak i |Y| ≤ 15 − odmak. Granica je dozvoljena. Negativan odmak označava izlazak sa parcele. Pošto je prostor konveksan, trougao sa sva tri temena unutra takođe ostaje unutra.</p><p>Proračun koristi brojeve sa pokretnim zarezom, uz toleranciju 0,000000001 m. Pravila su ilustrativna. Prototip ne proverava potpunost modela, izvedeno stanje, BIM semantiku ili lokalne propise. Otisak se računa nad koordinatama u metrima i indeksima trouglova, bez materijala i tekstura.</p></details></main>
 <script>
@@ -43,7 +45,12 @@ function parseOBJ(s,scale,axis){
  if(!f.length)throw Error('Nedostaju površine modela.')
  return [v,f]
 }
-function refresh(){
+let view='iso'
+function refresh(full=true){
+ invalidate(full)
+ for(let k of ['reset','tall','edge'])$(k).setAttribute('aria-pressed',String(source===null&&num('height')===25&&num('inset')===5&&num('floors')===(k==='tall'?9:7)&&num('offset')===(k==='edge'?6:0)))
+ $('dx').textContent=$('dz').textContent=''
+ $('quick').disabled=true
  $('err').textContent='';report=null;$('save').disabled=true;active=null
  $('demo').hidden=source!==null
  try{
@@ -51,9 +58,8 @@ function refresh(){
  else{
  V=[];F=[];let n=num('floors'),x=num('offset');title='Rezidencija Dunav · demo'
  $('count').textContent=n;$('shift').textContent=x+' m'
- for(let j=0;j<n;j++){let w=j>=5?16:24,d=j>=5?11:15
- box(x,0,j*3.2,w,d,.36);box(x,0,j*3.2+.36,w-1.4,d-1.4,2.84)
- }
+ box(x,0,0,24,15,Math.min(n,5)*3.2)
+ if(n>5)box(x,0,16,16,11,(n-5)*3.2)
  box(x,0,n*3.2,8,6,1.2)
  }
  $('name').textContent=title;$('meta').textContent=V.length+' temena / '+F.length+' trouglova'
@@ -64,6 +70,14 @@ function refresh(){
  for(let [id,ok,label] of [['state',pass,pass?'✓ U granicama':'! Prekoračenje'],['topval',z<=H+eps,z.toFixed(3)+' m'],['gap',d>=D-eps,d.toFixed(3)+' m']]){
  $(id).className=ok?'ok':'bad';$(id).textContent=label}
  active={H,D,bad};report={format:'ProofBIM-local-v1',verifiedZK:false,parcel_m:[40,30],maxZ_m:H,minSetback_m:D,tolerance_m:eps,observedMaxZ_m:z,observedSetback_m:d,pass,vertices:V.length,triangles:F.length,export:source===null?'demo':[$('axis').value,num('unit')]}
+ const margin=(n,yes,no)=>Math.abs(n)<1e-9?'Tačno na granici':(n>0?yes:no)+' '+Number(Math.abs(n).toFixed(3)).toLocaleString('sr-Latn')+' m'
+ $('dz').textContent=margin(H-z,'Rezerva','Previsoka za')
+ $('dx').textContent=margin(d-D,'Rezerva','Nedostaje još')
+ $('quick').disabled=V.length>256||z>H+eps
+ if(V.length>256)say('Dokaz podržava do 256 temena. Za ovaj model dostupna je lokalna provera.')
+ else if(z>H+eps)say('Visina prelazi limit. Smanji broj spratova ili promeni limit.')
+ else if(d<D-eps)say('Visina zadovoljava uslov, ali odmak je premali. Dokaz pokriva samo visinu.')
+ else if(!model)say('Spremno za proveru · '+V.length+' temena · limit '+H+' m')
  $('save').disabled=false;draw()
  }catch(e){$('err').textContent=e.message;$('state').className='bad';$('state').textContent='Nema rezultata';for(let k of ['topval','gap','name','meta'])$(k).textContent='—';g.clearRect(0,0,c.width,c.height)}
 }
@@ -71,8 +85,8 @@ function draw(){
  if(!active)return
  let {H,D,bad}=active,w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio,2)
  c.width=w*r;c.height=h*r;g.scale(r,r)
- let a=Math.cos(angle),b=Math.sin(angle)
- function project([x,y,z]){return [x*a-y*b,(x*b+y*a)*.48-z*.877,(x*b+y*a)*.877+z*.48]}
+ let a=view==='iso'?Math.cos(angle):1,b=view==='iso'?Math.sin(angle):0
+ function project([x,y,z]){if(view==='plan')return [x,-y,z];if(view==='front')return [x,-z,-y];return [x*a-y*b,(x*b+y*a)*.48-z*.877,(x*b+y*a)*.877+z*.48]}
  const P=V.map(project),rect=(x,y,z)=>[[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]].map(project)
  let ground=rect(20,15,0),lo=rect(20-D,15-D,0),hi=rect(20-D,15-D,H)
  let L=0,R=0,T=0,B=0
@@ -83,6 +97,31 @@ function draw(){
  for(let i=-15;i<=15;i+=5)line([project([-20,i,0]),project([20,i,0])],'#365a60')
  for(let i=-20;i<=20;i+=5)line([project([i,-15,0]),project([i,15,0])],'#365a60')
  line(lo,'#61c4ac','#21635c')
+ if(source===null){
+  const poly=(arr,color,edge=color)=>line(arr.map(project),edge,color)
+  for(let i=0;i<V.length;i+=8){
+   let [x,y,z]=V[i], [X,Y,Z]=V[i+6],roof=i===V.length-8
+   const fail=bad.slice(i,i+8).some(Boolean)
+   const side=(fx,fy,dx,dy,n,light)=>{
+    const face=(l,r,h,t,color)=>poly([[fx+l*dx,fy+l*dy,h],[fx+r*dx,fy+r*dy,h],[fx+r*dx,fy+r*dy,t],[fx+l*dx,fy+l*dy,t]],color)
+    face(0,1,z,Z,fail?'#fa9874':light?'#dae5e5':'#97b4bf')
+    if(roof)return
+    for(let f=z;f<Z-.1;f+=3.2){
+     face(0,1,f+.18,f+.38,fail?'#c35c42':'#738f9c')
+     for(let k=0;k<n;k++){
+      face((k+.12)/n,(k+.93)/n,f+.48,f+2.88,fail?'#934938':light?'#355566':'#213f51')
+      face((k+.17)/n,(k+.88)/n,f+.55,f+2.38,fail?'#d77859':light?'#77a1af':'#497384')
+      face((k+.5)/n,(k+.53)/n,f+.55,f+2.38,'#284555')
+     }
+    }
+   }
+   if(view!=='plan'){
+    if(Math.abs(a)>.001)side(x,view==='front'||a<0?y:Y,X-x,0,i?6:9,true)
+    if(Math.abs(b)>.001)side(b>0?X:x,y,0,Y-y,i?4:6,false)
+   }
+   if(view!=='front')poly(V.slice(i+4,i+8),fail?'#ffb397':'#f2f6f3','#b5c8cc')
+  }
+ }else{
  let stack=[]
  for(let i=0;i<F.length;i+=Math.ceil(F.length/18000)){
  let ids=F[i],tri=ids.map(j=>P[j]);stack.push([tri.reduce((v,t)=>v+t[2],0),tri,ids.some(j=>bad[j]),i])}
@@ -91,18 +130,25 @@ function draw(){
  for(let [,tri,fail,i] of stack){
  let color=fail?'#fc815f':source!==null?'#bbd6d9':i%24<12?'#e3f2e9':i%12<4?'#9dbbbd':i%12<6?'#426674':'#739aa4'
  line(tri,source!==null?'#80a4aa':color,color)}
+ }
  g.lineWidth=1.3;g.setLineDash([6,5])
  for(let i=0;i<4;i++)line([lo[i],hi[i],hi[(i+1)%4]],'#70edc7')
  for(let i=0;i<P.length;i++)if(bad[i]){g.fillStyle='#ff9a71';g.fillRect(P[i][0]*s-2,P[i][1]*s-2,4,4)}
 }
+function setView(k){view=k;for(let id of ['iso','plan','front'])$(id).setAttribute('aria-pressed',String(k===id));draw()}
+for(let k of ['iso','plan','front'])$(k).onclick=()=>{angle=.62;setView(k)}
 let version=0
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;let v=++version;e.target.value=''
  try{if(f.size>12e6)throw Error('Fajl je veći od 12 MB.');let str=await f.text();if(v!==version)return;source=str;title=f.name;refresh()}
  catch(err){if(v===version){source='';refresh();$('err').textContent=err.message}}
 }
-$('reset').onclick=()=>{version++;source=null;angle=.62;for(let [k,v] of Object.entries({height:25,inset:5,floors:7,offset:0}))$(k).value=v;refresh()}
-for(let k of ['height','inset','floors','offset','unit','axis'])$(k).oninput=refresh
+for(let k of ['reset','tall','edge'])$(k).onclick=()=>{
+ version++;source=null;angle=.62
+ for(let [field,value] of Object.entries({height:25,inset:5,floors:k==='tall'?9:7,offset:k==='edge'?6:0}))$(field).value=value
+ refresh();setView('iso')
+}
+for(let k of ['height','inset','floors','offset','unit','axis'])$(k).oninput=()=>{refresh(!['height','inset'].includes(k));$('generate').disabled=!model||!report}
 $('save').onclick=async()=>{
  if(!report)return
  try{const current=report,bytes=new TextEncoder().encode(JSON.stringify([V,F]))
@@ -113,6 +159,8 @@ $('save').onclick=async()=>{
  }catch{$('err').textContent='Izvoz zahteva Web Crypto. Otvori HTML direktno u Chrome-u.'}}
 let last
 c.onpointerdown=e=>{last=e.clientX;c.setPointerCapture(e.pointerId)}
-c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){angle+=(e.clientX-last)/130;last=e.clientX;draw()}}
+c.onpointermove=e=>{if(view==='iso'&&c.hasPointerCapture(e.pointerId)){angle+=(e.clientX-last)/130;last=e.clientX;draw()}}
+CORE
+UI_SCRIPT
 window.onresize=draw;refresh()
 </script></html>

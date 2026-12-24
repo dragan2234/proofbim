@@ -1,4 +1,4 @@
-ProofBIM 0.2 · eksperimentalni dokaz visine
+ProofBIM 0.3 · eksperimentalni dokaz visine
 ===========================================
 
 Raspakuj ZIP. Otvaraj lokalne HTML fajlove u savremenom Chrome-u. Svi resursi su priloženi.
@@ -15,7 +15,7 @@ Primer ID-ja u paketu je demonstracija, a ne potvrda porekla.
 Otvori ProofBIM-MVP.html. Učitaj Example.obj (metri, Z gore) ili svoj jednostavni
 OBJ bez okruženja. Koristi pravougaonu parcelu centriranu u (0,0,0). Izaberi
 ispravne jedinice i osu visine. Postavi kotu 24 za primer.
-U odeljku 02 napravi ID modela. ID kopiraj i dogovori sa primaocem pre provere.
+U odeljku 02 napravi ID modela preko odvojenih koraka ili izaberi Generiši i proveri dokaz. ID kopiraj i dogovori sa primaocem pre provere.
 Otvori Kako sačuvati identitet modela i sačuvaj PRIVATE-opening.json samo kod sebe.
 Generiši dokaz i preuzmi ga. Primaocu prosledi samo fajl dokaza. Verifier radi
 bez OBJ-a. Ne šalji lokalni izveštaj ako ne želiš da otkriješ mere.
@@ -50,5 +50,5 @@ Biblioteka obezbeđuje operacije na krivoj. Protokol i integracija su eksperimen
 
 5. RAZVOJ
 python3 build.py regeneriše oba HTML fajla iz src/.
-node tests.cjs pokreće testove u Node 24 sa simuliranim DOM-om i ponovo generiše
+node tests.cjs pokreće testove u Node 24 sa simuliranim DOM-om i proverava priloženi
 par Example-ID.txt i Example-proof.json. Nije test renderovanja u pravom browseru.

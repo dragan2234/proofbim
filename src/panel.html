@@ -1,9 +1,7 @@
-<aside style="margin:15px 0;border:1px solid #a6cabe">
-<div class="tag">02 / EKSPERIMENTALNI ZK DOKAZ · DO 256 TEMENA</div>
-<h2>Potvrda maksimalne kote</h2>
-<p>Prvo napravi ID i pošalji ga primaocu odvojenim kanalom. Zatim generiši dokaz. Dokaz pokriva samo Z koordinate zaokružene na milimetar. Odmak se proverava samo lokalno.</p>
-<div class="row" style="justify-content:flex-start"><button id="pin">1 · Napravi ID modela</button><button id="generate" class="btn" disabled>2 · Generiši dokaz</button><button id="download" disabled>3 · Preuzmi dokaz</button></div>
-<input style="width:100%;font:14px monospace" id="identity" readonly placeholder="ID modela · klikni za označavanje" aria-label="ID modela">
-<p id="msg" role="status">Za brzi test učitaj primer iz paketa ili koristi prikazanu zgradu.</p>
-<details><summary>Kako sačuvati identitet modela</summary><p>ID je nasumičan pri svakom novom vezivanju modela. Sačuvaj privatni ključ veze uz originalni OBJ. Možeš ga učitati da obnoviš isti ID uz isti model. Nemoj ga slati primaocu. Promena limita ne menja ID.</p>
-<button id="secret" disabled>Sačuvaj privatne podatke</button> <label class="btn" style="display:inline-block">Obnovi ID<input hidden type="file" id="restore"></label></details></aside>
+<aside class="proof" id="zk"><div class="row"><div><div class="tag">02 / ZK DOKAZ</div><h2>Potvrdi visinu bez slanja modela</h2></div><a href="Verifier.html" target="_blank" rel="noopener">Otvori verifier ↗</a></div>
+<p>Pregledač pravi ID modela, generiše dokaz i proverava ga lokalno. Dokaz obuhvata samo visinu do 256 temena, zaokruženu na milimetar. Odmak se proverava zasebno.</p>
+<div class="inline"><button id="quick" class="primary">Generiši i proveri dokaz</button><button id="cancel" hidden>Prekini</button><button id="download" disabled>Preuzmi dokaz</button></div>
+<progress id="progress" hidden></progress><p id="msg" role="status"></p>
+<div id="idrow" hidden><div class="inline"><input id="identity" readonly aria-label="ID modela"><button id="copy">Kopiraj ID</button></div><p>Za nezavisnu proveru primalac treba da zna ID i visinski limit iz pouzdanog izvora. Pošalji mu samo dokaz i link do verifiera.</p></div>
+<details><summary>Odvojeni koraci i čuvanje ID-ja</summary><p>Svaki novi ID koristi drugu slučajnu vrednost. Dogovori ID sa primaocem pre generisanja dokaza. Za kasniju obnovu sačuvaj privatne podatke uz originalni model. Nikome ih ne šalji.</p>
+<div class="inline"><button id="pin">Napravi novi ID</button><button id="generate" disabled>Generiši dokaz</button><button id="secret" disabled>Sačuvaj privatne podatke</button><label class="btn">Obnovi ID<input hidden type="file" id="restore" accept=".json"></label></div></details></aside>

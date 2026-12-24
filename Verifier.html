@@ -1,10 +1,37 @@
 <!doctype html><html lang="sr-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Verifier</title>
-<style>body{background:#102e34;color:white;font:16px/1.55 system-ui;margin:6vh auto;max-width:680px;padding:22px}small{font:13px monospace;color:#81e0c2}h1{letter-spacing:-1px;margin-bottom:4px}form{padding:24px;border-radius:16px;background:#f3f6f4;color:#173739}input,button{padding:13px;border-radius:8px;font:inherit;box-sizing:border-box;width:100%;margin:6px 0 18px;border:1px solid #bdcdcb}button{background:#05725f;color:white;cursor:pointer}output{display:block;font-weight:600}p{color:#c3d7d6}button:disabled{opacity:.55}</style>
-<small>◈ ProofBIM / NEZAVISNA PROVERA</small><h1>Potvrdi maksimalnu kotu</h1>
-<p>Uzmi ID modela iz prethodno dogovorenog izvora. Limit unesi samostalno. Originalni model i privatni podaci ostaju kod autora.</p>
-<p><a style="color:#81e0c2" href="./">← Provera gabarita</a></p><button id="sample" type="button">Isprobaj javni dokaz za 24 m</button><p id="demoResult" role="status"></p><form><label>Dogovoreni ID modela<input id="id" required pattern="[a-f0-9]{64}" placeholder="64 heksadecimalna znaka" autocomplete="off"></label><label>Očekivani limit u metrima<input type="number" required min="0" max="500" step=".001" value="25" id="h"></label><label>Dokaz u JSON formatu<input type="file" required id="proof" accept=".json"></label><button>Proveri dokaz</button><output role="status"></output></form>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#142735;font:15px/1.48 system-ui,sans-serif;--green:#007561;--line:#dae2e5}main{max-width:1190px;margin:auto;padding:0 26px 42px}
+header,.row,nav,footer,.controls,.inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,nav,footer{justify-content:space-between}header{min-height:74px;border-bottom:1px solid var(--line);padding:12px 0}
+a{color:var(--green);font-weight:600;text-underline-offset:4px}header a{text-decoration:none;font-size:14px}
+strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center}strong span{color:var(--green)}strong svg{margin-right:9px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,40px);line-height:1.16;letter-spacing:-.045em;margin-bottom:8px}h2{font-size:21px;letter-spacing:-.6px}p{color:#506270}h3{font-size:16px}
+button,.btn,input,select{color:inherit;font:inherit;border:1px solid #cbd6da;background:#fff;padding:10px 14px;border-radius:9px;max-width:100%;min-width:0}
+button,.btn,summary,select{font-size:14px;cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled),.btn:hover{border-color:#008573}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #18a78a;outline-offset:3px}
+.btn,.primary{display:inline-block;background:var(--green);border-color:var(--green);color:white}.primary:hover:not(:disabled),.btn:hover{background:#005e4f}
+.inline{gap:10px}small,.tag{font:12px/1.5 ui-monospace,monospace;letter-spacing:.035em}.tag{color:#526b74;font-weight:600;letter-spacing:.09em}label{font-size:14px}
+.hero{padding:28px 0 22px}.controls{gap:7px;margin-bottom:14px}.controls button{font-weight:500}.controls button[aria-pressed=true]{background:#173646;color:white;border-color:#173646}
+section{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(322px,1fr);gap:16px}
+article,aside,details,form{min-width:0;background:white;border:1px solid var(--line);border-radius:17px;padding:21px}
+article{padding:0;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 55% 44%,#244756,#0c202c 85%);color:white;border:none}
+nav,footer{padding:15px 18px;background:#091f2a77}nav button{background:transparent;color:#d6e0e8;border:1px solid #52707a;padding:7px 11px}nav button[aria-pressed=true]{color:#132e3c;background:#f4fbfd}
+canvas{width:100%;height:400px;touch-action:pan-y;cursor:grab;flex:auto;background-image:radial-gradient(#86b4bf33 .8px,transparent .9px);background-size:19px 19px}
+footer{color:#c2d4dc;font-size:12px;padding-block:11px}
+#name{overflow-wrap:anywhere}#meta{color:#a7c1cc}#state{margin:6px 0 14px}.ok{color:var(--green)}.bad,#err{color:#b43820}
+input[type=number]{width:84px;padding:7px 9px}input[type=range]{accent-color:var(--green);width:100%;margin:7px 0;cursor:pointer}
+aside .row{margin:9px 0}hr{border:none;border-top:1px solid var(--line);margin:15px 0}
+.metric{background:#eff6f4;padding:10px 12px;border-radius:9px;margin-top:8px}.metric:has(.bad){background:#fff1ed}.metric .row{margin:0}.metric small{letter-spacing:0;font:13px system-ui;color:#506270}
+#demo b{float:right}#save{font-size:13px;padding:7px 10px}#err:not(:empty){margin-bottom:12px}
+details{padding:15px 19px;border-radius:11px;margin-top:12px}details p{margin-top:10px}summary{font-size:15px}
+.proof{margin:16px 0}.proof .row{margin:0 0 8px}.proof .inline{margin:14px 0 8px}.proof p{font-size:14px}.proof input{flex:1;font:13px monospace}.proof progress{width:100%;accent-color:var(--green)}#msg{font-weight:600;margin:10px 0;color:#234b57}
+.notice{font-size:13px;margin-top:18px}#upload{padding:0;border:none;background:none;margin:0}#upload summary{list-style:none}#upload[open]{width:100%}#upload .inline{margin-top:12px}select{padding:8px}
+@media(max-width:800px){section{grid-template-columns:1fr}main{padding:0 14px 35px}header{min-height:60px}.hero{padding:20px 0 15px}.hero p{font-size:14px}canvas{height:clamp(260px,73vw,365px)}aside,form{padding:16px}nav,footer{padding:12px}footer{gap:6px}nav{gap:6px}nav button{padding:6px 10px}nav .inline{gap:4px}.controls{gap:5px}.controls button{padding:8px;font-size:13px}#upload summary{padding:8px 12px}.proof .primary{width:100%}input{font-size:16px}.inline{gap:7px}header .tag,.wide{display:none}}
+
+main{max-width:780px}.hero{display:block}form label{display:block}form input,main>button,form button{display:block;width:100%;margin:6px 0 14px}form button,main>button{background:#007561;color:white}output,#demoResult{display:block;font-weight:600;color:#007561}p{margin:12px 0}</style><main><header><strong><svg width="30" height="32" viewBox="0 0 32 34" fill="none" stroke="#007561" stroke-width="2.4" stroke-linejoin="round"><path d="M3 9 16 2 29 9 16 16Z M3 9V24L16 32V16 M29 9V18 M20 25L24 29 31 20"/></svg>Proof<span>BIM</span></strong><span class="tag">EKSPERIMENTALNA VERZIJA · 0.3</span><a href="index.html">← Provera modela</a></header>
+
+<div class="hero"><h1>Proveri dokaz o visini</h1><p>Proveri da li su sve vezane tačke ispod zadate kote ili na njoj. Nije potreban originalni 3D model.</p></div>
+<button id="sample" type="button">Isprobaj javni dokaz za 24 m</button><p id="demoResult" role="status"></p><form><h2>Provera primljenog dokaza</h2><p>Koristi ID i limit koje si unapred dogovorio sa autorom.</p><label>Dogovoreni ID modela<input id="id" required pattern="[a-f0-9]{64}" placeholder="64 heksadecimalna znaka" autocomplete="off"></label><label>Očekivani limit u metrima<input type="number" required min="0" max="500" step=".001" value="25" id="h"></label><label>Dokaz u JSON formatu<input type="file" required id="proof" accept=".json"></label><button>Proveri dokaz</button><output role="status"></output></form>
 <p>Eksperimentalni dokaz potvrđuje samo da je za svako vezano teme Z između limita umanjenog za 1.048.575 mm i samog limita. Važi za zaokružene milimetre. Ne potvrđuje identitet autora, kompletnost modela, odmak ili usklađenost sa propisima.</p>
-<script>
+</main><script>
 /*The MIT License (MIT)
 
 Copyright (c) 2019 Paul Miller (https://paulmillr.com)
