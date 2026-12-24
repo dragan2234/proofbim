@@ -1,0 +1,1173 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review workspace · ProofBIM</title>
+<style>*{box-sizing:border-box}html{--ink:#112338;--muted:#516279;--line:#d9e1e9;--blue:#165fe0;--paper:#f4f7fa;--green:#08735d;--red:#b93a14;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}body,h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-decoration:none;font-weight:600}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #68a2ff;outline-offset:3px}.wrap{width:min(89%,1280px);margin:auto}.bar,.logo,nav,.btn,.actions,figcaption,.switch,.eyebrow{display:flex;align-items:center}.bar{gap:34px;min-height:83px}.logo{gap:9px;font-size:25px;letter-spacing:-1.2px;font-weight:750}.logo,nav a,footer a{color:inherit}.logo:hover,.btn:hover{text-decoration:none}nav{gap:32px;margin-left:auto;font-size:14px}header,footer{background:white}header{border-bottom:1px solid var(--line)}.btn{display:inline-flex;justify-content:center;gap:17px;padding:13px 21px;font-size:15px;line-height:1.4;font-weight:600;border-radius:8px;background:white;border:1px solid #cbd4de;color:var(--ink)}.btn span{font-size:19px;line-height:1}.btn:hover:not(:disabled){border-color:#4777b8;background:#ebf2ff}.dark,.blue{background:var(--ink);color:white;border-color:transparent}.dark{padding:10px 16px;font-size:14px}.blue{background:var(--blue)}.dark:hover:not(:disabled),.blue:hover:not(:disabled){background:#1048ad}.actions{gap:12px;flex-wrap:wrap;margin-top:30px}.hero{background:linear-gradient(110deg,#fafbfd 12%,#edf3f9);border-bottom:1px solid var(--line);overflow:hidden}.split{display:grid;grid-template-columns:45% 55%;align-items:center;padding:32px 0 36px}.intro{position:relative;z-index:1;pointer-events:none}.intro a{pointer-events:auto}.eyebrow,small,.result{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}i{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:11px}h1,h2,h3{line-height:1.06;letter-spacing:-.055em}h1{font-size:clamp(42px,5.48vw,80px);margin:24px 0}p{color:var(--muted)}.intro p{font-size:clamp(18px,1.48vw,22px);max-width:455px;line-height:1.55}.hero figure{position:relative}canvas{display:block;width:100%;aspect-ratio:1.3}.hero canvas{width:114%;margin-left:-8%;aspect-ratio:1.39}figcaption{justify-content:space-between;border-top:1px solid #bdcad9;padding-top:14px;font-size:15px}figcaption small{letter-spacing:0;text-transform:none;color:var(--muted);font:14px Arial}.switch{border:1px solid #cbd7e2;background:#fff;padding:3px;border-radius:8px}.switch button{background:transparent;font-size:13px;font-weight:600;padding:5px 12px;border:0;border-radius:5px}.switch [aria-pressed=true]{background:var(--ink);color:white}.result{color:var(--green);letter-spacing:.5px;margin-top:-5px}.fail{color:var(--red)}.pad{padding:73px 0 80px}h2{font-size:clamp(32px,3.4vw,50px);margin:17px 0 36px}h3{font-size:23px;letter-spacing:-.035em;margin:14px 0 10px}.steps,.scope{display:grid;gap:4%;grid-template-columns:repeat(3,1fr)}.steps>div{padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column}.steps a{margin-top:auto;padding-top:18px;font-size:15px}.scope{grid-template-columns:40% 1fr;padding:70px 0;border-top:1px solid var(--line)}summary{font-weight:bold}details{border-bottom:1px solid var(--line);padding:18px 0}details:first-child{padding-top:0}details p{margin-top:10px}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}footer b{margin-right:auto}
+@media(max-width:980px){.wrap{width:92%}nav,.bar{gap:18px}.btn{padding:12px 14px;font-size:14px}.hero canvas{width:108%;margin-left:-4%}figcaption small{display:none}.result{font-size:11px;margin-top:6px}.split{padding:50px 0}.intro p{max-width:95%}}
+@media(max-width:800px){.wrap{width:90%}nav{display:none}.bar{min-height:68px;justify-content:space-between}.logo{font-size:21px;gap:6px}.logo svg{width:29px}.dark{padding:9px 11px;font-size:13px;gap:8px}.split,.steps,.scope{grid-template-columns:1fr;gap:30px}.split,.pad,.scope{padding:40px 0}.hero canvas{width:108%;margin-left:-4%}.intro p{font-size:18px;max-width:490px}.intro h1{font-size:clamp(38px,10.7vw,65px);margin:16px 0}.actions{margin-top:20px;gap:8px}.hero .btn{gap:8px}.scope h2{margin-bottom:0}footer .bar{flex-wrap:wrap;justify-content:start;padding:22px 0;font-size:12px}footer b{width:100%}.switch button{padding:5px 9px}.steps a{padding-top:12px}}
+[hidden]{display:none!important}
+
+body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}h1{font-size:clamp(34px,4vw,52px);margin:12px 0 16px}h2{font-size:26px;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px}.tabs{display:flex;gap:25px;border-bottom:1px solid #c5d3df;margin:24px 0}.tabs a{padding:12px 0;color:var(--muted);border-bottom:3px solid transparent}.tabs a[aria-current]{border-color:var(--blue);color:var(--blue)}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:25px;min-width:0;overflow-wrap:anywhere}.panel p,details,form{font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{margin:16px 0 0}.controls .btn{padding:10px 14px;font-size:14px}.panel label{display:block;font-size:14px;font-weight:600;margin-top:14px}.panel input,.panel select{display:block;background:#fafcfe;font-size:16px;width:100%;min-width:0;border:1px solid #b9c9da;border-radius:6px;padding:9px;margin-top:5px}.panel input[type=file]{font-size:14px}.panel .actions{margin-top:18px}.panel .btn{font-size:14px;padding:11px 15px}.panel small{display:block;margin-bottom:10px}.panel+.panel{margin-top:16px}.grid>.panel{margin-top:0}.grid>div{min-width:0}.line{display:flex;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.line b{text-align:right}.line small{margin:0;font-size:11px}.note{padding:13px 15px;border-radius:6px;margin-top:15px;font-size:14px;background:#edf4fc;color:#254879}.good{background:#e6f6ef;color:var(--green)}.error{background:#fff0e9;color:var(--red)}.note:empty{display:none}.panel canvas{margin:12px auto;max-width:600px;background:var(--paper);border-radius:6px}.status{margin:16px 0 0}.muted{font-size:13px;color:var(--muted);margin-top:12px}progress{width:100%;margin:16px 0 0;accent-color:var(--blue)}code{display:block;font-size:12px;word-break:break-all}#record h2{color:var(--green)}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.panel details{margin-top:12px}.panel summary{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}.tabs{gap:16px;font-size:14px}.panel{padding:17px}.line{font-size:13px}.pair{gap:8px}.panel label{min-width:0}main.wrap{padding-top:25px}}@media print{body{background:white}header,footer,main>*:not(#verify),#verify>*:not(#record),#record button{display:none!important}#verify{display:block}main.wrap{padding:0;width:100%}#record{border:0;padding:0}}
+</style>
+<header><div class="wrap bar"><a class="logo" href="./?v=05" aria-label="ProofBIM home"><svg viewBox="0 0 40 42" width="36" height="39" fill="none" stroke="currentColor" stroke-width="3.1"><path d="M3 12 20 2l17 10v18L20 40 3 30zM3 12l17 10 17-10M20 22v18M11 17v-5l9-5 9 5-9 5" stroke-linejoin="round"/><path stroke="#126bfa" stroke-width="4" d="m24 27 4 3 10-13"/></svg>ProofBIM</a><nav><a href="./?v=05#workflow">How it works</a><a href="./?v=05#scope">Scope</a><a href="review.html#verify">Verify proof</a></nav><a class="btn dark" href="review.html">Open workspace <span>↗</span></a></div></header>
+
+<main class="wrap">
+<div class="eyebrow"><i></i> Review workspace</div>
+<h1 id="heading"></h1>
+<div class="tabs"><a href="#brief">01 &nbsp;Brief</a><a href="#model">02 &nbsp;Model</a><a href="#verify">03 &nbsp;Verify</a></div>
+<section id="brief" class="grid">
+<form class="panel" id="spec"><small>Developer / Create request</small><h2>Set the building envelope</h2>
+<p>Each download creates a unique request. Keep one copy and send that same file to every design team.</p>
+<label>Project reference<input id="ref" required maxlength="80" value="Riverside House / 01"></label>
+<div class="pair" id="dimensions"></div>
+<p class="muted">Metres, to 1 cm. Place the origin at the centre of the rectangular site. Each setback must stop short of the centre.</p>
+<div class="note" id="briefError" role="alert"></div>
+<div class="actions"><button class="btn blue">Download brief ↓</button><button class="btn" type="button" id="reset">Reset</button></div>
+</form>
+<div class="panel"><small>Site plan / North up</small><h2 id="area"></h2><canvas id="plan" aria-label="Site plan showing the buildable rectangle"></canvas><p id="planText"></p>
+<div class="note" id="sent" role="status"></div><a class="btn controls" id="use" href="#model" hidden>Use this brief →</a>
+</div></section>
+<section id="model" class="grid" hidden><div>
+<div class="panel"><div class="tools"><small id="refName"></small><button class="btn" id="demo">Reset demo</button></div>
+<h2 id="modelName"></h2><p id="subtitle"></p>
+<div class="tools controls"><div class="switch" id="versions"><button id="first">Rev A</button><button id="second">Rev B</button></div><div class="switch"><button id="iso">3D</button><button id="flat">Plan</button></div></div>
+<canvas id="modelCanvas" aria-label="Model and permitted building envelope"></canvas>
+<p id="summary"></p><div id="advice" class="note"></div>
+<button id="fix" class="btn controls" hidden>Move 3 m west · View Rev B →</button></div>
+<div class="panel" id="load"><h2>Check your own export</h2><p>Load the client's JSON brief and a non-confidential OBJ. Both files stay in this browser.</p>
+<label>Original brief<input type="file" accept=".json" id="requestFile"></label>
+<label>Massing model<input type="file" accept=".obj" id="obj"></label>
+<div class="pair"><label>Units<select id="unit"><option value="1">Metres</option><option value=".01">Centimetres</option><option value=".001">Millimetres</option></select></label><label>Up axis<select id="up"><option>Z</option><option>Y</option></select></label></div>
+<div class="note error" id="loadError" role="alert"></div>
+<details><summary>Export from 3ds Max</summary><p>Use a single massing OBJ without terrain, planting or context. Apply transforms before export. Centre the site at (0, 0, 0), +X east, +Y north, Z above the agreed datum. Y-up converts to (X, −Z, Y). No automatic centring. All vertices count, including unused ones. Up to 12 MB, 150,000 vertices and 250,000 triangles. The preview samples large meshes.</p><a href="Example.obj" download>Download sample OBJ ↓</a></details></div>
+</div>
+<div><div class="panel"><small>Local check / metres</small><h2 id="state" role="status"></h2><div id="metrics"></div><div class="actions"><button class="btn" id="copyBrief">Save current brief ↓</button></div></div>
+<div class="panel"><small>Architect / Submission</small><h2>Prepare a proof</h2>
+<p>Register this model ID with the reviewer through a separate trusted channel before sending the proof. It changes when you reload the model.</p>
+<div class="actions"><button class="btn blue" id="bind">Create model ID</button></div>
+<div id="bound" hidden><label>Model ID<input readonly id="mid"></label><div class="actions"><button class="btn" id="copy">Copy ID</button><button class="btn blue" id="prove">Generate proof</button></div></div>
+<progress id="progress" hidden></progress><div class="note" role="status" id="info"></div><button class="btn controls" id="cancel" hidden>Cancel</button>
+<div id="ready" hidden><div class="actions"><button class="btn blue" id="save">Download proof ↓</button><button class="btn" id="preview">Test as reviewer →</button></div>
+<p class="muted">The reviewer needs their original brief and your registered ID. Send only the proof. Keep the OBJ private.</p></div></div></div></section>
+<section id="verify" class="grid" hidden>
+<form id="reviewForm" class="panel"><small>Reviewer / Independent check</small><h2>Verify a submission</h2><p>Use your original request and the ID you recorded independently. The OBJ is never needed here.</p>
+<label>Original brief (.json)<input type="file" accept=".json" id="original" required></label>
+<label>Agreed model ID<input id="expected" required pattern="[a-f0-9]{64}" maxlength="64" placeholder="64 hexadecimal characters"></label>
+<label>Proof (.json)<input type="file" accept=".json" id="proofFile" required></label>
+<div class="actions"><button class="btn blue" id="verifyBtn">Verify proof</button><button class="btn" id="clear" type="button">Clear</button></div>
+<div class="note" role="status" id="message"></div>
+</form>
+<div class="panel" id="record"><small>ProofBIM / Review record</small><div id="receipt"><h3>Awaiting submission</h3><p>After verification you can print a record of the agreed limits, model ID and result.</p></div><button class="btn controls" id="print" hidden>Print / Save PDF</button></div>
+</section>
+<p class="muted">Experimental, unaudited software. Use non-confidential examples only. The proof covers 3–256 committed vertices rounded to millimetres. It does not establish model completeness, survey accuracy or regulatory compliance.</p>
+</main><footer><div class="wrap bar"><b>ProofBIM &nbsp; / &nbsp; Research prototype 0.5</b><a href="ProofBIM-MVP.html">Srpski demo</a><a href="Verifier.html?v=04">Legacy verifier</a><a href="https://github.com/dragan2234/proofbim">GitHub ↗</a></div></footer>
+
+<script>function sample(){return {format:'ProofBIM/brief/v1',request:'beef0123456789ab0123456789abcdef',ref:'Riverside House / 01',width:40000,depth:30000,height:25000,east:5000,west:4000,north:4000,south:6000}}
+function building(ok){
+ const x=ok?3:6,v=[]
+ for(let [w,d,z,t,dx,dy] of [[24,15,0,15.6,0,0],[18,12,15.6,22.2,-1,-.5],[8,6,22.2,23.6,-2,-1]])
+ for(let h of [z,t])for(let [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])v.push([x+dx+a*w/2,dy+b*d/2,h])
+ return v
+}
+function paint(c,b,v,f,demo,hero=false,plan=false){
+ const g=c.getContext('2d'),r=Math.min(devicePixelRatio||1,2.5),W=c.clientWidth,H=c.clientHeight
+ if(!W||!H)return
+ c.width=W*r;c.height=H*r;g.scale(r,r)
+ const w=b.width/2000,l=b.depth/2000,h=b.height/1000,L=-w+b.west/1000,R=w-b.east/1000,T=-l+b.south/1000,B=l-b.north/1000
+ const project=([x,y,z])=>plan?[x,-y,z]:[.844*x-.63*y,.31*x+.42*y-.91*z,x*.63+y*.844+z*.57]
+ const rect=(x,y,X,Y,z=0)=>[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]]
+ const plot=rect(-w,-l,w,l),top=rect(L,T,R,B,h),base=rect(L,T,R,B)
+ let x1=Infinity,x2=-Infinity,y1=Infinity,y2=-Infinity
+ for(const p of [...plot,...top,...v]){
+  let [x,y]=project(p);x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y)
+ }
+ const scale=Math.min(W/(x2-x1)*(hero?.81:.82),H/(y2-y1)*.84)
+ const pt=p=>{let [x,y]=project(p);return [W/2+scale*(x-(x1+x2)/2),H/2+scale*(y-(y1+y2)/2)]}
+ function path(arr,fill,col,size=.7,dash=[]){
+  g.beginPath();for(let p of arr)g.lineTo(...pt(p));if(arr.length>2)g.closePath()
+  if(fill){g.fillStyle=fill;g.fill()}
+  if(col){g.lineWidth=size;g.strokeStyle=col;g.setLineDash(dash);g.stroke();g.setLineDash([])}
+ }
+ const blue='#1965ef',red='#d84a18',ink='#657d97'
+ const bad=([x,y,z])=>x<L-1e-9||x>R+1e-9||y<T-1e-9||y>B+1e-9||z>h+1e-9
+ const fail=v.some(bad),color=fail?red:blue
+ if(hero){
+  for(let i=-80;i<=80;i+=4){
+   path([[i,-80,0],[i,80,0]],null,'#cbdae873',.6)
+   path([[-80,i,0],[80,i,0]],null,'#cbdae873',.6)
+  }
+  for(const p of [rect(-54,-15,-26,15),rect(-20,21,20,48),rect(26,-15,55,15),rect(-20,-42,20,-21)]){
+   path(p,'#f3f7fb99','#cad7e4');path(p.map(([x,y])=>[x+1,y+1,0]),null,'#d7e1ec')
+  }
+ }
+ g.shadowColor='#2a466635';g.shadowBlur=19;g.shadowOffsetY=12
+ path(plot,'#fff',ink);g.shadowColor='transparent';g.shadowOffsetY=g.shadowBlur=0
+ path(base,'#e3ecfa',blue,1,[4,3])
+ if(demo&&!plan){
+  path([[-9,-7,0],[14,-7,0],[19,7,0],[10,13,0],[-13,10,0]],'#25456925')
+  for(let i=0;i<4;i++)path([base[i],top[i]],null,'#3478e5a6',1,[4,4])
+  path(top,'#528ffc09',blue,1,[5,4])
+ }
+ function tree(x,y,d){
+  const [a,t]=pt([x,y,0])
+  g.fillStyle='#16435118';g.beginPath();g.ellipse(a,t,d*scale*1.35,d*scale*.48,-.25,0,Math.PI*2);g.fill()
+  g.strokeStyle='#607465';g.lineWidth=1;g.beginPath();g.moveTo(a,t);g.lineTo(a,t-scale*2);g.stroke()
+  for(let k=0;k<60;k++){
+   const u=Math.sin(k*41.4)*.9,M=Math.cos(k*2.4)*Math.sqrt(1-u*u)
+   g.beginPath();g.arc(a+u*d*scale,t+(M*1.2-2.4)*d*scale,scale*d*(.18+.14*Math.abs(Math.sin(k*35))),0,Math.PI*2)
+   g.fillStyle=['#72896d','#8ea486','#a7bb93','#c2d1af'][Math.max(0,Math.min(3,Math.floor(1.6-M-u+Math.sin(k*3))))];g.fill()
+  }
+ }
+ if(demo&&!plan)for(const [x,y,d] of [[-17,-10,1.25],[-17,-5,.93],[-17,7,1.35],[-17,11,1],[17,-11,1.3]])tree(x,y,d)
+ if(demo){
+  for(let i=0;i<v.length;i+=8){
+   const [x,y,z]=v[i],[X,Y,Z]=v[i+6],warn=v.slice(i,i+8).some(bad)
+   if(!plan)for(const side of [0,1]){
+    const n=i===16?0:i===8?2:5,N=side?7:11
+    const p=(t,h)=>side?[X,y+(Y-y)*t,h]:[x+(X-x)*t,Y,h]
+    const face=(a,b,c,d,fill,edge)=>path([p(a,c),p(b,c),p(b,d),p(a,d)],fill,edge,.45)
+    face(0,1,z,Z,side?'#9cabb7':'#e1e5e8','#657584')
+    for(let j=0;j<n;j++){
+     let a=z+j*(Z-z)/n,t=a+(Z-z)/n
+     face(0,1,a+.24,t-.18,side?'#233948':'#345165')
+     for(let k=0;k<N;k++){
+      const left=k/N,right=(k+1)/N
+      const glass=side?['#3e586a','#486477','#314856']:['#90abbd','#7593ab','#637f91','#b4c6d0']
+      face(left+.004,right-.004,a+.37,t-.42,glass[(k+2*j)%glass.length])
+      face(left+.004,right-.004,t-.81,t-.42,'#142c455c')
+      face(left,left+.012,a+.12,t,side?'#a6b2b8':'#f9f8f2')
+      if(k%4===1)face(left+.012,left+.023,a+.24,t-.2,side?'#956445':'#c99261')
+     }
+     face(0,1,a,a+.24,side?'#97a9b7':'#f9faf7','#687d90')
+    }
+   }
+   path(rect(x,y,X,Y,Z),'#fafbfc',warn?red:'#788fa3',1)
+   path(rect(x+.45,y+.45,X-.45,Y-.45,Z),'#e5ebef','#acbbc6',.6)
+   if(i===16)for(let k=0;k<5;k++)path(rect(x+1+k*1.24,y+1,x+2+k*1.24,Y-1,Z),'#b8cad3','#8299aa',.4)
+  }
+  if(!plan)for(const [x,y,d] of [[-12,12,1.3],[-8,12,1],[13,12,1.1],[17,10,1.28]])tree(x,y,d)
+ }else{
+  const faces=[],stride=Math.max(1,Math.ceil(f.length/20000))
+  for(let i=0;i<f.length;i+=stride){
+   const a=f[i].map(j=>v[j]);faces.push([a.reduce((s,p)=>s+project(p)[2],0),a])
+  }
+  faces.sort((a,b)=>a[0]-b[0])
+  for(const [,a] of faces)path(a,a.some(bad)?'#f5a27f':'#adbfce','#667f95',.5)
+ }
+ path(top,null,blue,1.3,[6,4])
+ if(!plan)for(let j of [1,2,3])path([top[j],base[j]],null,blue,1.2,[5,4])
+ if(fail)for(let j=0;j<v.length;j+=Math.ceil(v.length/1500))if(bad(v[j])){let [x,y]=pt(v[j]);g.fillStyle=red;g.fillRect(x-2,y-2,4,4)}
+ function label(p,text,dx,dy,col){
+  let [x,y]=pt(p);g.font='bold '+(W<460?10:12)+'px monospace'
+  const d=g.measureText(text).width/2+8
+  const a=Math.max(d+2,Math.min(W-d-2,x+dx)),t=Math.max(13,Math.min(H-13,y+dy))
+  g.fillStyle=col;g.fillRect(a-d,t-11,2*d,22)
+  g.fillStyle='white';g.textAlign='center';g.textBaseline='middle';g.fillText(text,a,t+1)
+ }
+ if(!plan)label(top[0],h+' m MAX',0,-10,blue)
+ label(plan?plot[1]:plot[2],w*2+' × '+l*2+' m',0,19,'#243c55')
+ if(demo)label([v[1][0],-7.5,0],(w-v[1][0])+' m EAST',W*.075,0,color)
+}
+
+/*The MIT License (MIT)
+
+Copyright (c) 2019 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+const EC=(()=>{
+/*! noble-secp256k1 - MIT License (c) 2019 Paul Miller (paulmillr.com) */
+/**
+ * 4KB JS implementation of secp256k1 signatures & ECDH. Compliant with RFC6979.
+ * @module
+ */
+const B256 = 2n ** 256n;
+const P = B256 - 0x1000003d1n; // curve's field prime
+const N = B256 - 0x14551231950b75fc4402da1732fc9bebfn; // curve (group) order
+const Gx = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n; // base point x
+const Gy = 0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n; // base point y
+/**
+ * secp256k1 curve parameters. Equation is x³ + ax + b.
+ * Gx and Gy are generator coordinates. p is field order, n is group order.
+ */
+const CURVE = {
+    p: P, n: N, a: 0n, b: 7n, Gx, Gy
+}; // exported variables incl. a, b
+const fLen = 32; // field / group byte length
+const curve = (x) => M(M(x * x) * x + CURVE.b); // x³ + ax + b weierstrass formula; a=0
+const err = (m = '') => { throw new Error(m); }; // error helper, messes-up stack trace
+const isB = (n) => typeof n === 'bigint'; // is big integer
+const isS = (s) => typeof s === 'string'; // is string
+const fe = (n) => isB(n) && 0n < n && n < P; // is field element (invertible)
+const ge = (n) => isB(n) && 0n < n && n < N; // is group element
+const isu8 = (a) => (a instanceof Uint8Array || (ArrayBuffer.isView(a) && a.constructor.name === 'Uint8Array'));
+const au8 = (a, l) => // assert is Uint8Array (of specific length)
+ !isu8(a) || (typeof l === 'number' && l > 0 && a.length !== l) ?
+    err('Uint8Array expected') : a;
+const u8n = (data) => new Uint8Array(data); // creates Uint8Array
+const toU8 = (a, len) => au8(isS(a) ? h2b(a) : u8n(au8(a)), len); // norm(hex/u8a) to u8a
+const M = (a, b = P) => {
+    const r = a % b;
+    return r >= 0n ? r : b + r;
+};
+const aPoint = (p) => (p instanceof Point ? p : err('Point expected')); // is 3d point
+/** Point in 3d xyz projective coordinates. 3d takes less inversions than 2d. */
+class Point {
+    constructor(px, py, pz) {
+        this.px = px;
+        this.py = py;
+        this.pz = pz;
+        Object.freeze(this);
+    }
+    /** Create 3d xyz point from 2d xy. (0, 0) => (0, 1, 0), not (0, 0, 1) */
+    static fromAffine(p) {
+        return ((p.x === 0n) && (p.y === 0n)) ? I : new Point(p.x, p.y, 1n);
+    }
+    /** Convert Uint8Array or hex string to Point. */
+    static fromHex(hex) {
+        hex = toU8(hex); // convert hex string to Uint8Array
+        let p = undefined;
+        const head = hex[0], tail = hex.subarray(1); // first byte is prefix, rest is data
+        const x = slc(tail, 0, fLen), len = hex.length; // next 32 bytes are x coordinate
+        if (len === 33 && [0x02, 0x03].includes(head)) { // compressed points: 33b, start
+            if (!fe(x))
+                err('Point hex invalid: x not FE'); // with byte 0x02 or 0x03. Check if 0<x<P
+            let y = sqrt(curve(x)); // x³ + ax + b is right side of equation
+            const isYOdd = (y & 1n) === 1n; // y² is equivalent left-side. Calculate y²:
+            const headOdd = (head & 1) === 1; // y = √y²; there are two solutions: y, -y
+            if (headOdd !== isYOdd)
+                y = M(-y); // determine proper solution
+            p = new Point(x, y, 1n); // create point
+        } // Uncompressed points: 65b, start with 0x04
+        if (len === 65 && head === 0x04)
+            p = new Point(x, slc(tail, fLen, 2 * fLen), 1n);
+        return p ? p.ok() : err('Point invalid: not on curve'); // Verify the result
+    }
+    /** Create point from a private key. */
+    static fromPrivateKey(k) { return G.mul(toPriv(k)); }
+    get x() { return this.aff().x; } // .x, .y will call expensive toAffine:
+    get y() { return this.aff().y; } // should be used with care.
+    /** Equality check: compare points P&Q. */
+    equals(other) {
+        const { px: X1, py: Y1, pz: Z1 } = this;
+        const { px: X2, py: Y2, pz: Z2 } = aPoint(other); // isPoint() checks class equality
+        const X1Z2 = M(X1 * Z2), X2Z1 = M(X2 * Z1);
+        const Y1Z2 = M(Y1 * Z2), Y2Z1 = M(Y2 * Z1);
+        return X1Z2 === X2Z1 && Y1Z2 === Y2Z1;
+    }
+    /** Flip point over y coordinate. */
+    negate() { return new Point(this.px, M(-this.py), this.pz); }
+    /** Point doubling: P+P, complete formula. */
+    double() { return this.add(this); }
+    /**
+     * Point addition: P+Q, complete, exception-free formula
+     * (Renes-Costello-Batina, algo 1 of [2015/1060](https://eprint.iacr.org/2015/1060)).
+     * Cost: 12M + 0S + 3*a + 3*b3 + 23add.
+     */
+    add(other) {
+        const { px: X1, py: Y1, pz: Z1 } = this;
+        const { px: X2, py: Y2, pz: Z2 } = aPoint(other);
+        const { a, b } = CURVE;
+        let X3 = 0n, Y3 = 0n, Z3 = 0n;
+        const b3 = M(b * 3n);
+        let t0 = M(X1 * X2), t1 = M(Y1 * Y2), t2 = M(Z1 * Z2), t3 = M(X1 + Y1); // step 1
+        let t4 = M(X2 + Y2); // step 5
+        t3 = M(t3 * t4);
+        t4 = M(t0 + t1);
+        t3 = M(t3 - t4);
+        t4 = M(X1 + Z1);
+        let t5 = M(X2 + Z2); // step 10
+        t4 = M(t4 * t5);
+        t5 = M(t0 + t2);
+        t4 = M(t4 - t5);
+        t5 = M(Y1 + Z1);
+        X3 = M(Y2 + Z2); // step 15
+        t5 = M(t5 * X3);
+        X3 = M(t1 + t2);
+        t5 = M(t5 - X3);
+        Z3 = M(a * t4);
+        X3 = M(b3 * t2); // step 20
+        Z3 = M(X3 + Z3);
+        X3 = M(t1 - Z3);
+        Z3 = M(t1 + Z3);
+        Y3 = M(X3 * Z3);
+        t1 = M(t0 + t0); // step 25
+        t1 = M(t1 + t0);
+        t2 = M(a * t2);
+        t4 = M(b3 * t4);
+        t1 = M(t1 + t2);
+        t2 = M(t0 - t2); // step 30
+        t2 = M(a * t2);
+        t4 = M(t4 + t2);
+        t0 = M(t1 * t4);
+        Y3 = M(Y3 + t0);
+        t0 = M(t5 * t4); // step 35
+        X3 = M(t3 * X3);
+        X3 = M(X3 - t0);
+        t0 = M(t3 * t1);
+        Z3 = M(t5 * Z3);
+        Z3 = M(Z3 + t0); // step 40
+        return new Point(X3, Y3, Z3);
+    }
+    mul(n, safe = true) {
+        if (!safe && n === 0n)
+            return I; // in unsafe mode, allow zero
+        if (!ge(n))
+            err('scalar invalid'); // must be 0 < n < CURVE.n
+        if (this.equals(G))
+            return wNAF(n).p; // use precomputes for base point
+        let p = I, f = G; // init result point & fake point
+        for (let d = this; n > 0n; d = d.double(), n >>= 1n) { // double-and-add ladder
+            if (n & 1n)
+                p = p.add(d); // if bit is present, add to point
+            else if (safe)
+                f = f.add(d); // if not, add to fake for timing safety
+        }
+        return p;
+    }
+    mulAddQUns(R, u1, u2) {
+        return this.mul(u1, false).add(R.mul(u2, false)).ok(); // Unsafe: do NOT use for stuff related
+    } // to private keys. Doesn't use Shamir trick
+    /** Convert point to 2d xy affine point. (x, y, z) ∋ (x=x/z, y=y/z) */
+    toAffine() {
+        const { px: x, py: y, pz: z } = this;
+        if (this.equals(I))
+            return { x: 0n, y: 0n }; // fast-path for zero point
+        if (z === 1n)
+            return { x, y }; // if z is 1, pass affine coordinates as-is
+        const iz = inv(z, P); // z^-1: invert z
+        if (M(z * iz) !== 1n)
+            err('inverse invalid'); // (z * z^-1) must be 1, otherwise bad math
+        return { x: M(x * iz), y: M(y * iz) }; // x = x*z^-1; y = y*z^-1
+    }
+    /** Checks if the point is valid and on-curve. */
+    assertValidity() {
+        const { x, y } = this.aff(); // convert to 2d xy affine point.
+        if (!fe(x) || !fe(y))
+            err('Point invalid: x or y'); // x and y must be in range 0 < n < P
+        return M(y * y) === curve(x) ? // y² = x³ + ax + b, must be equal
+            this : err('Point invalid: not on curve');
+    }
+    multiply(n) { return this.mul(n); } // Aliases to compress code
+    aff() { return this.toAffine(); }
+    ok() { return this.assertValidity(); }
+    toHex(isCompressed = true) {
+        const { x, y } = this.aff(); // convert to 2d xy affine point
+        const head = isCompressed ? ((y & 1n) === 0n ? '02' : '03') : '04'; // 0x02, 0x03, 0x04 prefix
+        return head + n2h(x) + (isCompressed ? '' : n2h(y)); // prefix||x and ||y
+    }
+    toRawBytes(isCompressed = true) {
+        return h2b(this.toHex(isCompressed)); // re-use toHex(), convert hex to bytes
+    }
+}
+/** Generator / base point */
+Point.BASE = new Point(Gx, Gy, 1n);
+/** Identity / zero point */
+Point.ZERO = new Point(0n, 1n, 0n);
+const { BASE: G, ZERO: I } = Point; // Generator, identity points
+const padh = (n, pad) => n.toString(16).padStart(pad, '0');
+const b2h = (b) => Array.from(au8(b)).map(e => padh(e, 2)).join(''); // bytes to hex
+const C = { _0: 48, _9: 57, A: 65, F: 70, a: 97, f: 102 }; // ASCII characters
+const _ch = (ch) => {
+    if (ch >= C._0 && ch <= C._9)
+        return ch - C._0; // '2' => 50-48
+    if (ch >= C.A && ch <= C.F)
+        return ch - (C.A - 10); // 'B' => 66-(65-10)
+    if (ch >= C.a && ch <= C.f)
+        return ch - (C.a - 10); // 'b' => 98-(97-10)
+    return;
+};
+const h2b = (hex) => {
+    const e = 'hex invalid';
+    if (!isS(hex))
+        return err(e);
+    const hl = hex.length, al = hl / 2;
+    if (hl % 2)
+        return err(e);
+    const array = u8n(al);
+    for (let ai = 0, hi = 0; ai < al; ai++, hi += 2) { // treat each char as ASCII
+        const n1 = _ch(hex.charCodeAt(hi)); // parse first char, multiply it by 16
+        const n2 = _ch(hex.charCodeAt(hi + 1)); // parse second char
+        if (n1 === undefined || n2 === undefined)
+            return err(e);
+        array[ai] = n1 * 16 + n2; // example: 'A9' => 10*16 + 9
+    }
+    return array;
+};
+const b2n = (b) => BigInt('0x' + (b2h(b) || '0')); // bytes to number
+const slc = (b, from, to) => b2n(b.slice(from, to)); // slice bytes num
+const n2b = (num) => {
+    return isB(num) && num >= 0n && num < B256 ? h2b(padh(num, 2 * fLen)) : err('bigint expected');
+};
+const n2h = (num) => b2h(n2b(num)); // number to 32b hex
+const concatB = (...arrs) => {
+    const r = u8n(arrs.reduce((sum, a) => sum + au8(a).length, 0)); // create u8a of summed length
+    let pad = 0; // walk through each array,
+    arrs.forEach(a => { r.set(a, pad); pad += a.length; }); // ensure they have proper type
+    return r;
+};
+const inv = (num, md) => {
+    if (num === 0n || md <= 0n)
+        err('no inverse n=' + num + ' mod=' + md); // no neg exponent for now
+    let a = M(num, md), b = md, x = 0n, y = 1n, u = 1n, v = 0n;
+    while (a !== 0n) { // uses euclidean gcd algorithm
+        const q = b / a, r = b % a; // not constant-time
+        const m = x - u * q, n = y - v * q;
+        b = a, a = r, x = u, y = v, u = m, v = n;
+    }
+    return b === 1n ? M(x, md) : err('no inverse'); // b is gcd at this point
+};
+const sqrt = (n) => {
+    let r = 1n; // So, a special, fast case. Paper: "Square Roots from 1;24,51,10 to Dan Shanks".
+    for (let num = n, e = (P + 1n) / 4n; e > 0n; e >>= 1n) { // powMod: modular exponentiation.
+        if (e & 1n)
+            r = (r * num) % P; // Uses exponentiation by squaring.
+        num = (num * num) % P; // Not constant-time.
+    }
+    return M(r * r) === n ? r : err('sqrt invalid'); // check if result is valid
+};
+const toPriv = (p) => {
+    if (!isB(p))
+        p = b2n(toU8(p, fLen)); // convert to bigint when bytes
+    return ge(p) ? p : err('private key invalid 3'); // check if bigint is in range
+};
+const high = (n) => n > (N >> 1n); // if a number is bigger than CURVE.n/2
+/** Creates 33/65-byte public key from 32-byte private key. */
+const getPublicKey = (privKey, isCompressed = true) => {
+    return Point.fromPrivateKey(privKey).toRawBytes(isCompressed);
+};
+/** ECDSA Signature class. Supports only compact 64-byte representation, not DER. */
+class Signature {
+    constructor(r, s, recovery) {
+        this.r = r;
+        this.s = s;
+        this.recovery = recovery;
+        this.assertValidity(); // recovery bit is optional when
+    } // constructed outside.
+    /** Create signature from 64b compact (r || s) representation. */
+    static fromCompact(hex) {
+        hex = toU8(hex, 64); // compact repr is (32b r)||(32b s)
+        return new Signature(slc(hex, 0, fLen), slc(hex, fLen, 2 * fLen));
+    }
+    assertValidity() { return ge(this.r) && ge(this.s) ? this : err(); } // 0 < r or s < CURVE.n
+    /** Create new signature, with added recovery bit. */
+    addRecoveryBit(rec) {
+        return new Signature(this.r, this.s, rec);
+    }
+    hasHighS() { return high(this.s); }
+    normalizeS() {
+        return high(this.s) ? new Signature(this.r, M(-this.s, N), this.recovery) : this;
+    }
+    /** ECDSA public key recovery. Requires msg hash and recovery id. */
+    recoverPublicKey(msgh) {
+        const { r, s, recovery: rec } = this; // secg.org/sec1-v2.pdf 4.1.6
+        if (![0, 1, 2, 3].includes(rec))
+            err('recovery id invalid'); // check recovery id
+        const h = bits2int_modN(toU8(msgh, fLen)); // Truncate hash
+        const radj = rec === 2 || rec === 3 ? r + N : r; // If rec was 2 or 3, q.x is bigger than n
+        if (radj >= P)
+            err('q.x invalid'); // ensure q.x is still a field element
+        const head = (rec & 1) === 0 ? '02' : '03'; // head is 0x02 or 0x03
+        const R = Point.fromHex(head + n2h(radj)); // concat head + hex repr of r
+        const ir = inv(radj, N); // r^-1
+        const u1 = M(-h * ir, N); // -hr^-1
+        const u2 = M(s * ir, N); // sr^-1
+        return G.mulAddQUns(R, u1, u2); // (sr^-1)R-(hr^-1)G = -(hr^-1)G + (sr^-1)
+    }
+    /** Uint8Array 64b compact (r || s) representation. */
+    toCompactRawBytes() { return h2b(this.toCompactHex()); }
+    /** Hex string 64b compact (r || s) representation. */
+    toCompactHex() { return n2h(this.r) + n2h(this.s); }
+}
+const bits2int = (bytes) => {
+    const delta = bytes.length * 8 - 256; // RFC suggests optional truncating via bits2octets
+    if (delta > 1024)
+        err('msg invalid'); // our CUSTOM check, "just-in-case"
+    const num = b2n(bytes); // FIPS 186-4 4.6 suggests the leftmost min(nBitLen, outLen) bits, which
+    return delta > 0 ? num >> BigInt(delta) : num; // matches bits2int. bits2int can produce res>N.
+};
+const bits2int_modN = (bytes) => {
+    return M(bits2int(bytes), N); // with 0: BAD for trunc as per RFC vectors
+};
+const i2o = (num) => n2b(num); // int to octets
+const cr = () => // We support: 1) browsers 2) node.js 19+ 3) deno, other envs with crypto
+ typeof globalThis === 'object' && 'crypto' in globalThis ? globalThis.crypto : undefined;
+let _hmacSync; // Can be redefined by use in utils; built-ins don't provide it
+const optS = { lowS: true }; // opts for sign()
+const optV = { lowS: true }; // standard opts for verify()
+const prepSig = (msgh, priv, opts = optS) => {
+    if (['der', 'recovered', 'canonical'].some(k => k in opts))
+        err('option not supported'); // legacy opts
+    let { lowS } = opts; // generates low-s sigs by default
+    if (lowS == null)
+        lowS = true; // RFC6979 3.2: we skip step A
+    const h1i = bits2int_modN(toU8(msgh)); // msg bigint
+    const h1o = i2o(h1i); // msg octets
+    const d = toPriv(priv); // validate private key, convert to bigint
+    const seed = [i2o(d), h1o]; // Step D of RFC6979 3.2
+    let ent = opts.extraEntropy; // RFC6979 3.6: additional k' (optional)
+    if (ent) // K = HMAC_K(V || 0x00 || int2octets(x) || bits2octets(h1) || k')
+        seed.push(ent === true ? etc.randomBytes(fLen) : toU8(ent)); // true == fetch from CSPRNG
+    const m = h1i; // convert msg to bigint
+    const k2sig = (kBytes) => {
+        const k = bits2int(kBytes); // RFC6979 method.
+        if (!ge(k))
+            return; // Check 0 < k < CURVE.n
+        const ik = inv(k, N); // k^-1 mod n, NOT mod P
+        const q = G.mul(k).aff(); // q = Gk
+        const r = M(q.x, N); // r = q.x mod n
+        if (r === 0n)
+            return; // r=0 invalid
+        const s = M(ik * M(m + M(d * r, N), N), N); // s = k^-1(m + rd) mod n
+        if (s === 0n)
+            return; // s=0 invalid
+        let normS = s; // normalized S
+        let rec = (q.x === r ? 0 : 2) | Number(q.y & 1n); // recovery bit
+        if (lowS && high(s)) { // if lowS was passed, ensure s is always
+            normS = M(-s, N); // in the bottom half of CURVE.n
+            rec ^= 1;
+        }
+        return new Signature(r, normS, rec); // use normS, not s
+    };
+    return { seed: concatB(...seed), k2sig };
+};
+function hmacDrbg(asynchronous) {
+    let v = u8n(fLen); // Minimal non-full-spec HMAC-DRBG from NIST 800-90 for RFC6979 sigs.
+    let k = u8n(fLen); // Steps B, C of RFC6979 3.2: set hashLen, in our case always same
+    let i = 0; // Iterations counter, will throw when over 1000
+    const reset = () => { v.fill(1); k.fill(0); i = 0; };
+    const _e = 'drbg: tried 1000 values';
+    if (asynchronous) { // asynchronous=true
+        const h = (...b) => etc.hmacSha256Async(k, v, ...b); // hmac(k)(v, ...values)
+        const reseed = async (seed = u8n()) => {
+            k = await h(u8n([0x00]), seed); // k = hmac(K || V || 0x00 || seed)
+            v = await h(); // v = hmac(K || V)
+            if (seed.length === 0)
+                return;
+            k = await h(u8n([0x01]), seed); // k = hmac(K || V || 0x01 || seed)
+            v = await h(); // v = hmac(K || V)
+        };
+        const gen = async () => {
+            if (i++ >= 1000)
+                err(_e);
+            v = await h(); // v = hmac(K || V)
+            return v;
+        };
+        return async (seed, pred) => {
+            reset(); // the returned fn, don't, it's: 1. slower (JIT). 2. unsafe (async race conditions)
+            await reseed(seed); // Steps D-G
+            let res = undefined; // Step H: grind until k is in [1..n-1]
+            while (!(res = pred(await gen())))
+                await reseed(); // test predicate until it returns ok
+            reset();
+            return res;
+        };
+    }
+    else {
+        const h = (...b) => {
+            const f = _hmacSync;
+            if (!f)
+                err('etc.hmacSha256Sync not set');
+            return f(k, v, ...b); // hmac(k)(v, ...values)
+        };
+        const reseed = (seed = u8n()) => {
+            k = h(u8n([0x00]), seed); // k = hmac(k || v || 0x00 || seed)
+            v = h(); // v = hmac(k || v)
+            if (seed.length === 0)
+                return;
+            k = h(u8n([0x01]), seed); // k = hmac(k || v || 0x01 || seed)
+            v = h(); // v = hmac(k || v)
+        };
+        const gen = () => {
+            if (i++ >= 1000)
+                err(_e);
+            v = h(); // v = hmac(k || v)
+            return v;
+        };
+        return (seed, pred) => {
+            reset();
+            reseed(seed); // Steps D-G
+            let res = undefined; // Step H: grind until k is in [1..n-1]
+            while (!(res = pred(gen())))
+                reseed(); // test predicate until it returns ok
+            reset();
+            return res;
+        };
+    }
+}
+;
+/** ECDSA signature generation. via secg.org/sec1-v2.pdf 4.1.2 + RFC6979 deterministic k. */
+/**
+ * Sign a msg hash using secp256k1. Async.
+ * It is advised to use `extraEntropy: true` (from RFC6979 3.6) to prevent fault attacks.
+ * Worst case: if randomness source for extraEntropy is bad, it would be as secure as if
+ * the option has not been used.
+ * @param msgh - message HASH, not message itself e.g. sha256(message)
+ * @param priv - private key
+ * @param opts - `lowS: true` to prevent malleability (s >= CURVE.n/2), `extraEntropy: boolean | Hex` to improve sig security.
+ */
+const signAsync = async (msgh, priv, opts = optS) => {
+    const { seed, k2sig } = prepSig(msgh, priv, opts); // Extract arguments for hmac-drbg
+    return hmacDrbg(true)(seed, k2sig); // Re-run drbg until k2sig returns ok
+};
+/**
+ * Sign a msg hash using secp256k1.
+ * It is advised to use `extraEntropy: true` (from RFC6979 3.6) to prevent fault attacks.
+ * Worst case: if randomness source for extraEntropy is bad, it would be as secure as if
+ * the option has not been used.
+ * @param msgh - message HASH, not message itself e.g. sha256(message)
+ * @param priv - private key
+ * @param opts - `lowS: true` to prevent malleability (s >= CURVE.n/2), `extraEntropy: boolean | Hex` to improve sig security.
+ * @example
+ * const sig = sign(sha256('hello'), privKey, { extraEntropy: true }).toCompactRawBytes();
+ */
+const sign = (msgh, priv, opts = optS) => {
+    const { seed, k2sig } = prepSig(msgh, priv, opts); // Extract arguments for hmac-drbg
+    return hmacDrbg(false)(seed, k2sig); // Re-run drbg until k2sig returns ok
+};
+/**
+ * Verify a signature using secp256k1.
+ * @param sig - signature, 64-byte or Signature instance
+ * @param msgh - message HASH, not message itself e.g. sha256(message)
+ * @param pub - public key
+ * @param opts - { lowS: true } is default, prohibits s >= CURVE.n/2 to prevent malleability
+ */
+const verify = (sig, msgh, pub, opts = optV) => {
+    let { lowS } = opts; // ECDSA signature verification
+    if (lowS == null)
+        lowS = true; // Default lowS=true
+    if ('strict' in opts)
+        err('option not supported'); // legacy param
+    let sig_, h, P; // secg.org/sec1-v2.pdf 4.1.4
+    const rs = sig && typeof sig === 'object' && 'r' in sig; // Previous ver supported DER sigs. We
+    if (!rs && (toU8(sig).length !== 2 * fLen)) // throw error when DER is suspected now.
+        err('signature must be 64 bytes');
+    try {
+        sig_ = rs ? new Signature(sig.r, sig.s).assertValidity() : Signature.fromCompact(sig);
+        h = bits2int_modN(toU8(msgh)); // Truncate hash
+        P = pub instanceof Point ? pub.ok() : Point.fromHex(pub); // Validate public key
+    }
+    catch (e) {
+        return false;
+    } // Check sig for validity in both cases
+    if (!sig_)
+        return false;
+    const { r, s } = sig_;
+    if (lowS && high(s))
+        return false; // lowS bans sig.s >= CURVE.n/2
+    let R;
+    try {
+        const is = inv(s, N); // s^-1
+        const u1 = M(h * is, N); // u1 = hs^-1 mod n
+        const u2 = M(r * is, N); // u2 = rs^-1 mod n
+        R = G.mulAddQUns(P, u1, u2).aff(); // R = u1⋅G + u2⋅P
+    }
+    catch (error) {
+        return false;
+    }
+    if (!R)
+        return false; // stop if R is identity / zero point
+    const v = M(R.x, N); // R.x must be in N's field, not P's
+    return v === r; // mod(R.x, n) == r
+};
+/**
+ * Elliptic Curve Diffie-Hellman (ECDH) on secp256k1.
+ * Result is **NOT hashed**. Use hash on it if you need.
+ * @param privA private key A
+ * @param pubB public key B
+ * @param isCompressed 33-byte or 65-byte output
+ * @returns public key C
+ */
+const getSharedSecret = (privA, pubB, isCompressed = true) => {
+    return Point.fromHex(pubB).mul(toPriv(privA)).toRawBytes(isCompressed); // ECDH
+};
+const hashToPrivateKey = (hash) => {
+    hash = toU8(hash); // produces private keys with modulo bias
+    if (hash.length < fLen + 8 || hash.length > 1024)
+        err('expected 40-1024b'); // being neglible.
+    const num = M(b2n(hash), N - 1n); // takes n+8 bytes
+    return n2b(num + 1n); // returns (hash mod n-1)+1
+};
+/** Math, hex, byte helpers. Not in `utils` because utils share API with noble-curves. */
+const etc = {
+    hexToBytes: h2b,
+    bytesToHex: b2h,
+    concatBytes: concatB,
+    bytesToNumberBE: b2n,
+    numberToBytesBE: n2b,
+    mod: M,
+    invert: inv, // math utilities
+    hmacSha256Async: async (key, ...msgs) => {
+        const c = cr(); // async HMAC-SHA256, no sync built-in!
+        const s = c && c.subtle; // For React Native support, see README.
+        if (!s)
+            return err('etc.hmacSha256Async or crypto.subtle must be defined'); // Uses webcrypto built-in cryptography.
+        const k = await s.importKey('raw', key, { name: 'HMAC', hash: { name: 'SHA-256' } }, false, ['sign']);
+        return u8n(await s.sign('HMAC', k, concatB(...msgs)));
+    },
+    hmacSha256Sync: _hmacSync, // For TypeScript. Actual logic is below
+    hashToPrivateKey: hashToPrivateKey,
+    randomBytes: (len = 32) => {
+        const crypto = cr(); // Must be shimmed in node.js <= 18 to prevent error. See README.
+        if (!crypto || !crypto.getRandomValues)
+            err('crypto.getRandomValues must be defined');
+        return crypto.getRandomValues(u8n(len));
+    },
+};
+/** Curve-specific utilities for private keys. */
+const utils = {
+    normPrivateKeyToScalar: toPriv,
+    isValidPrivateKey: (key) => { try {
+        return !!toPriv(key);
+    }
+    catch (e) {
+        return false;
+    } },
+    randomPrivateKey: () => hashToPrivateKey(etc.randomBytes(fLen + 16)), // FIPS 186 B.4.1.
+    precompute: (w = 8, p = G) => { p.multiply(3n); w; return p; }, // no-op
+};
+Object.defineProperties(etc, { hmacSha256Sync: {
+        configurable: false, get() { return _hmacSync; }, set(f) { if (!_hmacSync)
+            _hmacSync = f; },
+    } });
+const W = 8; // Precomputes-related code. W = window size
+const precompute = () => {
+    const points = []; // 10x sign(), 2x verify(). To achieve this,
+    const windows = 256 / W + 1; // app needs to spend 40ms+ to calculate
+    let p = G, b = p; // a lot of points related to base point G.
+    for (let w = 0; w < windows; w++) { // Points are stored in array and used
+        b = p; // any time Gx multiplication is done.
+        points.push(b); // They consume 16-32 MiB of RAM.
+        for (let i = 1; i < 2 ** (W - 1); i++) {
+            b = b.add(p);
+            points.push(b);
+        }
+        p = b.double(); // Precomputes don't speed-up getSharedKey,
+    } // which multiplies user point by scalar,
+    return points; // when precomputes are using base point
+};
+let Gpows = undefined; // precomputes for base point G
+const wNAF = (n) => {
+    // Compared to other point mult methods,
+    const comp = Gpows || (Gpows = precompute()); // stores 2x less points using subtraction
+    const neg = (cnd, p) => { let n = p.negate(); return cnd ? n : p; }; // negate
+    let p = I, f = G; // f must be G, or could become I in the end
+    const windows = 1 + 256 / W; // W=8 17 windows
+    const wsize = 2 ** (W - 1); // W=8 128 window size
+    const mask = BigInt(2 ** W - 1); // W=8 will create mask 0b11111111
+    const maxNum = 2 ** W; // W=8 256
+    const shiftBy = BigInt(W); // W=8 8
+    for (let w = 0; w < windows; w++) {
+        const off = w * wsize;
+        let wbits = Number(n & mask); // extract W bits.
+        n >>= shiftBy; // shift number by W bits.
+        if (wbits > wsize) {
+            wbits -= maxNum;
+            n += 1n;
+        } // split if bits > max: +224 => 256-32
+        const off1 = off, off2 = off + Math.abs(wbits) - 1; // offsets, evaluate both
+        const cnd1 = w % 2 !== 0, cnd2 = wbits < 0; // conditions, evaluate both
+        if (wbits === 0) {
+            f = f.add(neg(cnd1, comp[off1])); // bits are 0: add garbage to fake point
+        }
+        else { //          ^ can't add off2, off2 = I
+            p = p.add(neg(cnd2, comp[off2])); // bits are 1: add to result point
+        }
+    }
+    return { p, f }; // return both real and fake points for JIT
+}; // !! you can disable precomputes by commenting-out call of the wNAF() inside Point#mul()
+
+return {G,Point,N:CURVE.n,I}
+})();
+const Proof=(()=>{
+ const {G,Point,N,I}=EC, B=20, tag='ProofBIM/z-mm/v1'
+ function check(x){if(!x)throw Error('Podaci ne odgovaraju zahtevu ili dokaz nije ispravan.')}
+ const hex=x=>x.toString(16).padStart(64,'0')
+ const mod=x=>(x%N+N)%N
+ const mul=(p,x)=>mod(x)===0n?I:p.multiply(mod(x))
+ const sub=(a,b)=>a.add(b.negate())
+ const dig=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data)))),x=>x.toString(16).padStart(2,'0')).join('')
+ function rand(){for(;;){let n=BigInt('0x'+Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join(''));if(n>0n&&n<N)return n}}
+ function scalar(x){check(typeof x==='string'&&/^[0-9a-f]{64}$/.test(x));let n=BigInt('0x'+x);check(n<N);return n}
+ function point(x){check(typeof x==='string'&&/^0[23][0-9a-f]{64}$/.test(x));return Point.fromHex(x)}
+ async function basis(){
+  for(let i=0;;i++){const x=await dig([tag,'base',i]);try{return point('02'+x)}catch{}}
+ }
+ const key=(xy,C)=>dig([tag,'model',xy,C])
+ const challenge=async(ctx,D,A)=>BigInt('0x'+await dig([tag,'or',...ctx,D,...A.map(p=>p.toHex())]))%N
+ function bounds(h){check(Number.isInteger(h)&&h>=0&&h<=500000)}
+ function count(n){if(n<3||n>256)throw Error('Za dokaz izaberi 3–256 temena. Veliki modeli imaju samo lokalnu proveru.')}
+ const tick=()=>new Promise(resolve=>setTimeout(resolve,0))
+ async function proveAxis(m,h,progress,bits,ctx){
+  bounds(h);count(m.z.length)
+  if(m.z.some(z=>z>h||h-z>=2**bits))throw Error('Dokaz nije moguć. Proveri kotu, jedinice i opseg modela.')
+  const H=await basis(),rows=[]
+  for(let i=0;i<m.z.length;i++){
+   let left=mod(-m.r[i]),row=[]
+   for(let j=0;j<bits;j++){
+    const b=((h-m.z[i])>>j)&1,f=1-b,U=mul(H,1n<<BigInt(j))
+    const r=j===bits-1?left:rand();left=mod(left-r)
+    const D=mul(G,r).add(b?U:I),P=[D,sub(D,U)]
+    const k=rand(),A=[],e=[],s=[]
+    A[b]=mul(G,k);e[f]=rand();s[f]=rand()
+    A[f]=sub(mul(G,s[f]),mul(P[f],e[f]))
+    const d=D.toHex()
+    e[b]=mod(await challenge([ctx,h,i,j],d,A)-e[f]);s[b]=mod(k+e[b]*r)
+    row.push([d,...e.map(hex),...s.map(hex)])
+   }
+   rows.push(row);progress(i+1,m.z.length);await tick()
+  }
+  return rows
+ }
+ async function verifyAxis(C,rows,id,h,progress,bits){
+  check(Array.isArray(rows)&&rows.length===C.length)
+  const H=await basis(),limit=mul(H,BigInt(h))
+  for(let i=0;i<C.length;i++){
+   let sum=I;const row=rows[i],target=sub(limit,point(C[i]))
+   check(Array.isArray(row)&&row.length===bits)
+   for(let j=0;j<bits;j++){
+    let a=row[j];check(Array.isArray(a)&&a.length===5)
+    let D=point(a[0]),P=[D,sub(D,mul(H,1n<<BigInt(j)))]
+    let [e0,e1,s0,s1]=a.slice(1).map(scalar)
+    let A=[sub(mul(G,s0),mul(P[0],e0)),sub(mul(G,s1),mul(P[1],e1))]
+    check(mod(e0+e1)===await challenge([id,h,i,j],a[0],A))
+    sum=sum.add(D)
+   }
+   check(sum.equals(target));progress(i+1,C.length);await tick()
+  }
+  return true
+ }
+ // Share each axis commitment between its two signed inequalities.
+ // Coordinates are ordered x0,y0,z0,x1,y1,z1,... throughout.
+ const format='ProofBIM/box-40000x30000-mm/v2'
+ const modelID=(mesh,C)=>dig([format,'model',mesh,C])
+ async function commit(V,F,prev){
+  count(V.length)
+  const xyz=V.flatMap(v=>{
+   check(v.length===3&&v.every(x=>Number.isFinite(x)&&Math.abs(x)<=1e6))
+   return v.map(x=>Math.round(x*1000))
+  })
+  if(prev)check(prev.format===format&&Array.isArray(prev.r))
+  const H=await basis(),r=prev?prev.r.map(scalar):xyz.map(rand),salt=prev?prev.salt:hex(rand())
+  check(r.length===xyz.length&&r.every(x=>x>0n)&&scalar(salt)>0n)
+  const mesh=await dig([format,'faces',salt,F])
+  const C=xyz.map((v,i)=>mul(G,r[i]).add(mul(H,BigInt(v))).toHex())
+  return {format,id:await modelID(mesh,C),mesh,C,r,xyz,salt}
+ }
+ function rules(h,d){
+  bounds(h);check(Number.isInteger(d)&&d>=0&&d<=14990)
+  return [[2,1,h,B],[0,1,20000-d,16],[0,-1,20000-d,16],
+          [1,1,15000-d,15],[1,-1,15000-d,15]]
+ }
+ const axis=(a,k)=>a.filter((_,i)=>i%3===k)
+ const context=(id,h,d,j)=>[format,id,h,d,j]
+ const step=(cb,j)=>(i,n)=>cb(j*n+i,5*n)
+ async function prove(m,h,d,progress=()=>{}){
+  const limits=rules(h,d),rows=[]
+  check(m.format===format)
+  const inputs=limits.map(([k,sign,cap,bits])=>{
+   const z=axis(m.xyz,k).map(x=>sign*x)
+   if(z.some(v=>cap-v<0||cap-v>=2**bits))throw Error('Model izlazi iz dozvoljenog prostora ili opsega dokaza.')
+   return {z,r:axis(m.r,k).map(x=>BigInt(sign)*x)}
+  })
+  for(const [j,[,,cap,bits]] of limits.entries()){
+   rows.push(await proveAxis(inputs[j],cap,step(progress,j),bits,context(m.id,h,d,j)))
+  }
+  return {format,h,d,mesh:m.mesh,C:m.C,rows}
+ }
+ async function verify(p,id,h,d,progress=()=>{}){
+  const limits=rules(h,d)
+  check(p&&p.format===format&&p.h===h&&p.d===d&&Array.isArray(p.C)&&p.C.length%3===0)
+  count(p.C.length/3)
+  check(Array.isArray(p.rows)&&p.rows.length===5&&typeof p.mesh==='string'&&/^[a-f0-9]{64}$/.test(p.mesh))
+  check(id===await modelID(p.mesh,p.C))
+  for(const [j,[k,sign,cap,bits]] of limits.entries()){
+   const C=axis(p.C,k).map(x=>sign===1?x:point(x).negate().toHex())
+   await verifyAxis(C,p.rows[j],context(id,h,d,j),cap,step(progress,j),bits)
+  }
+  return true
+ }
+ // Only an explicit legacy request accepts a height-only proof.
+ async function legacy(p,id,h,progress=()=>{}){
+  bounds(h);check(p&&p.format===tag&&p.h===h&&Array.isArray(p.C))
+  count(p.C.length)
+  check(typeof p.xy==='string'&&/^[a-f0-9]{64}$/.test(p.xy)&&id===await key(p.xy,p.C))
+  return verifyAxis(p.C,p.rows,id,h,progress,B)
+ }
+  // A review binds the project reference, random request ID and exact limits.
+ const kind='ProofBIM/brief/v1',schema='ProofBIM/review/v1'
+ const fields=['width','depth','height','west','east','south','north']
+ function brief(b){
+  check(b&&b.format===kind&&typeof b.ref==='string'&&/^[a-zA-Z0-9][ a-zA-Z0-9_./-]{0,79}$/.test(b.ref))
+  check(typeof b.request==='string'&&/^[a-f0-9]{32}$/.test(b.request))
+  const clean={format:kind,ref:b.ref,request:b.request}
+  for(const k of fields){
+   const v=b[k]
+   check(Number.isSafeInteger(v)&&v>=0&&v<=500000)
+   clean[k]=v
+  }
+  check(Object.keys(clean).length===Object.keys(b).length)
+  check(b.height>0&&b.width>0&&b.depth>0&&b.width%2===0&&b.depth%2===0)
+  check(2*Math.max(b.west,b.east)<b.width&&2*Math.max(b.south,b.north)<b.depth)
+  return clean
+ }
+ function envelope(b){
+  const {height:h,width:w,depth:l,east:e,west:a,north:n,south:s}=brief(b)
+  return [[2,1,h,20],[0,1,w/2-e,19],[0,-1,w/2-a,19],[1,1,l/2-n,19],[1,-1,l/2-s,19]]
+ }
+ async function issue(m,b,progress=()=>{}){
+  const limits=envelope(b),request=await dig(brief(b)),rows=[]
+  check(m.format===format)
+  for(const [j,[k,sign,cap,bits]] of limits.entries()){
+   const z=axis(m.xyz,k).map(x=>sign*x),r=axis(m.r,k).map(x=>BigInt(sign)*x)
+   rows.push(await proveAxis({z,r},cap,step(progress,j),bits,[schema,request,m.id,j]))
+  }
+  return {format:schema,request,mesh:m.mesh,C:m.C,rows}
+ }
+ async function review(p,id,b,progress=()=>{}){
+  const limits=envelope(b),request=await dig(brief(b))
+  check(p&&p.format===schema&&p.request===request&&Array.isArray(p.C)&&p.C.length%3===0)
+  count(p.C.length/3)
+  check(p.C.every(x=>typeof x==='string'&&/^0[23][a-f0-9]{64}$/.test(x)))
+  check(Array.isArray(p.rows)&&p.rows.length===5&&typeof p.mesh==='string'&&/^[a-f0-9]{64}$/.test(p.mesh))
+  check(id===await modelID(p.mesh,p.C))
+  for(const [j,[k,sign,cap,bits]] of limits.entries()){
+   const C=axis(p.C,k).map(x=>sign===1?x:point(x).negate().toHex())
+   await verifyAxis(C,p.rows[j],[schema,request,id,j],cap,step(progress,j),bits)
+  }
+  return true
+ }
+
+ return {commit,brief,envelope,issue,review}
+})();
+
+function box(x,y,z,w,d,h){
+ let i=V.length
+ for(let t of [z,z+h])for(let [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])V.push([x+a*w/2,y+b*d/2,t])
+ for(let [a,b,k,l] of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])F.push([i+a,i+b,i+k],[i+a,i+k,i+l])
+}
+function parseOBJ(s,scale,axis){
+ const v=[],f=[],fail=i=>{throw Error('Invalid or unsupported OBJ at line '+i)}
+ let i=0
+ for(let line of s.split(/\r?\n/)){
+ i++;let [cmd,...a]=line.split('#')[0].trim().split(/\s+/)
+ if(!cmd)continue
+ if(cmd==='v'){
+ if(a.length!==3||a.some(n=>!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(n))||v.length>=150000)fail(i)
+ let [x,y,z]=a.map(n=>Number(n)*scale)
+ if([x,y,z].some(n=>!Number.isFinite(n)||Math.abs(n)>1e6))fail(i)
+ v.push(axis==='Z'?[x,y,z]:[x,-z,y])
+ }else if(cmd==='f'){
+ if(a.length<3||f.length+a.length-2>250000)fail(i)
+ let ids=a.map(token=>{let n=token.split('/')[0];if(!/^-?\d+$/.test(n))fail(i);let j=+n<0?v.length+Number(n):Number(n)-1;if(j<0||j>=v.length)fail(i);return j})
+ for(let j=2;j<ids.length;j++)f.push([ids[0],ids[j-1],ids[j]])
+ }else if(!['vt','vn','o','g','usemtl','mtllib','s'].includes(cmd))fail(i)
+ }
+ if(!f.length)throw Error('No faces found in the model.')
+ return [v,f]
+}
+
+const $=id=>document.getElementById(id),names=['Height','East','West','North','South']
+const text=(id,t)=>$(id).textContent=t
+function note(id,t='',cls=''){text(id,t);$(id).className='note '+cls}
+function save(name,obj){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function metric(target,k,v,cls=''){
+ const line=document.createElement('div'),a=document.createElement('span'),x=document.createElement('b')
+ line.className='line';a.textContent=k;x.textContent=v;x.className=cls;line.append(a,x);target.append(line)
+}
+function size(b){return b.width/1000+' × '+b.depth/1000+' m'}
+const keys=['width','depth','height','west','east','south','north']
+const fmt=n=>Number(n.toFixed(3))+' m'
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+for(let [i,k] of keys.entries()){
+ const l=document.createElement('label'),n=document.createElement('input')
+ l.textContent=['Width · E–W','Depth · N–S','Height cap','West setback','East setback','South setback','North setback'][i]+' (m)'
+ Object.assign(n,{type:'number',required:true,min:i<3?'.01':'0',max:'500',step:'.01',id:k})
+ l.append(n);$('dimensions').append(l)
+}
+let issued=null
+function draft(){
+ const b=sample();b.ref=$('ref').value.trim()
+ for(let k of keys)b[k]=Math.round(Number($(k).value)*1000)
+ return Proof.brief(b)
+}
+function plan(){
+ try{
+  const b=draft(),w=(b.width-b.east-b.west)/1000,d=(b.depth-b.north-b.south)/1000
+  note('briefError');text('area',fmt(w)+' × '+fmt(d)+' buildable')
+  text('planText','Site '+size(b)+' · Maximum elevation '+fmt(b.height/1000)+'. Blue marks the permitted footprint.')
+  $('plan').hidden=false;paint($('plan'),b,[],[],false,false,true)
+ }catch{note('briefError','Check the project reference and dimensions. Use letters A–Z, numbers, spaces, /, dot, dash or underscore. Each setback must be less than half its site dimension.','error');$('plan').hidden=true;text('area','Invalid brief');text('planText','')}
+}
+function edit(){issued=null;$('use').hidden=true;note('sent');plan()}
+function reset(){const b=sample();$('ref').value=b.ref;for(let k of keys)$(k).value=b[k]/1000;edit()}
+$('spec').oninput=edit;$('reset').onclick=reset
+$('spec').onsubmit=e=>{
+ e.preventDefault()
+ try{issued={...draft(),request:uid()};save('Brief-'+issued.request+'.json',issued)
+ note('sent','Request '+issued.request+' created. Keep this exact file. A new download creates a different request.','good');$('use').hidden=false}
+ catch{plan()}
+}
+let V=[],F=[],b=sample(),demo=true,rev=false,flat=false,raw='',filename='',loading=0,job=0,checkJob=0,model,proof,eligible=false
+function invalidate(){
+ job++;model=proof=null;eligible=false
+ for(let k of ['bound','ready','progress','cancel'])$(k).hidden=true
+ $('mid').value='';$('bind').disabled=$('copyBrief').disabled=true;$('bind').hidden=false
+ $('prove').disabled=false;text('copy','Copy ID');note('info')
+}
+function visualize(){
+ if(!b||!V.length)return
+ paint($('modelCanvas'),b,V,F,demo,false,flat)
+ $('iso').setAttribute('aria-pressed',!flat);$('flat').setAttribute('aria-pressed',flat)
+}
+function update(){
+ invalidate()
+ $('versions').hidden=!demo;$('fix').hidden=true;$('modelCanvas').hidden=true
+ $('first').setAttribute('aria-pressed',!rev);$('second').setAttribute('aria-pressed',rev)
+ text('refName',b?b.ref:'Brief required');text('modelName',demo?'Riverside House · Rev '+(rev?'B':'A'):filename||'Load a model')
+ text('subtitle',b?'Site '+size(b)+' · '+(demo?'Demo brief':'Request '+b.request):'Choose the original brief below.')
+ text('summary','');text('metrics','');text('state','Awaiting input');note('advice')
+ $('copyBrief').disabled=!b
+ if(!b||!V.length){note('advice','Select a brief and an OBJ below to start the local check.');return}
+ $('modelCanvas').hidden=false;visualize()
+ const failures=[]
+ let range=true
+ for(let [j,[k,sign,cap,bits]] of Proof.envelope(b).entries()){
+  let peak=-Infinity
+  for(const p of V){peak=Math.max(peak,p[k]*sign);if(cap-sign*Math.round(p[k]*1000)>=2**bits)range=false}
+  const delta=cap/1000-peak,bound=j===0?0:(k===0?b.width:b.depth)/2000
+  const value=j===0?peak:bound-peak,target=j===0?cap/1000:bound-cap/1000
+  const ok=delta>=-1e-9
+  metric($('metrics'),names[j]+' '+(j===0?'≤ ':'≥ ')+fmt(target),(ok?'✓ ':'× ')+fmt(value),ok?'':'fail')
+  if(!ok)failures.push(names[j]+(j?' setback short by ':' exceeds cap by ')+(-delta<.001?'<1 mm':fmt(-delta)))
+ }
+ text('state',failures.length?'Revision needed':'All five limits met')
+ text('summary',V.length.toLocaleString('en')+' vertices · '+F.length.toLocaleString('en')+' triangles · Local preview only')
+ note('advice',failures.length?failures.join('. ')+'.':'Within the brief. Generate a proof to share the result.',''+(failures.length?'error':'good'))
+ $('fix').hidden=!demo||rev
+ eligible=!failures.length&&range&&V.length<=256
+ $('bind').disabled=!eligible
+ if(!eligible)note('info',failures.length?'Resolve the highlighted limits first.':!range?'A vertex is more than 1,048.575 m below the height cap.':'Local check only. Proofs support up to 256 vertices.','error')
+}
+function showDemo(ok){
+ loading++;b=sample();demo=true;rev=ok;flat=false;filename=raw='';V=building(ok);F=[]
+ for(let i=0;i<V.length;i+=8)for(const [a,c,d,e] of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])F.push([i+a,i+c,i+d],[i+a,i+d,i+e])
+ $('requestFile').value=$('obj').value='';note('loadError');update()
+}
+$('first').onclick=$('demo').onclick=()=>showDemo(false)
+$('second').onclick=$('fix').onclick=()=>showDemo(true)
+$('iso').onclick=()=>{flat=false;visualize()};$('flat').onclick=()=>{flat=true;visualize()}
+$('copyBrief').onclick=()=>save('Brief-'+b.request+'.json',b)
+let ownBrief=null
+$('use').onclick=()=>{ownBrief=issued;$('requestFile').value='';loadInputs()}
+async function json(file,max){if(!file||file.size>max)throw Error();return JSON.parse(await file.text())}
+async function loadInputs(){
+ const v=++loading
+ demo=false;b=null;V=[];F=[];filename='';note('loadError');update()
+ try{
+  const request=$('requestFile').files[0],file=$('obj').files[0]
+  const chosen=request?Proof.brief(await json(request,2048)):ownBrief
+  if(v!==loading)return
+  if(!chosen){note('loadError','Select your original brief or create one in step 01.');return}
+  b=chosen;update()
+  if(!file)return
+  if(file.size>12000000)throw Error('OBJ exceeds 12 MB.')
+  const data=await file.text()
+  if(v!==loading)return
+  ;[V,F]=parseOBJ(data,Number($('unit').value),$('up').value);filename=file.name;update()
+ }catch(e){if(v===loading){V=[];F=[];update();note('loadError',b?e.message:'Invalid request. Select a ProofBIM brief JSON.','error')}}
+}
+for(let k of ['requestFile','obj','unit','up'])$(k).onchange=loadInputs
+$('bind').onclick=async()=>{
+ if(!eligible)return
+ const t=++job;$('bind').disabled=true;note('info','Creating model ID…')
+ try{
+  const m=await Proof.commit(V,F)
+  if(t!==job)return
+  model=m;$('mid').value=m.id;$('bind').hidden=true;$('bound').hidden=false;note('info')
+ }catch{if(t===job){note('info','Unable to create ID. Use HTTPS in a modern browser.','error');$('bind').disabled=false}}
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(model.id);text('copy','Copied ✓')}catch{$('mid').select()}}
+$('cancel').onclick=()=>{job++;$('progress').hidden=$('cancel').hidden=true;$('prove').disabled=false;note('info','Cancelled.')}
+$('prove').onclick=async()=>{
+ if(!model||!eligible)return
+ const t=++job,start=performance.now()
+ $('ready').hidden=true;proof=null;$('prove').disabled=true;$('progress').hidden=$('cancel').hidden=false
+ $('progress').value=0;note('info','Generating proof…')
+ try{
+  const result=await Proof.issue(model,b,(i,n)=>{
+   if(t!==job)throw Error()
+   $('progress').value=i/n;note('info','Generating · '+names[Math.floor((i-1)*5/n)]+' · '+Math.round(i*100/n)+'%')
+  })
+  if(t!==job)return
+  proof=result;$('ready').hidden=false
+  note('info','Proof generated in '+((performance.now()-start)/1000).toFixed(1)+' s · '+Math.ceil(JSON.stringify(proof).length/1024)+' KiB. Verification pending.','good')
+ }catch{if(t===job)note('info','Unable to generate proof. Check the model and limits.','error')}
+ finally{if(t===job){$('prove').disabled=false;$('progress').hidden=$('cancel').hidden=true}}
+}
+$('save').onclick=()=>save('Proof-'+model.id.slice(0,12)+'.json',proof)
+const waiting=$('receipt').innerHTML
+function clearResult(){
+ checkJob++;$('receipt').innerHTML=waiting;$('print').hidden=true;$('verifyBtn').disabled=false;note('message')
+}
+$('reviewForm').oninput=clearResult;$('clear').onclick=()=>{$('reviewForm').reset();clearResult()}
+async function verify(trial){
+ clearResult();const t=checkJob
+ $('verifyBtn').disabled=true;note('message','Checking submission…')
+ try{
+  const brief=trial?b:Proof.brief(await json($('original').files[0],2048))
+  const id=trial?model.id:$('expected').value
+  const p=trial?proof:await json($('proofFile').files[0],10000000)
+  if(t!==checkJob)return
+  await Proof.review(p,id,brief,(i,n)=>{
+   if(t!==checkJob)throw Error()
+   note('message',(trial?'Same-session test · ':'')+'Verifying '+names[Math.floor((i-1)*5/n)]+' · '+Math.round(i*100/n)+'%')
+  })
+  if(t!==checkJob)return
+  note('message',trial?'Verified using the current session. For independent review, use the original brief and a separately agreed ID.':'Proof verified for this request and model ID.','good')
+  const el=$('receipt')
+  el.innerHTML='<h2>✓ Five limits verified</h2><p></p>'
+  el.querySelector('p').textContent=trial?'Same-session test · ID supplied by the model workspace':'File verification · ID supplied by reviewer'
+  metric(el,'Project',brief.ref);metric(el,'Site',size(brief));metric(el,'Vertices',p.C.length/3)
+  for(let [i,k] of ['height','east','west','north','south'].entries())metric(el,names[i],(i?'≥ ':'≤ ')+fmt(brief[k]/1000))
+  for(let [k,value] of [['Request',brief.request],['Model ID',id],['Brief SHA-256',p.request],['Local check time (UTC)',new Date().toISOString()]]){
+   const x=document.createElement('code');x.textContent=k+' · '+value;x.style.marginTop='12px';el.append(x)
+  }
+  const warning=document.createElement('p');warning.className='muted';warning.textContent='Experimental check of committed millimetre coordinates. Z must also be within 1,048.575 m below the cap. No assessment of completeness, orientation or legal compliance. This printout is unsigned. Recheck the proof files independently.';el.append(warning)
+  $('print').hidden=false
+ }catch{if(t===checkJob)note('message','Verification failed. Check the original brief, registered model ID and proof file.','error')}
+ finally{if(t===checkJob)$('verifyBtn').disabled=false}
+}
+$('reviewForm').onsubmit=e=>{e.preventDefault();verify(false)}
+$('preview').onclick=()=>{$('reviewForm').reset();location.hash='verify';verify(true)}
+$('print').onclick=()=>window.print()
+function route(){
+ const current=['brief','model','verify'].includes(location.hash.slice(1))?location.hash.slice(1):'brief'
+ for(const id of ['brief','model','verify'])$(id).hidden=id!==current
+ for(const link of document.querySelectorAll('.tabs a'))link.toggleAttribute('aria-current',link.hash==='#'+current)
+ text('heading',{brief:'Create a project brief',model:'Check a design',verify:'Review a proof'}[current])
+ if(current==='model')visualize()
+ if(current==='brief')plan()
+ if(current!=='verify')clearResult()
+ window.scrollTo(0,0)
+}
+window.onhashchange=route;window.onresize=()=>{if(!$('model').hidden)visualize();if(!$('brief').hidden)plan()}
+reset();showDemo(false);route()
+</script></html>

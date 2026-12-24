@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM — Private building envelope checks</title>
+<meta name="description" content="Check a concept design against a client's height and setback limits. Share a verifiable proof while keeping your OBJ file local.">
+<style>COMMON_CSS</style>
+SITE_NAV
+<main><div class="hero"><div class="wrap split">
+<div class="intro"><div class="eyebrow"><i></i> Private design review</div>
+<h1>Prove the fit.<br>Keep the model.</h1>
+<p>Show a client that your design meets their height and setback limits without handing over the 3D file.</p>
+<div class="actions"><a class="btn blue" href="review.html#model">Try the demo <span>→</span></a><a class="btn" href="review.html#brief">Create a brief</a></div>
+</div>
+<figure><canvas id="drawing" role="img" aria-label="Axonometric drawing of a terraced building inside a blue construction envelope"></canvas>
+<figcaption><div><b>Riverside House</b> <small> / Concept review</small></div><div class="switch"><button id="a">Rev A</button><button id="b" aria-pressed="true">Rev B</button></div></figcaption>
+<div class="result" id="outcome" aria-live="polite"></div></figure>
+</div></div>
+<section id="workflow" class="wrap pad"><div class="eyebrow"><i></i> How it works</div><h2>From project brief to verified result</h2>
+<div class="steps"><div><small>01 &nbsp; / &nbsp; Developer</small><h3>Define the limits</h3><p>Set the plot size, maximum elevation and four setbacks. Send the brief to the shortlisted design teams.</p><a href="review.html#brief">Create brief →</a></div>
+<div><small>02 &nbsp; / &nbsp; Architect</small><h3>Check the proposal</h3><p>Load an OBJ locally. See which side crosses the boundary, revise the design and generate a proof for the agreed model ID.</p><a href="review.html#model">Check model →</a></div>
+<div><small>03 &nbsp; / &nbsp; Reviewer</small><h3>Verify the submission</h3><p>Use your original brief, the agreed ID and the proof. Print a review record without receiving the geometry.</p><a href="review.html#verify">Verify proof →</a></div></div></section>
+<section class="wrap scope" id="scope"><div><div class="eyebrow"><i></i> Scope & privacy</div><h2>Before you share</h2></div><div>
+<details open><summary>What does the proof establish?</summary><p>The committed vertices, rounded to millimetres, meet five limits for a rectangular site. The brief determines the limits. This prototype cannot establish model completeness, authorship, actual site alignment or regulatory approval.</p></details>
+<details><summary>What does the reviewer receive?</summary><p>A proof reveals the vertex count and can be linked to its model ID and brief. It contains no raw vertex coordinates, materials or textures. Agree on the ID independently before review. Otherwise the submitter can substitute a different model.</p></details>
+<details><summary>Can I use a full BIM project?</summary><p>Use a non-confidential OBJ massing export. Local checks support up to 150,000 vertices and proofs support 3–256. A simplified export proves only that export. The experimental protocol has not been independently audited.</p></details>
+</div></section></main>
+SITE_FOOTER
+<script>DRAW_JS
+const a=document.querySelector('#a'),b=document.querySelector('#b'),o=document.querySelector('#outcome')
+let pass=true
+function render(){
+ const brief=sample(),v=building(pass)
+ paint(document.querySelector('canvas'),brief,v,[],true,true)
+ a.setAttribute('aria-pressed',!pass);b.setAttribute('aria-pressed',pass)
+ o.className='result '+(pass?'':'fail')
+ o.textContent=pass?'✓  All five limits met  ·  Local preview':'East setback short by 3 m  ·  Local preview'
+}
+a.onclick=()=>{pass=false;render()};b.onclick=()=>{pass=true;render()};window.onresize=render;render()
+</script></html>
