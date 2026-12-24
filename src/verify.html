@@ -1,0 +1,36 @@
+<!doctype html><html lang="sr-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Verifier</title>
+<style>body{background:#102e34;color:white;font:16px/1.55 system-ui;margin:6vh auto;max-width:680px;padding:22px}small{font:13px monospace;color:#81e0c2}h1{letter-spacing:-1px;margin-bottom:4px}form{padding:24px;border-radius:16px;background:#f3f6f4;color:#173739}input,button{padding:13px;border-radius:8px;font:inherit;box-sizing:border-box;width:100%;margin:6px 0 18px;border:1px solid #bdcdcb}button{background:#05725f;color:white;cursor:pointer}output{display:block;font-weight:600}p{color:#c3d7d6}button:disabled{opacity:.55}</style>
+<small>◈ ProofBIM / NEZAVISNA PROVERA</small><h1>Potvrdi maksimalnu kotu</h1>
+<p>Uzmi ID modela iz prethodno dogovorenog izvora. Limit unesi samostalno. Originalni model i privatni podaci ostaju kod autora.</p>
+<p><a style="color:#81e0c2" href="./">← Provera gabarita</a></p><button id="sample" type="button">Isprobaj javni dokaz za 24 m</button><p id="demoResult" role="status"></p><form><label>Dogovoreni ID modela<input id="id" required pattern="[a-f0-9]{64}" placeholder="64 heksadecimalna znaka" autocomplete="off"></label><label>Očekivani limit u metrima<input type="number" required min="0" max="500" step=".001" value="25" id="h"></label><label>Dokaz u JSON formatu<input type="file" required id="proof" accept=".json"></label><button>Proveri dokaz</button><output role="status"></output></form>
+<p>Eksperimentalni dokaz potvrđuje samo da je za svako vezano teme Z između limita umanjenog za 1.048.575 mm i samog limita. Važi za zaokružene milimetre. Ne potvrđuje identitet autora, kompletnost modela, odmak ili usklađenost sa propisima.</p>
+<script>
+CORE
+const $=x=>document.querySelector(x),form=$('form'),out=$('output')
+let version=0
+form.oninput=()=>{version++;out.textContent='';$('button').disabled=false}
+form.onsubmit=async e=>{
+ e.preventDefault();const v=++version
+ const file=$('#proof').files[0],id=$('#id').value,h=Math.round(Number($('#h').value)*1000)
+ $('button').disabled=true;out.style.color='#173739';out.textContent='Proveravam…'
+ try{
+ if(file.size>2200000)throw Error()
+ const p=JSON.parse(await file.text())
+ await Proof.verify(p,id,h,(i,n)=>{if(v!==version)throw Error();out.textContent='Provera · '+i+' / '+n})
+ if(v===version){out.style.color='#006958';out.textContent='✓ Dokaz važi za zadati ID i limit od '+h+' mm ('+p.C.length+' temena).'}
+ }catch{if(v===version){out.style.color='#aa3717';out.textContent='Provera nije uspela. Proveri ID, limit i sadržaj dokaza.'}}
+ finally{if(v===version)$('button').disabled=false}
+}
+if(typeof location!=='undefined' && location.protocol!=='file:'){
+ const sample=$('#sample'),result=$('#demoResult')
+ sample.onclick=async()=>{
+  sample.disabled=true
+  result.textContent='Učitavam javni primer…'
+  try{
+   const [id,p]=await Promise.all([fetch('./Example-ID.txt').then(r=>r.text()),fetch('./Example-proof.json').then(r=>r.json())])
+   await Proof.verify(p,id.trim(),24000,(i,n)=>result.textContent='Provera primera · '+i+' / '+n)
+   result.textContent='✓ Javni primer je prošao proveru za 24 m. Za svoj dokaz koristi obrazac ispod.'
+  }catch{result.textContent='Provera primera nije uspela.'}finally{sample.disabled=false}
+ }
+}else{$('#sample').hidden=true}
+</script></html>

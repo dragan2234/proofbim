@@ -1,0 +1,4 @@
+PRIVATE*.json
+*.obj
+!Example.obj
+ProofBIM-*.json
