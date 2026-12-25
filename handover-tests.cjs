@@ -1,4 +1,4 @@
-const fs=require('node:fs'),assert=require('node:assert/strict'),app=require('./test-app.cjs'),{file}=app
+const fs=require('node:fs'),assert=require('node:assert/strict'),{legacy:app,file}=require('./test-app.cjs')
 const submit={preventDefault(){}},N=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n
 const hex=n=>n.toString(16).padStart(64,'0'),last=(a,name)=>a.saved.filter(x=>x.name.startsWith(name)).at(-1)
 async function deliver({obj,opening,id,unit='1',up='Z'}){

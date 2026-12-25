@@ -2,3 +2,5 @@ PRIVATE*.json
 *.obj
 !Example.obj
 ProofBIM-*.json
+zk/node_modules/
+zk/target/

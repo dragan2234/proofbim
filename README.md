@@ -1,6 +1,6 @@
 # ProofBIM
 
-[Website](https://dragan2234.github.io/proofbim/?v=06) · [Review workspace](https://dragan2234.github.io/proofbim/review.html#model) · [Srpski demo 0.4](https://dragan2234.github.io/proofbim/ProofBIM-MVP.html) · [Older formats](README.txt)
+[Website](https://dragan2234.github.io/proofbim/?v=07) · [Review workspace](https://dragan2234.github.io/proofbim/review.html#model) · [Legacy verifier 0.5–0.6](https://dragan2234.github.io/proofbim/legacy.html) · [Srpski demo 0.4](https://dragan2234.github.io/proofbim/ProofBIM-MVP.html) · [Older formats](README.txt)
 
 Check that equipment fits a bay before you receive the 3D model, then check at handover that the delivered model is the one that was proven.
 
@@ -19,9 +19,9 @@ The second example, Riverside House, checks a fictional concept building against
 
 ## Private opening file
 
-A model ID is built from random values and can't be recomputed from the OBJ alone. `PRIVATE-opening-*.json` stores those values. Keep it private until handover. If it is lost, nobody can reproduce the ID. **Anyone who has this file and the proof can calculate every vertex coordinate**, even without the OBJ, so treat it like the model itself.
+A model ID includes a random 248-bit salt and can't be recomputed from the OBJ alone. `PRIVATE-opening-*.json` stores that salt. Keep it private until handover. If it is lost, nobody can reproduce the ID. **Anyone who has this file and the ID can test guesses of the model**, and a simple shape can be guessed, so treat it like the model itself.
 
-The file has exactly these fields: `format` (`ProofBIM/opening`), `version` (`1`), `scheme` (the model ID format), `id`, `vertices`, `salt` and `r` (three scalars per vertex). The page rejects other versions, unknown or missing fields, wrong lengths and scalars outside 1…n−1. The `id` field is only a hint for error messages. The result always comes from the recomputed ID. Private files from the 0.4 demo are not accepted.
+The file has exactly these fields: `format` (`ProofBIM/opening/v2`), `id`, `circuit`, `vertices` and `salt`. The page rejects other formats and unknown, missing or malformed fields. The `id` field is only a hint for error messages. The result always comes from the recomputed ID.
 
 Limits of the handover check:
 
@@ -32,18 +32,58 @@ Limits of the handover check:
 
 ## What the proof covers
 
-The original brief includes a reference, 128-bit request ID, width and depth, maximum height and four clearances. Every field is bound into the proof via a SHA-256 digest of the normalized brief. The earlier commitment format is reused for the XYZ model ID. The verification checks five inequalities over the same commitments. The public inputs disclose the brief, vertex count and linkable model ID. No server processes the OBJ. No analytics or third-party scripts.
+The brief includes a reference, 128-bit request ID, width and depth, maximum height and four clearances. Its SHA-256 digest and the five limits are public inputs. The reviewer's page always computes them from the reviewer's own brief, takes the model ID from the reviewer, and uses the verification keys shipped with the site. The proof shows that someone knows a model where:
 
-The bay or site is centred at the origin. +X is right or east, +Y is rear or north and Z is measured from a shared datum. The form accepts dimensions up to 500 m in centimetre steps. All four boundaries must leave the centre inside. Local checks use floating point coordinates with 1e-9 m tolerance. Proofs use millimetres rounded with Math.round. The Z range extends 1,048.575 m below the height limit. All vertices count, including unused ones. Local checks support up to 150,000 vertices, 250,000 triangles and 12 MB. Proofs and handover checks support 3–256 vertices. A simplified export covers only that export.
+- every vertex, in integer millimetres, meets all five limits, and
+- the model ID is the Poseidon2 hash of the format name, circuit size, salt, vertex count, faces digest and all coordinates in file order.
+
+There are two circuit sizes, for up to 256 and up to 2,048 vertices. Unused slots must be zero and can't hide a vertex. A proof reveals the brief, the model ID and which of the two sizes was used. The exact vertex count, faces and coordinates stay private. No server processes the OBJ. No analytics or third-party requests.
+
+The bay or site is centred at the origin. +X is right or east, +Y is rear or north and Z is measured from a shared datum. The form accepts dimensions up to 500 m in centimetre steps. All four boundaries must leave the centre inside. Local checks use floating point coordinates with 1e-9 m tolerance. Proofs use millimetres rounded with Math.round, within 1,048.576 m of the origin on every axis. In 0.6 the lowest Z was measured from the height limit instead. All vertices count, including unused ones. Local checks support up to 150,000 vertices, 250,000 triangles and 12 MB. A simplified export covers only that export.
 
 The system cannot establish completeness, authorship, correct placement, legally applicable constraints or compliance with building codes. A submitter could commit to arbitrary coordinates. An independently agreed ID is essential and cannot establish a connection to a real product or building on its own.
 
+## Proof system
+
+The circuit is written in [Noir](https://noir-lang.org) 1.0.0 and proved in the browser with [Barretenberg](https://github.com/AztecProtocol/aztec-packages) UltraHonk 6.0.0, in its zero-knowledge flavor. It runs in a Web Worker on one thread, because GitHub Pages can't send the headers that shared memory needs. All files in `fast/` are served from this site. [fast/manifest.json](fast/manifest.json) lists their versions, sizes and SHA-256 hashes, and the worker refuses any file that doesn't match.
+
+Measured in Chrome 159 on an Apple M1 Pro (16 GB, macOS 26.2), one thread, median of 5 runs:
+
+| Vertices | 0.6 prove | 0.6 verify | 0.6 file | 0.7 prove | 0.7 verify | 0.7 file |
+| --- | --- | --- | --- | --- | --- | --- |
+| 24 | 2.08 s | 3.06 s | 786 KB | 0.50 s | 0.03 s | 20 KB |
+| 256 | 22.26 s | 32.64 s | 8.4 MB | 0.51 s | 0.03 s | 20 KB |
+| 2,048 | not supported | | | 2.13 s | 0.03 s | 20 KB |
+
+These times start when all files are loaded. Starting a new worker adds about 0.13 s to the first ID and to each check, with files coming from a local server or the browser cache. The first visit also has to download 4.3 MB to verify, 6.5 MB to prove up to 256 vertices or 10 MB to prove up to 2,048. WebAssembly memory peaked at 46 MiB and 144 MiB. Phones and older computers were not measured.
+
+What you have to trust:
+
+- **No external audit.** This circuit and page have not been audited. The Barretenberg 6.0.0 sources list external audits of the zero-knowledge flavor as not started.
+- **The setup data.** The proofs use the public Aztec setup for BN254. If everyone who took part in that ceremony had colluded, they could create false proofs.
+- **The site itself.** Whoever controls the site controls the verifier. Use your own copy for an independent check.
+- **The agreed ID.** It has to come from the supplier through a separate channel before review.
+- **A known Barretenberg issue.** With [GHSA-73xc-j27q-wg75](https://github.com/advisories/GHSA-73xc-j27q-wg75) a crafted proof can crash the verifier. It is never accepted. The page rejects the proof data that triggers it, runs every check in its own worker, and never counts a crash as a pass.
+
+## Files from earlier versions
+
+New model IDs start with `pb2-`. IDs from 0.5 and 0.6 are 64 characters without a prefix. Their proofs and opening files work only in the [legacy verifier](legacy.html), and new files work only in the current workspace. With an old opening file and its proof, anyone can calculate every coordinate.
+
 ## Development
 
-Edit files in src/ and run `python3 build.py` to regenerate the self-contained HTML pages. Run all tests with Node 24 or later:
+Edit files in src/ and run `python3 build.py` to regenerate the HTML pages. The workspace needs a web server, for example `python3 -m http.server`, because browsers block workers on local files. The legacy pages also open directly from disk. Run all page tests with Node 24 or later:
 
     node run-tests.cjs
 
-It runs independent parts at the same time. `node tests.cjs` covers the 0.4 formats, `node review-tests.cjs` covers the brief, both examples and independent verification, and `node handover-tests.cjs` covers opening files and the full flow from brief to handover. Browser APIs are simulated.
+It runs independent parts at the same time. `tests.cjs` covers the 0.4 formats, `review-tests.cjs` and `handover-tests.cjs` cover the 0.5 and 0.6 protocol in legacy.html, and `fast-tests.cjs` covers the current one with the real worker. Page APIs are simulated.
 
-Bundled noble-secp256k1 2.2.3 is [MIT licensed](src/LICENSE-noble.txt).
+The circuit, worker and keys live in `zk/`. Run `python3 build.py` again after `npm run build`.
+
+    cd zk
+    npm ci --ignore-scripts
+    npm run build          # writes ../fast, downloads the setup data once
+    npm test               # invalid witnesses against the circuit itself
+    npm run test:browser   # full flow in Google Chrome
+    npm run bench          # the measurements above
+
+Bundled noble-secp256k1 2.2.3 is [MIT licensed](src/LICENSE-noble.txt). Licenses for the files in fast/ are in [fast/LICENSES.txt](fast/LICENSES.txt).

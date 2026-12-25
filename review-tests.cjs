@@ -1,4 +1,4 @@
-const fs=require('node:fs'),assert=require('node:assert/strict'),app=require('./test-app.cjs'),{file}=app
+const fs=require('node:fs'),assert=require('node:assert/strict'),{legacy:app,file}=require('./test-app.cjs')
 ;(async()=>{
  process.exitCode=1 // Stays set if the run ends before the last check.
  // Equipment is the default demo. Rev A blocks one clearance and Rev B passes all five.
