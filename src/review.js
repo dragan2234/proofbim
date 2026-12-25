@@ -23,9 +23,9 @@ let scene=start,briefScene=start
 const names=()=>scenes[scene].names
 const text=(id,t)=>{$(id).textContent=t},press=(id,on)=>$(id).setAttribute('aria-pressed',on)
 function note(id,t='',cls=''){text(id,t);$(id).className='note '+cls}
-function save(name,obj){
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
+function save(name,data){
+ const a=document.createElement('a'),plain=typeof data==='string'
+ a.href=URL.createObjectURL(new Blob([plain?data:JSON.stringify(data)],{type:plain?'text/plain':'application/json'}))
  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
 function metric(target,k,v,cls=''){
@@ -73,12 +73,13 @@ $('spec').onsubmit=e=>{
  note('sent','Request '+issued.request+' created. Keep this exact file. A new download creates a different request.','good');$('use').hidden=false}
  catch{plan()}
 }
-let V=[],F=[],b=sample(scene),demo=true,rev=false,flat=false,raw='',filename='',loading=0,job=0,checkJob=0,model,proof,eligible=false
+let V=[],F=[],b=sample(scene),demo=true,rev=false,flat=false,raw='',filename='',loading=0,job=0,checkJob=0,handoverJob=0,model,proof,eligible=false,opened=false
 function invalidate(){
- job++;model=proof=null;eligible=false
+ job++;model=proof=null;eligible=opened=false
  for(let k of ['bound','ready','progress','cancel'])$(k).hidden=true
  $('mid').value='';$('bind').disabled=$('copyBrief').disabled=true;$('bind').hidden=false
- $('prove').disabled=false;text('copy','Copy ID');note('info')
+ $('prove').disabled=true;text('copy','Copy ID');note('info');note('openingState')
+ $('skip').checked=false;$('skipRow').hidden=false
 }
 function visualize(){
  if(!b||!V.length)return
@@ -151,13 +152,24 @@ $('bind').onclick=async()=>{
  try{
   const m=await Proof.commit(V,F)
   if(t!==job)return
-  model=m;$('mid').value=m.id;$('bind').hidden=true;$('bound').hidden=false;note('info')
+  model=m;$('mid').value=m.id;$('bind').hidden=true;$('bound').hidden=false;$('saveModel').hidden=!demo;note('info')
  }catch{if(t===job){note('info','Unable to create ID. Use HTTPS in a modern browser.','error');$('bind').disabled=false}}
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(model.id);text('copy','Copied ✓')}catch{$('mid').select()}}
-$('cancel').onclick=()=>{job++;$('progress').hidden=$('cancel').hidden=true;$('prove').disabled=false;note('info','Cancelled.')}
+// Proving starts only after the opening file is downloaded or explicitly skipped.
+const allowProof=()=>{$('prove').disabled=!(opened||$('skip').checked)}
+$('saveOpening').onclick=()=>{
+ if(!model)return
+ save('PRIVATE-opening-'+model.id.slice(0,12)+'.json',Proof.opening(model))
+ opened=true;$('skip').checked=false;$('skipRow').hidden=true;allowProof()
+ note('openingState','Download started. Check that the file is saved, then store it with the original OBJ.','good')
+}
+$('skip').onchange=()=>{allowProof();note('openingState',$('skip').checked?'Without the opening file, this ID can never be checked at handover.':'','error')}
+$('saveModel').onclick=()=>save('Demo-'+scene+'-Rev-'+(rev?'B':'A')+'.obj',exportOBJ(V,F))
+const exportOBJ=(V,F)=>['# Fictional ProofBIM demo. Metres, Z up.',...V.map(p=>'v '+p.map(n=>n.toFixed(3)).join(' ')),...F.map(t=>'f '+t.map(i=>i+1).join(' '))].join('\n')+'\n'
+$('cancel').onclick=()=>{job++;$('progress').hidden=$('cancel').hidden=true;allowProof();note('info','Cancelled.')}
 $('prove').onclick=async()=>{
- if(!model||!eligible)return
+ if(!model||!eligible||!(opened||$('skip').checked))return
  const t=++job,start=performance.now()
  $('ready').hidden=true;proof=null;$('prove').disabled=true;$('progress').hidden=$('cancel').hidden=false
  $('progress').value=0;note('info','Generating proof…')
@@ -170,7 +182,7 @@ $('prove').onclick=async()=>{
   proof=result;$('ready').hidden=false
   note('info','Proof generated in '+((performance.now()-start)/1000).toFixed(1)+' s · '+Math.ceil(JSON.stringify(proof).length/1024)+' KiB. Verification pending.','good')
  }catch{if(t===job)note('info','Unable to generate proof. Check the model and limits.','error')}
- finally{if(t===job){$('prove').disabled=false;$('progress').hidden=$('cancel').hidden=true}}
+ finally{if(t===job){allowProof();$('progress').hidden=$('cancel').hidden=true}}
 }
 $('save').onclick=()=>save('Proof-'+model.id.slice(0,12)+'.json',proof)
 const waiting=$('receipt').innerHTML
@@ -191,7 +203,7 @@ async function verify(trial){
    note('message',(trial?'Same-session test · ':'')+'Verifying '+names()[Math.floor((i-1)*5/n)]+' · '+Math.round(i*100/n)+'%')
   })
   if(t!==checkJob)return
-  note('message',trial?'Verified using the current session. For independent review, use the original brief and a separately agreed ID.':'Proof verified for this request and model ID.','good')
+  note('message',trial?'Verified using the current session. For independent review, use the original brief and a separately agreed ID.':'Proof verified for this request and model ID. Keep the ID for handover.','good')
   const el=$('receipt')
   el.innerHTML='<h2>✓ Five limits verified</h2><p></p>'
   el.querySelector('p').textContent=trial?'Same-session test · ID supplied by the model workspace':'File verification · ID supplied by reviewer'
@@ -208,14 +220,85 @@ async function verify(trial){
 $('reviewForm').onsubmit=e=>{e.preventDefault();verify(false)}
 $('preview').onclick=()=>{$('reviewForm').reset();location.hash='verify';verify(true)}
 $('print').onclick=()=>window.print()
+// Handover: recompute the agreed ID from the delivered OBJ and its opening file.
+const emptyHandover=$('handoverReceipt').innerHTML
+const units={'1':'Metres','.01':'Centimetres','.001':'Millimetres'}
+function clearHandover(){
+ handoverJob++;$('handoverReceipt').innerHTML=emptyHandover;$('handoverPrint').hidden=true;$('handoverBtn').disabled=false;note('handoverMessage')
+ $('trialSame').disabled=$('trialMoved').disabled=!model
+ text('trialText',model?'Uses the model and opening from step 02 in this session.':'Create a model ID in step 02 first. Then you can test a match and a mismatch here.')
+}
+$('handoverForm').oninput=clearHandover;$('handoverClear').onclick=()=>{$('handoverForm').reset();clearHandover()}
+async function sha256(file){
+ const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))
+ return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')
+}
+async function checkHandover(trial){
+ clearHandover();const t=handoverJob
+ $('handoverBtn').disabled=true;note('handoverMessage','Recomputing the model ID…')
+ // Let the message appear before the calculation starts.
+ await new Promise(done=>setTimeout(done,20))
+ try{
+  let points,faces,secret,agreed,source
+  if(trial){
+   points=V.map(p=>[...p]);faces=F;agreed=model.id
+   if(trial==='moved')points[points.length-1][2]-=.001
+   secret=JSON.parse(JSON.stringify(Proof.opening(model)))
+   source=[['Delivered model','Same-session test'+(trial==='moved'?' · last vertex lowered by 1 mm':'')]]
+  }else{
+   const file=$('delivered').files[0],scale=$('deliveredUnit').value,axis=$('deliveredUp').value
+   agreed=$('agreed').value
+   if(!file)throw Error('Select the delivered OBJ.')
+   if(file.size>12000000)throw Error('OBJ exceeds 12 MB.')
+   try{secret=await json($('openingFile').files[0],65536)}catch{throw Error('Invalid opening file: not a readable ProofBIM JSON.')}
+   ;[points,faces]=parseOBJ(await file.text(),Number(scale),axis)
+   source=[['Delivered model',file.name],['Units',units[scale]],['Up axis',axis],['OBJ SHA-256',await sha256(file)]]
+  }
+  const result=await Proof.handover(points,faces,secret,agreed)
+  if(t!==handoverJob)return
+  showHandover(result,agreed,points,faces,source,trial)
+ }catch(e){if(t===handoverJob)note('handoverMessage','No result. '+(e.message||'Check the inputs.'),'error')}
+ finally{if(t===handoverJob)$('handoverBtn').disabled=false}
+}
+function showHandover(result,agreed,points,faces,source,trial){
+ const el=$('handoverReceipt'),title=document.createElement('h2'),lead=document.createElement('p')
+ el.innerHTML=''
+ title.textContent=result.match?'✓ Match':'× Mismatch';title.className=result.match?'':'fail'
+ lead.textContent=(trial?'Same-session test, not an independent check. ':'')+(result.match?'The delivered model reproduces the agreed model ID.':'The delivered model does not reproduce the agreed model ID.')
+ el.append(title,lead)
+ for(const [k,v] of source)if(!k.includes('SHA'))metric(el,k,v)
+ metric(el,'Vertices',points.length+(points.length===result.expected?'':' · opening file expects '+result.expected),points.length===result.expected?'':'fail')
+ metric(el,'Triangles',faces.length)
+ const code=(k,v)=>{const x=document.createElement('code');x.textContent=k+' · '+v;x.style.marginTop='12px';el.append(x)}
+ code('Agreed model ID',agreed)
+ code('Recomputed model ID',result.id||'Not computed because the vertex count differs')
+ if(result.hint)code('The opening file names another model ID',result.hint)
+ for(const [k,v] of source)if(k.includes('SHA'))code(k,v)
+ code('Local check time (UTC)',new Date().toISOString())
+ if(!result.match){
+  const why=document.createElement('p');why.className='note error'
+  why.textContent=result.hint?'The opening file belongs to a different model ID. Ask for the file saved with the agreed ID.':'Possible causes: a vertex or face changed, the wrong units or up axis, a different OBJ export, or the wrong opening file.'
+  el.append(why)
+ }
+ const limits=document.createElement('p');limits.className='muted'
+ limits.textContent='Experimental, unaudited check. Coordinates are compared after rounding to millimetres. A match does not prove that the physical product was built to this model, or that the model is complete. This printout is unsigned.'
+ el.append(limits)
+ note('handoverMessage',result.match?'The IDs match.':'The IDs do not match.',result.match?'good':'error')
+ $('handoverPrint').hidden=false
+}
+$('handoverForm').onsubmit=e=>{e.preventDefault();return checkHandover()}
+$('trialSame').onclick=()=>model&&checkHandover('same')
+$('trialMoved').onclick=()=>model&&checkHandover('moved')
+$('handoverPrint').onclick=()=>window.print()
 function route(){
- const current=['brief','model','verify'].includes(location.hash.slice(1))?location.hash.slice(1):'brief'
- for(const id of ['brief','model','verify'])$(id).hidden=id!==current
+ const pages=['brief','model','verify','handover'],current=pages.includes(location.hash.slice(1))?location.hash.slice(1):'brief'
+ for(const id of pages)$(id).hidden=id!==current
  for(const link of document.querySelectorAll('.tabs a'))link.toggleAttribute('aria-current',link.hash==='#'+current)
- text('heading',{brief:'Create a brief',model:'Check a model',verify:'Review a proof'}[current])
+ text('heading',{brief:'Create a brief',model:'Check a model',verify:'Review a proof',handover:'Check the delivered model'}[current])
  if(current==='model')visualize()
  if(current==='brief')plan()
  if(current!=='verify')clearResult()
+ clearHandover()
  window.scrollTo(0,0)
 }
 window.onhashchange=route;window.onresize=()=>{if(!$('model').hidden)visualize();if(!$('brief').hidden)plan()}

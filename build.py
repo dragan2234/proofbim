@@ -14,7 +14,7 @@ for name in ["ProofBIM-MVP.html"]:
 legacy=read('base.html')
 geometry=legacy[legacy.index('function box('):legacy.index("let view=")]
 geometry=geometry.replace('Nepodržan ili neispravan OBJ, red','Invalid or unsupported OBJ at line').replace('Nedostaju površine modela.', 'No faces found in the model.')
-review=core.replace('return {commit,prove,verify,legacy}', read('brief.js')+'\n return {commit,brief,envelope,issue,review}')
+review=core.replace('return {commit,prove,verify,legacy}', read('brief.js')+read('opening.js')+'\n return {commit,brief,envelope,issue,review,opening,handover}')
 def layout(page):
     return (read(page).replace('COMMON_CSS',read('web.css')).replace('SITE_NAV',read('nav.html'))
             .replace('SITE_FOOTER',read('footer.html')).replace('DRAW_JS',read('draw.js')))

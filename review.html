@@ -1,18 +1,18 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review workspace · ProofBIM</title>
 <style>*{box-sizing:border-box}html{--ink:#112338;--muted:#516279;--line:#d9e1e9;--blue:#165fe0;--paper:#f4f7fa;--green:#08735d;--red:#b93a14;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}body,h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-decoration:none;font-weight:600}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #68a2ff;outline-offset:3px}.wrap{width:min(89%,1280px);margin:auto}.bar,.logo,nav,.btn,.actions,figcaption,.switch,.eyebrow{display:flex;align-items:center}.bar{gap:34px;min-height:83px}.logo{gap:9px;font-size:25px;letter-spacing:-1.2px;font-weight:750}.logo,nav a,footer a{color:inherit}.logo:hover,.btn:hover{text-decoration:none}nav{gap:32px;margin-left:auto;font-size:14px}header,footer{background:white}header{border-bottom:1px solid var(--line)}.btn{display:inline-flex;justify-content:center;gap:17px;padding:13px 21px;font-size:15px;line-height:1.4;font-weight:600;border-radius:8px;background:white;border:1px solid #cbd4de;color:var(--ink)}.btn span{font-size:19px;line-height:1}.btn:hover:not(:disabled){border-color:#4777b8;background:#ebf2ff}.dark,.blue{background:var(--ink);color:white;border-color:transparent}.dark{padding:10px 16px;font-size:14px}.blue{background:var(--blue)}.dark:hover:not(:disabled),.blue:hover:not(:disabled){background:#1048ad}.actions{gap:12px;flex-wrap:wrap;margin-top:30px}.hero{background:linear-gradient(110deg,#fafbfd 12%,#edf3f9);border-bottom:1px solid var(--line);overflow:hidden}.split{display:grid;grid-template-columns:45% 55%;align-items:center;padding:32px 0 36px}.intro{position:relative;z-index:1;pointer-events:none}.intro a{pointer-events:auto}.eyebrow,small,.result{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}i{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:11px}h1,h2,h3{line-height:1.06;letter-spacing:-.055em}h1{font-size:clamp(42px,4.9vw,72px);margin:24px 0}p{color:var(--muted)}.intro p{font-size:clamp(18px,1.48vw,22px);max-width:455px;line-height:1.55}.hero figure{position:relative}canvas{display:block;width:100%;aspect-ratio:1.3}.hero canvas{width:114%;margin-left:-8%;aspect-ratio:1.39}figcaption{justify-content:space-between;border-top:1px solid #bdcad9;padding-top:14px;font-size:15px}figcaption small{letter-spacing:0;text-transform:none;color:var(--muted);font:14px Arial}.switch{border:1px solid #cbd7e2;background:#fff;padding:3px;border-radius:8px}.switch button{background:transparent;font-size:13px;font-weight:600;padding:5px 12px;border:0;border-radius:5px}.switch [aria-pressed=true]{background:var(--ink);color:white}.result{color:var(--green);letter-spacing:.5px;margin-top:-5px}.fail{color:var(--red)}.pad{padding:73px 0 80px}h2{font-size:clamp(32px,3.4vw,50px);margin:17px 0 36px}h3{font-size:23px;letter-spacing:-.035em;margin:14px 0 10px}.steps,.scope{display:grid;gap:4%;grid-template-columns:repeat(3,1fr)}.steps>div{padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column}.steps a{margin-top:auto;padding-top:18px;font-size:15px}.steps.four{grid-template-columns:repeat(4,1fr);gap:28px}.answer p+p{margin-top:14px}.answer .actions{margin-top:22px}.answer b{color:var(--ink)}.intro .caution{font-size:14px;margin-top:22px}.scope{grid-template-columns:40% 1fr;padding:70px 0;border-top:1px solid var(--line)}summary{font-weight:bold}details{border-bottom:1px solid var(--line);padding:18px 0}details:first-child{padding-top:0}details p{margin-top:10px}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}footer b{margin-right:auto}
-@media(max-width:980px){.wrap{width:92%}nav,.bar{gap:18px}.btn{padding:12px 14px;font-size:14px}.hero canvas{width:108%;margin-left:-4%}figcaption small{display:none}.result{font-size:11px;margin-top:6px}.split{padding:50px 0}.intro p{max-width:95%}}
+@media(max-width:980px){.wrap{width:92%}nav,.bar{gap:18px}.btn{padding:12px 14px;font-size:14px}.hero canvas{width:108%;margin-left:-4%}figcaption small{display:block}.result{font-size:11px;margin-top:6px}.split{padding:50px 0}.intro p{max-width:95%}}
 @media(max-width:1080px){.steps.four{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.wrap{width:90%}nav{display:none}.bar{min-height:68px;justify-content:space-between}.logo{font-size:21px;gap:6px}.logo svg{width:29px}.dark{padding:9px 11px;font-size:13px;gap:8px}.split,.steps,.steps.four,.scope{grid-template-columns:1fr;gap:30px}.split,.pad,.scope{padding:40px 0}.hero canvas{width:108%;margin-left:-4%}.intro p{font-size:18px;max-width:490px}.intro h1{font-size:clamp(38px,10.7vw,65px);margin:16px 0}.actions{margin-top:20px;gap:8px}.hero .btn{gap:8px}.scope h2{margin-bottom:0}footer .bar{flex-wrap:wrap;justify-content:start;padding:22px 0;font-size:12px}footer b{width:100%}.switch button{padding:5px 9px}.steps a{padding-top:12px}}
 [hidden]{display:none!important}
 
-body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}section.grid{scroll-margin-top:100vh}h1{font-size:clamp(34px,4vw,52px);margin:12px 0 16px}h2{font-size:26px;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px}.tabs{display:flex;gap:25px;border-bottom:1px solid #c5d3df;margin:24px 0}.tabs a{padding:12px 0;color:var(--muted);border-bottom:3px solid transparent}.tabs a[aria-current]{border-color:var(--blue);color:var(--blue)}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:25px;min-width:0;overflow-wrap:anywhere}.panel p,details,form{font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{margin:16px 0 0}.controls .btn{padding:10px 14px;font-size:14px}.panel label{display:block;font-size:14px;font-weight:600;margin-top:14px}.panel input,.panel select{display:block;background:#fafcfe;font-size:16px;width:100%;min-width:0;border:1px solid #b9c9da;border-radius:6px;padding:9px;margin-top:5px}.panel input[type=file]{font-size:14px}.panel .actions{margin-top:18px}.panel .btn{font-size:14px;padding:11px 15px}.panel small{display:block;margin-bottom:10px}.panel+.panel{margin-top:16px}.grid>.panel{margin-top:0}.grid>div{min-width:0}.line{display:flex;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.line b{text-align:right}.line small{margin:0;font-size:11px}.note{padding:13px 15px;border-radius:6px;margin-top:15px;font-size:14px;background:#edf4fc;color:#254879}.good{background:#e6f6ef;color:var(--green)}.error{background:#fff0e9;color:var(--red)}.note:empty{display:none}.panel canvas{margin:12px auto;max-width:600px;background:var(--paper);border-radius:6px}.status{margin:16px 0 0}.muted{font-size:13px;color:var(--muted);margin-top:12px}progress{width:100%;margin:16px 0 0;accent-color:var(--blue)}code{display:block;font-size:12px;word-break:break-all}#record h2{color:var(--green)}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.panel details{margin-top:12px}.panel summary{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}.tabs{gap:16px;font-size:14px}.panel{padding:17px}.line{font-size:13px}.pair{gap:8px}.panel label{min-width:0}main.wrap{padding-top:25px}}@media print{body{background:white}header,footer,main>*:not(#verify),#verify>*:not(#record),#record button{display:none!important}#verify{display:block}main.wrap{padding:0;width:100%}#record{border:0;padding:0}}
+body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}section.grid{scroll-margin-top:100vh}h1{font-size:clamp(34px,4vw,52px);margin:12px 0 16px}h2{font-size:26px;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px}.tabs{display:flex;gap:25px;border-bottom:1px solid #c5d3df;margin:24px 0}.tabs a{padding:12px 0;color:var(--muted);border-bottom:3px solid transparent}.tabs a[aria-current]{border-color:var(--blue);color:var(--blue)}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:25px;min-width:0;overflow-wrap:anywhere}.panel p,details,form{font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{margin:16px 0 0}.controls .btn{padding:10px 14px;font-size:14px}.panel label{display:block;font-size:14px;font-weight:600;margin-top:14px}.panel input,.panel select{display:block;background:#fafcfe;font-size:16px;width:100%;min-width:0;border:1px solid #b9c9da;border-radius:6px;padding:9px;margin-top:5px}.panel input[type=file]{font-size:14px}.panel .actions{margin-top:18px}.panel .btn{font-size:14px;padding:11px 15px}.panel small{display:block;margin-bottom:10px}.panel+.panel{margin-top:16px}.grid>.panel{margin-top:0}.grid>div{min-width:0}.line{display:flex;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.line b{text-align:right}.line small{margin:0;font-size:11px}.note{padding:13px 15px;border-radius:6px;margin-top:15px;font-size:14px;background:#edf4fc;color:#254879}.good{background:#e6f6ef;color:var(--green)}.error{background:#fff0e9;color:var(--red)}.note:empty{display:none}.panel canvas{margin:12px auto;max-width:600px;background:var(--paper);border-radius:6px}.status{margin:16px 0 0}.muted{font-size:13px;color:var(--muted);margin-top:12px}progress{width:100%;margin:16px 0 0;accent-color:var(--blue)}code{display:block;font-size:12px;word-break:break-all}.record h2{color:var(--green)}.record h2.fail{color:var(--red)}.warn{background:#fdf3dc;color:#6b4608}.keep{border:1px solid #e2c98e;background:#fffbf1;border-radius:8px;padding:15px;margin-top:16px}.keep p{margin-top:8px}.keep b{color:var(--ink)}.panel .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.panel .check input{width:auto;margin:4px 0 0;flex:none}#trial{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}#trial p{margin-top:6px}.grid>.wide{grid-column:1/-1;margin-top:0}.wide p{margin-top:8px}.panel>.tools:first-child{margin-bottom:10px}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.panel details{margin-top:12px}.panel summary{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}.tabs{gap:16px;font-size:14px}.panel{padding:17px}.line{font-size:13px}.pair{gap:8px}.panel label{min-width:0}main.wrap{padding-top:25px}}@media print{body{background:white}header,footer,main>*:not(section),#brief,#model,section>*:not(.record),.record button{display:none!important}#verify,#handover{display:block}main.wrap{padding:0;width:100%}.record{border:0;padding:0}}
 </style>
 <header><div class="wrap bar"><a class="logo" href="./?v=06" aria-label="ProofBIM home"><svg viewBox="0 0 40 42" width="36" height="39" fill="none" stroke="currentColor" stroke-width="3.1"><path d="M3 12 20 2l17 10v18L20 40 3 30zM3 12l17 10 17-10M20 22v18M11 17v-5l9-5 9 5-9 5" stroke-linejoin="round"/><path stroke="#126bfa" stroke-width="4" d="m24 27 4 3 10-13"/></svg>ProofBIM</a><nav><a href="./?v=06#workflow">How it works</a><a href="./?v=06#why">Why a proof</a><a href="./?v=06#scope">Scope</a><a href="review.html#verify">Verify proof</a></nav><a class="btn dark" href="review.html">Open workspace <span>↗</span></a></div></header>
 
 <main class="wrap">
 <div class="eyebrow"><i></i> Review workspace</div>
 <h1 id="heading"></h1>
-<div class="tabs"><a href="#brief">01 &nbsp;Brief</a><a href="#model">02 &nbsp;Model</a><a href="#verify">03 &nbsp;Verify</a></div>
+<div class="tabs"><a href="#brief">01 &nbsp;Brief</a><a href="#model">02 &nbsp;Model</a><a href="#verify">03 &nbsp;Verify</a><a href="#handover">04 &nbsp;Handover</a></div>
 <section id="brief" class="grid">
 <form class="panel" id="spec"><div class="tools"><small>Customer / Create request</small><div class="switch" id="briefKind"><button type="button" id="bayBrief">Equipment</button><button type="button" id="siteBrief">Building</button></div></div><h2 id="briefTitle"></h2>
 <p>Each download creates a unique request. Keep one copy and send that same file to every <span id="recipient"></span>. The brief is public. Only the model stays private.</p>
@@ -41,12 +41,18 @@ body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}sect
 </div>
 <div><div class="panel"><small>Local check / metres</small><h2 id="state" role="status"></h2><div id="metrics"></div><div class="actions"><button class="btn" id="copyBrief">Save current brief ↓</button></div></div>
 <div class="panel"><small>Supplier / Submission</small><h2>Prepare a proof</h2>
-<p>Register this model ID with the reviewer through a separate trusted channel before sending the proof. It changes when you reload the model.</p>
+<p>Register this model ID with the reviewer through a separate trusted channel before sending the proof. Each new ID uses fresh random values, so reloading the model gives a different one.</p>
 <div class="actions"><button class="btn blue" id="bind">Create model ID</button></div>
-<div id="bound" hidden><label>Model ID<input readonly id="mid"></label><div class="actions"><button class="btn" id="copy">Copy ID</button><button class="btn blue" id="prove">Generate proof</button></div></div>
+<div id="bound" hidden><label>Model ID<input readonly id="mid"></label><div class="actions"><button class="btn" id="copy">Copy ID</button></div>
+<div class="keep"><h3>Save the private opening file</h3>
+<p>At handover, this file and the exact same OBJ reproduce the model ID. <b>Keep both private until then.</b> Anyone who has the opening file and the proof can calculate the coordinates. If you lose the file, nobody can reproduce this ID.</p>
+<div class="actions"><button class="btn blue" id="saveOpening">Download opening file ↓</button><button class="btn" id="saveModel" hidden>Download demo OBJ ↓</button></div>
+<label class="check" id="skipRow"><input type="checkbox" id="skip"> <span>Continue without it. I understand that this ID can't be checked at handover.</span></label>
+<div class="note" role="status" id="openingState"></div></div>
+<div class="actions"><button class="btn blue" id="prove" disabled>Generate proof</button></div></div>
 <progress id="progress" hidden></progress><div class="note" role="status" id="info"></div><button class="btn controls" id="cancel" hidden>Cancel</button>
 <div id="ready" hidden><div class="actions"><button class="btn blue" id="save">Download proof ↓</button><button class="btn" id="preview">Test as reviewer →</button></div>
-<p class="muted">The reviewer needs their original brief and your registered ID. Send only the proof. Keep the OBJ private.</p></div></div></div></section>
+<p class="muted">The reviewer needs their original brief and your registered ID. Send only the proof. Keep the OBJ and the opening file private until handover.</p></div></div></div></section>
 <section id="verify" class="grid" hidden>
 <form id="reviewForm" class="panel"><small>Reviewer / Independent check</small><h2>Verify a submission</h2><p>Use your original request and the ID you recorded independently. The OBJ is never needed here.</p>
 <label>Original brief (.json)<input type="file" accept=".json" id="original" required></label>
@@ -55,7 +61,23 @@ body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}sect
 <div class="actions"><button class="btn blue" id="verifyBtn">Verify proof</button><button class="btn" id="clear" type="button">Clear</button></div>
 <div class="note" role="status" id="message"></div>
 </form>
-<div class="panel" id="record"><small>ProofBIM / Review record</small><div id="receipt"><h3>Awaiting submission</h3><p>After verification you can print a record of the agreed limits, model ID and result.</p></div><button class="btn controls" id="print" hidden>Print / Save PDF</button></div>
+<div class="panel record" id="record"><small>ProofBIM / Review record</small><div id="receipt"><h3>Awaiting submission</h3><p>After verification you can print a record of the agreed limits, model ID and result.</p></div><button class="btn controls" id="print" hidden>Print / Save PDF</button></div>
+</section>
+<section id="handover" class="grid" hidden>
+<form id="handoverForm" class="panel"><small>Handover / Delivered model</small><h2>Is this the agreed model?</h2>
+<p>Recompute the model ID from the delivered files and compare it with the ID agreed before the proof. The files stay in this browser.</p>
+<div class="note warn"><b>Handover reveals the model.</b> Whoever runs this check holds the full OBJ and its opening file.</div>
+<label>Agreed model ID<input id="agreed" required pattern="[a-f0-9]{64}" maxlength="64" placeholder="The ID used in step 03"></label>
+<label>Delivered model (.obj)<input type="file" accept=".obj" id="delivered" required></label>
+<div class="pair"><label>Units<select id="deliveredUnit"><option value="1">Metres</option><option value=".01">Centimetres</option><option value=".001">Millimetres</option></select></label><label>Up axis<select id="deliveredUp"><option>Z</option><option>Y</option></select></label></div>
+<label>Private opening file (.json)<input type="file" accept=".json" id="openingFile" required></label>
+<div class="actions"><button class="btn blue" id="handoverBtn">Check delivered model</button><button class="btn" id="handoverClear" type="button">Clear</button></div>
+<div class="note" role="status" id="handoverMessage"></div>
+<p class="muted">Deliver the same OBJ that was registered, with the same units and up axis. Another export may reorder vertices or faces and give a different ID even if the shape looks the same.</p>
+<div id="trial"><h3>Try it with the demo</h3><p id="trialText"></p><div class="actions"><button class="btn" type="button" id="trialSame">Test the same model</button><button class="btn" type="button" id="trialMoved">Test with one vertex moved 1 mm</button></div></div>
+</form>
+<div class="panel record" id="handoverRecord"><small>ProofBIM / Handover record</small><div id="handoverReceipt"><h3>Awaiting delivery</h3><p>The result shows match or mismatch, with both IDs. You can print it as a record.</p></div><button class="btn controls" id="handoverPrint" hidden>Print / Save PDF</button></div>
+<div class="panel wide"><h3>What this check means</h3><p>A match means the delivered vertices and faces reproduce the agreed model ID. Coordinates are compared after rounding to millimetres, so smaller differences are not detected. A match does not prove that the physical product was built to the model, or that the model is complete.</p></div>
 </section>
 <p class="muted">Experimental, unaudited software. Use non-confidential examples only. The proof covers 3–256 committed vertices rounded to millimetres. It does not establish model completeness, survey accuracy or regulatory compliance.</p>
 </main><footer><div class="wrap bar"><b>ProofBIM &nbsp; / &nbsp; Research prototype 0.6</b><a href="ProofBIM-MVP.html">Srpski demo</a><a href="Verifier.html?v=04">Legacy verifier</a><a href="https://github.com/dragan2234/proofbim">GitHub ↗</a></div></footer>
@@ -268,7 +290,7 @@ function paint(c,b,v,f,{scene='equipment',demo=false,hero=false,plan=false}={}){
    const x=Math.max(...v.map(p=>p[0])),y=plan?.2:T
    path([[x,y,0],[w,y,0]],null,color,2)
    for(const k of [x,w])path([[k,y-.08,0],[k,y+.08,0]],null,color,2)
-   label([(x+w)/2,plan?-.32:y,0],'RIGHT '+metres(w-x),plan?0:W*.03,plan?0:16,color)
+   label(plan?[(x+w)/2,-.32,0]:[w,.1,0],'RIGHT '+metres(w-x),plan?0:W*.09,plan?0:10,color)
   }else label(mid,name.toUpperCase()+(W<460?'':' ≥ '+metres(size/1000)),0,0,hit?red:amber)
  }
  if(!plan)label(top[3],h+' m MAX',0,-10,blue)
@@ -1060,8 +1082,40 @@ const Proof=(()=>{
   }
   return true
  }
+ // The opening file holds the private randomness behind one model ID. Together with
+ // the same OBJ it reproduces that ID. Nothing in it is taken as proof of a match.
+ const openingKind='ProofBIM/opening',openingVersion=1
+ function opening(m){
+  check(m.format===format)
+  return {format:openingKind,version:openingVersion,scheme:format,id:m.id,vertices:m.r.length/3,salt:m.salt,r:m.r.map(hex)}
+ }
+ const identity=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)
+ function readOpening(o){
+  const need=(ok,why)=>{if(!ok)throw Error('Invalid opening file: '+why+'.')}
+  const secret=x=>{try{return scalar(x)>0n}catch{return false}}
+  need(o&&typeof o==='object'&&!Array.isArray(o),'expected a ProofBIM opening')
+  need(o.format===openingKind,'unknown format')
+  need(o.version===openingVersion&&o.scheme===format,'unsupported version')
+  const expected=['format','version','scheme','id','vertices','salt','r'],keys=Object.keys(o)
+  need(keys.length===expected.length&&expected.every(k=>Object.hasOwn(o,k)),'unexpected or missing fields')
+  need(identity(o.id),'model ID')
+  need(Number.isInteger(o.vertices)&&o.vertices>=3&&o.vertices<=256,'vertex count')
+  need(Array.isArray(o.r)&&o.r.length===3*o.vertices,'number of values')
+  need(secret(o.salt)&&o.r.every(secret),'value out of range')
+  return o
+ }
+ // Recomputes the ID from the delivered geometry and compares it with the agreed ID.
+ async function handover(V,F,o,agreed){
+  const secret=readOpening(o)
+  if(!identity(agreed))throw Error('Invalid model ID. Enter 64 hexadecimal characters.')
+  const hint=secret.id===agreed?null:secret.id
+  // The vertex count is part of the committed list, so a different count can't match.
+  if(V.length!==secret.vertices)return {match:false,id:null,expected:secret.vertices,hint}
+  const m=await commit(V,F,{format:secret.scheme,r:secret.r,salt:secret.salt})
+  return {match:m.id===agreed,id:m.id,expected:secret.vertices,hint}
+ }
 
- return {commit,brief,envelope,issue,review}
+ return {commit,brief,envelope,issue,review,opening,handover}
 })();
 
 function box(x,y,z,w,d,h){
@@ -1115,9 +1169,9 @@ let scene=start,briefScene=start
 const names=()=>scenes[scene].names
 const text=(id,t)=>{$(id).textContent=t},press=(id,on)=>$(id).setAttribute('aria-pressed',on)
 function note(id,t='',cls=''){text(id,t);$(id).className='note '+cls}
-function save(name,obj){
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
+function save(name,data){
+ const a=document.createElement('a'),plain=typeof data==='string'
+ a.href=URL.createObjectURL(new Blob([plain?data:JSON.stringify(data)],{type:plain?'text/plain':'application/json'}))
  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
 function metric(target,k,v,cls=''){
@@ -1165,12 +1219,13 @@ $('spec').onsubmit=e=>{
  note('sent','Request '+issued.request+' created. Keep this exact file. A new download creates a different request.','good');$('use').hidden=false}
  catch{plan()}
 }
-let V=[],F=[],b=sample(scene),demo=true,rev=false,flat=false,raw='',filename='',loading=0,job=0,checkJob=0,model,proof,eligible=false
+let V=[],F=[],b=sample(scene),demo=true,rev=false,flat=false,raw='',filename='',loading=0,job=0,checkJob=0,handoverJob=0,model,proof,eligible=false,opened=false
 function invalidate(){
- job++;model=proof=null;eligible=false
+ job++;model=proof=null;eligible=opened=false
  for(let k of ['bound','ready','progress','cancel'])$(k).hidden=true
  $('mid').value='';$('bind').disabled=$('copyBrief').disabled=true;$('bind').hidden=false
- $('prove').disabled=false;text('copy','Copy ID');note('info')
+ $('prove').disabled=true;text('copy','Copy ID');note('info');note('openingState')
+ $('skip').checked=false;$('skipRow').hidden=false
 }
 function visualize(){
  if(!b||!V.length)return
@@ -1243,13 +1298,24 @@ $('bind').onclick=async()=>{
  try{
   const m=await Proof.commit(V,F)
   if(t!==job)return
-  model=m;$('mid').value=m.id;$('bind').hidden=true;$('bound').hidden=false;note('info')
+  model=m;$('mid').value=m.id;$('bind').hidden=true;$('bound').hidden=false;$('saveModel').hidden=!demo;note('info')
  }catch{if(t===job){note('info','Unable to create ID. Use HTTPS in a modern browser.','error');$('bind').disabled=false}}
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(model.id);text('copy','Copied ✓')}catch{$('mid').select()}}
-$('cancel').onclick=()=>{job++;$('progress').hidden=$('cancel').hidden=true;$('prove').disabled=false;note('info','Cancelled.')}
+// Proving starts only after the opening file is downloaded or explicitly skipped.
+const allowProof=()=>{$('prove').disabled=!(opened||$('skip').checked)}
+$('saveOpening').onclick=()=>{
+ if(!model)return
+ save('PRIVATE-opening-'+model.id.slice(0,12)+'.json',Proof.opening(model))
+ opened=true;$('skip').checked=false;$('skipRow').hidden=true;allowProof()
+ note('openingState','Download started. Check that the file is saved, then store it with the original OBJ.','good')
+}
+$('skip').onchange=()=>{allowProof();note('openingState',$('skip').checked?'Without the opening file, this ID can never be checked at handover.':'','error')}
+$('saveModel').onclick=()=>save('Demo-'+scene+'-Rev-'+(rev?'B':'A')+'.obj',exportOBJ(V,F))
+const exportOBJ=(V,F)=>['# Fictional ProofBIM demo. Metres, Z up.',...V.map(p=>'v '+p.map(n=>n.toFixed(3)).join(' ')),...F.map(t=>'f '+t.map(i=>i+1).join(' '))].join('\n')+'\n'
+$('cancel').onclick=()=>{job++;$('progress').hidden=$('cancel').hidden=true;allowProof();note('info','Cancelled.')}
 $('prove').onclick=async()=>{
- if(!model||!eligible)return
+ if(!model||!eligible||!(opened||$('skip').checked))return
  const t=++job,start=performance.now()
  $('ready').hidden=true;proof=null;$('prove').disabled=true;$('progress').hidden=$('cancel').hidden=false
  $('progress').value=0;note('info','Generating proof…')
@@ -1262,7 +1328,7 @@ $('prove').onclick=async()=>{
   proof=result;$('ready').hidden=false
   note('info','Proof generated in '+((performance.now()-start)/1000).toFixed(1)+' s · '+Math.ceil(JSON.stringify(proof).length/1024)+' KiB. Verification pending.','good')
  }catch{if(t===job)note('info','Unable to generate proof. Check the model and limits.','error')}
- finally{if(t===job){$('prove').disabled=false;$('progress').hidden=$('cancel').hidden=true}}
+ finally{if(t===job){allowProof();$('progress').hidden=$('cancel').hidden=true}}
 }
 $('save').onclick=()=>save('Proof-'+model.id.slice(0,12)+'.json',proof)
 const waiting=$('receipt').innerHTML
@@ -1283,7 +1349,7 @@ async function verify(trial){
    note('message',(trial?'Same-session test · ':'')+'Verifying '+names()[Math.floor((i-1)*5/n)]+' · '+Math.round(i*100/n)+'%')
   })
   if(t!==checkJob)return
-  note('message',trial?'Verified using the current session. For independent review, use the original brief and a separately agreed ID.':'Proof verified for this request and model ID.','good')
+  note('message',trial?'Verified using the current session. For independent review, use the original brief and a separately agreed ID.':'Proof verified for this request and model ID. Keep the ID for handover.','good')
   const el=$('receipt')
   el.innerHTML='<h2>✓ Five limits verified</h2><p></p>'
   el.querySelector('p').textContent=trial?'Same-session test · ID supplied by the model workspace':'File verification · ID supplied by reviewer'
@@ -1300,14 +1366,85 @@ async function verify(trial){
 $('reviewForm').onsubmit=e=>{e.preventDefault();verify(false)}
 $('preview').onclick=()=>{$('reviewForm').reset();location.hash='verify';verify(true)}
 $('print').onclick=()=>window.print()
+// Handover: recompute the agreed ID from the delivered OBJ and its opening file.
+const emptyHandover=$('handoverReceipt').innerHTML
+const units={'1':'Metres','.01':'Centimetres','.001':'Millimetres'}
+function clearHandover(){
+ handoverJob++;$('handoverReceipt').innerHTML=emptyHandover;$('handoverPrint').hidden=true;$('handoverBtn').disabled=false;note('handoverMessage')
+ $('trialSame').disabled=$('trialMoved').disabled=!model
+ text('trialText',model?'Uses the model and opening from step 02 in this session.':'Create a model ID in step 02 first. Then you can test a match and a mismatch here.')
+}
+$('handoverForm').oninput=clearHandover;$('handoverClear').onclick=()=>{$('handoverForm').reset();clearHandover()}
+async function sha256(file){
+ const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))
+ return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')
+}
+async function checkHandover(trial){
+ clearHandover();const t=handoverJob
+ $('handoverBtn').disabled=true;note('handoverMessage','Recomputing the model ID…')
+ // Let the message appear before the calculation starts.
+ await new Promise(done=>setTimeout(done,20))
+ try{
+  let points,faces,secret,agreed,source
+  if(trial){
+   points=V.map(p=>[...p]);faces=F;agreed=model.id
+   if(trial==='moved')points[points.length-1][2]-=.001
+   secret=JSON.parse(JSON.stringify(Proof.opening(model)))
+   source=[['Delivered model','Same-session test'+(trial==='moved'?' · last vertex lowered by 1 mm':'')]]
+  }else{
+   const file=$('delivered').files[0],scale=$('deliveredUnit').value,axis=$('deliveredUp').value
+   agreed=$('agreed').value
+   if(!file)throw Error('Select the delivered OBJ.')
+   if(file.size>12000000)throw Error('OBJ exceeds 12 MB.')
+   try{secret=await json($('openingFile').files[0],65536)}catch{throw Error('Invalid opening file: not a readable ProofBIM JSON.')}
+   ;[points,faces]=parseOBJ(await file.text(),Number(scale),axis)
+   source=[['Delivered model',file.name],['Units',units[scale]],['Up axis',axis],['OBJ SHA-256',await sha256(file)]]
+  }
+  const result=await Proof.handover(points,faces,secret,agreed)
+  if(t!==handoverJob)return
+  showHandover(result,agreed,points,faces,source,trial)
+ }catch(e){if(t===handoverJob)note('handoverMessage','No result. '+(e.message||'Check the inputs.'),'error')}
+ finally{if(t===handoverJob)$('handoverBtn').disabled=false}
+}
+function showHandover(result,agreed,points,faces,source,trial){
+ const el=$('handoverReceipt'),title=document.createElement('h2'),lead=document.createElement('p')
+ el.innerHTML=''
+ title.textContent=result.match?'✓ Match':'× Mismatch';title.className=result.match?'':'fail'
+ lead.textContent=(trial?'Same-session test, not an independent check. ':'')+(result.match?'The delivered model reproduces the agreed model ID.':'The delivered model does not reproduce the agreed model ID.')
+ el.append(title,lead)
+ for(const [k,v] of source)if(!k.includes('SHA'))metric(el,k,v)
+ metric(el,'Vertices',points.length+(points.length===result.expected?'':' · opening file expects '+result.expected),points.length===result.expected?'':'fail')
+ metric(el,'Triangles',faces.length)
+ const code=(k,v)=>{const x=document.createElement('code');x.textContent=k+' · '+v;x.style.marginTop='12px';el.append(x)}
+ code('Agreed model ID',agreed)
+ code('Recomputed model ID',result.id||'Not computed because the vertex count differs')
+ if(result.hint)code('The opening file names another model ID',result.hint)
+ for(const [k,v] of source)if(k.includes('SHA'))code(k,v)
+ code('Local check time (UTC)',new Date().toISOString())
+ if(!result.match){
+  const why=document.createElement('p');why.className='note error'
+  why.textContent=result.hint?'The opening file belongs to a different model ID. Ask for the file saved with the agreed ID.':'Possible causes: a vertex or face changed, the wrong units or up axis, a different OBJ export, or the wrong opening file.'
+  el.append(why)
+ }
+ const limits=document.createElement('p');limits.className='muted'
+ limits.textContent='Experimental, unaudited check. Coordinates are compared after rounding to millimetres. A match does not prove that the physical product was built to this model, or that the model is complete. This printout is unsigned.'
+ el.append(limits)
+ note('handoverMessage',result.match?'The IDs match.':'The IDs do not match.',result.match?'good':'error')
+ $('handoverPrint').hidden=false
+}
+$('handoverForm').onsubmit=e=>{e.preventDefault();return checkHandover()}
+$('trialSame').onclick=()=>model&&checkHandover('same')
+$('trialMoved').onclick=()=>model&&checkHandover('moved')
+$('handoverPrint').onclick=()=>window.print()
 function route(){
- const current=['brief','model','verify'].includes(location.hash.slice(1))?location.hash.slice(1):'brief'
- for(const id of ['brief','model','verify'])$(id).hidden=id!==current
+ const pages=['brief','model','verify','handover'],current=pages.includes(location.hash.slice(1))?location.hash.slice(1):'brief'
+ for(const id of pages)$(id).hidden=id!==current
  for(const link of document.querySelectorAll('.tabs a'))link.toggleAttribute('aria-current',link.hash==='#'+current)
- text('heading',{brief:'Create a brief',model:'Check a model',verify:'Review a proof'}[current])
+ text('heading',{brief:'Create a brief',model:'Check a model',verify:'Review a proof',handover:'Check the delivered model'}[current])
  if(current==='model')visualize()
  if(current==='brief')plan()
  if(current!=='verify')clearResult()
+ clearHandover()
  window.scrollTo(0,0)
 }
 window.onhashchange=route;window.onresize=()=>{if(!$('model').hidden)visualize();if(!$('brief').hidden)plan()}

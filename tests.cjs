@@ -12,6 +12,7 @@ function runtime(path){
 ;(async()=>{
  // Pass demo, samples or edges to run one independent part. Without it all parts run.
  const part=process.argv[2]
+ process.exitCode=1 // Stays set if a run ends before the last check.
  assert([undefined,'demo','samples','edges'].includes(part))
  const {run,get}=runtime('ProofBIM-MVP.html'),v=runtime('Verifier.html'),verify=v.run('Proof.verify')
  const sample=JSON.parse(fs.readFileSync('Example-proof.json','utf8'))
@@ -78,4 +79,5 @@ function runtime(path){
  }
  console.log('Passed edges')
  }
+ process.exitCode=0
 })()

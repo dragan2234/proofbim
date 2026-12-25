@@ -206,7 +206,7 @@ function paint(c,b,v,f,{scene='equipment',demo=false,hero=false,plan=false}={}){
    const x=Math.max(...v.map(p=>p[0])),y=plan?.2:T
    path([[x,y,0],[w,y,0]],null,color,2)
    for(const k of [x,w])path([[k,y-.08,0],[k,y+.08,0]],null,color,2)
-   label([(x+w)/2,plan?-.32:y,0],'RIGHT '+metres(w-x),plan?0:W*.03,plan?0:16,color)
+   label(plan?[(x+w)/2,-.32,0]:[w,.1,0],'RIGHT '+metres(w-x),plan?0:W*.09,plan?0:10,color)
   }else label(mid,name.toUpperCase()+(W<460?'':' ≥ '+metres(size/1000)),0,0,hit?red:amber)
  }
  if(!plan)label(top[3],h+' m MAX',0,-10,blue)

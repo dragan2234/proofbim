@@ -1,5 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),app=require('./test-app.cjs'),{file}=app
 ;(async()=>{
+ process.exitCode=1 // Stays set if the run ends before the last check.
  // Equipment is the default demo. Rev A blocks one clearance and Rev B passes all five.
  const unit=app(),limits=()=>JSON.parse(unit.run(`JSON.stringify(Proof.envelope(b).map(([k,sign,cap])=>cap-Math.max(...V.map(p=>sign*Math.round(p[k]*1000)))))`))
  assert.equal(unit.run('scene'),'equipment')
@@ -49,6 +50,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),app=require('./
  assert.equal(get('bind').disabled,false)
  await get('bind').onclick()
  await get('prove').onclick()
+ assert.equal(get('ready').hidden,true)
+ get('saveOpening').onclick()
+ await get('prove').onclick()
  assert.equal(get('ready').hidden,false)
  const other=app()
  other.get('original').files=file(run('JSON.stringify(b)'))
@@ -62,4 +66,5 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),app=require('./
  assert.match(other.get('message').textContent,/failed/)
  get('demo').onclick();assert.equal(get('ready').hidden,true)
  console.log('Review workflow passed')
+ process.exitCode=0
 })()
