@@ -1,7 +1,7 @@
 // Slot counts and the generated entry points. Only the numbers differ between sizes.
 export const sizes=[256,2048]
 export const packed=n=>Math.ceil(3*n/11)
-const manifest=name=>`[package]\nname = "${name}"\ntype = "bin"\nauthors = ["ProofBIM"]\ncompiler_version = ">=1.0.0"\n\n[dependencies]\nstatement = { path = "../statement" }\n`
+const manifest=(name,library='statement')=>`[package]\nname = "${name}"\ntype = "bin"\nauthors = ["ProofBIM"]\ncompiler_version = ">=1.0.0"\n\n[dependencies]\n${library} = { path = "../${library}" }\n`
 const inputs=n=>`
     brief: pub [Field; 2],
     limits: pub [Field; 5],
@@ -26,5 +26,20 @@ fn main(${inputs(n)}
     active: [bool; ${n}],
 ) {
     check::<${n}, ${packed(n)}>(brief, limits, model_id, salt, count, faces, vertices, active);
+}
+`})
+// The envelope circuits prove that every vertex lies in the public box it is assigned to.
+export const envelope=n=>({name:'envelope_'+n,manifest:manifest('envelope_'+n,'envelope'),main:`use envelope::check;
+
+fn main(
+    envelope: pub [Field; 2],
+    boxes: pub [[Field; 6]; 6],
+    model_id: pub Field,
+    salt: Field,
+    faces: [Field; 2],
+    parts: [u8; ${n}],
+    vertices: [[Field; 3]; ${n}],
+) {
+    check::<${n}, ${packed(n)}, ${Math.ceil(n/84)}>(envelope, boxes, model_id, salt, faces, parts, vertices);
 }
 `})

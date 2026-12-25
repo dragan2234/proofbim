@@ -1150,7 +1150,36 @@ function parseOBJ(s,scale,axis){
  return [v,f]
 }
 
+// Page helpers shared by the workspaces.
 const $=id=>document.getElementById(id)
+const text=(id,t)=>{$(id).textContent=t},press=(id,on)=>$(id).setAttribute('aria-pressed',on)
+function note(id,t='',cls=''){text(id,t);$(id).className='note '+cls}
+function save(name,data){
+ const a=document.createElement('a'),plain=typeof data==='string'
+ a.href=URL.createObjectURL(new Blob([plain?data:JSON.stringify(data)],{type:plain?'text/plain':'application/json'}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function metric(target,k,v,cls=''){
+ const line=document.createElement('div'),a=document.createElement('span'),x=document.createElement('b')
+ line.className='line';a.textContent=k;x.textContent=v;x.className=cls;line.append(a,x);target.append(line)
+}
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+// Shows the stage of a running job. A stage of unknown length gets a clock.
+function tracker(status,id,bar,prefix=''){
+ const start=performance.now();let label='Starting',value=null
+ const show=()=>{
+  note(id,prefix+label+(value===null?' · '+Math.round((performance.now()-start)/1000)+' s':''))
+  if(bar&&value===null)$(bar).removeAttribute('value');else if(bar)$(bar).value=value
+ }
+ const timer=setInterval(show,1000);show()
+ return {tell(...x){[label,value]=status(...x);show()},end(){clearInterval(timer)}}
+}
+async function json(file,max){if(!file||file.size>max)throw Error();return JSON.parse(await file.text())}
+const units={'1':'Metres','.01':'Centimetres','.001':'Millimetres'}
+async function sha256(file){
+ const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))
+ return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')
+}
 // The brief format is the same for both examples. Only the wording differs.
 const scenes={
  equipment:{
@@ -1173,21 +1202,9 @@ const scenes={
 const start=/[?&]example=building\b/.test(location.search||'')?'building':'equipment'
 let scene=start,briefScene=start
 const names=()=>scenes[scene].names
-const text=(id,t)=>{$(id).textContent=t},press=(id,on)=>$(id).setAttribute('aria-pressed',on)
-function note(id,t='',cls=''){text(id,t);$(id).className='note '+cls}
-function save(name,data){
- const a=document.createElement('a'),plain=typeof data==='string'
- a.href=URL.createObjectURL(new Blob([plain?data:JSON.stringify(data)],{type:plain?'text/plain':'application/json'}))
- a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
-}
-function metric(target,k,v,cls=''){
- const line=document.createElement('div'),a=document.createElement('span'),x=document.createElement('b')
- line.className='line';a.textContent=k;x.textContent=v;x.className=cls;line.append(a,x);target.append(line)
-}
 function size(b){return b.width/1000+' × '+b.depth/1000+' m'}
 const keys=['width','depth','height','west','east','south','north']
 const fmt=n=>Number(n.toFixed(3))+' m'
-const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
 for(let [i,k] of keys.entries()){
  const l=document.createElement('label'),t=document.createElement('span'),n=document.createElement('input')
  t.id=k+'Label'
@@ -1226,16 +1243,7 @@ $('spec').onsubmit=e=>{
  catch{plan()}
 }
 let V=[],F=[],b=sample(scene),demo=true,rev=false,flat=false,raw='',filename='',loading=0,job=0,checkJob=0,handoverJob=0,model,proof,eligible=false,opened=false
-// Shows the stage of a running job. A stage of unknown length gets a clock.
-function track(id,bar,prefix=''){
- const start=performance.now();let label='Starting',value=null
- const show=()=>{
-  note(id,prefix+label+(value===null?' · '+Math.round((performance.now()-start)/1000)+' s':''))
-  if(bar&&value===null)$(bar).removeAttribute('value');else if(bar)$(bar).value=value
- }
- const timer=setInterval(show,1000);show()
- return {tell(...x){[label,value]=Proof.status(...x);show()},end(){clearInterval(timer)}}
-}
+const track=(...x)=>tracker(Proof.status,...x)
 function invalidate(){
  job++;Proof.stop('supplier');model=proof=null;eligible=opened=false
  for(let k of ['bound','ready','progress','cancel'])$(k).hidden=true
@@ -1290,7 +1298,6 @@ $('iso').onclick=()=>{flat=false;visualize()};$('flat').onclick=()=>{flat=true;v
 $('copyBrief').onclick=()=>save('Brief-'+b.request+'.json',b)
 let ownBrief=null
 $('use').onclick=()=>{ownBrief=issued;scene=briefScene;$('requestFile').value='';loadInputs()}
-async function json(file,max){if(!file||file.size>max)throw Error();return JSON.parse(await file.text())}
 async function loadInputs(){
  const v=++loading
  demo=false;b=null;V=[];F=[];filename='';note('loadError');update()
@@ -1386,17 +1393,12 @@ $('preview').onclick=()=>{$('reviewForm').reset();location.hash='verify';verify(
 $('print').onclick=()=>window.print()
 // Handover: recompute the agreed ID from the delivered OBJ and its opening file.
 const emptyHandover=$('handoverReceipt').innerHTML
-const units={'1':'Metres','.01':'Centimetres','.001':'Millimetres'}
 function clearHandover(){
  handoverJob++;Proof.stop('handover');$('handoverReceipt').innerHTML=emptyHandover;$('handoverPrint').hidden=true;$('handoverBtn').disabled=false;note('handoverMessage')
  $('trialSame').disabled=$('trialMoved').disabled=!model
  text('trialText',model?'Uses the model and opening from step 02 in this session.':'Create a model ID in step 02 first. Then you can test a match and a mismatch here.')
 }
 $('handoverForm').oninput=clearHandover;$('handoverClear').onclick=()=>{$('handoverForm').reset();clearHandover()}
-async function sha256(file){
- const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))
- return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')
-}
 async function checkHandover(trial){
  clearHandover();const t=handoverJob
  $('handoverBtn').disabled=true;note('handoverMessage','Recomputing the model ID…')

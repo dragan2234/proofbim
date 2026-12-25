@@ -28,11 +28,13 @@ export function encode(points,slots){
  if(rows.length!==slots)throw Error('Too many vertices for this circuit.')
  return rows
 }
-export function idFields({slots,salt,count,faces,rows}){
- const packed=Array(Math.ceil(3*slots/11)).fill(0n)
- rows.flat().forEach((v,i)=>{packed[Math.floor(i/11)]+=v<<BigInt(21*(i%11))})
- return [DOMAIN,BigInt(slots),salt,BigInt(count),...faces,...packed]
+// Packs small values into field elements, lowest bits first.
+export function pack(values,perField,bits){
+ const packed=Array(Math.ceil(values.length/perField)).fill(0n)
+ values.forEach((v,i)=>{packed[Math.floor(i/perField)]+=v<<BigInt(bits*(i%perField))})
+ return packed
 }
+export const idFields=({slots,salt,count,faces,rows})=>[DOMAIN,BigInt(slots),salt,BigInt(count),...faces,...pack(rows.flat(),11,21)]
 // Order of the public inputs in every circuit: brief digest, five limits, model ID.
 export function publicFields(request,limits,id){
  if(!Array.isArray(limits)||limits.length!==5||!limits.every(x=>Number.isInteger(x)&&x>=0&&x<OFFSET))throw Error('Invalid limits.')
@@ -43,12 +45,12 @@ export function circuitInputs({request,limits,id,salt,count,faces,rows}){
  return {brief:all.slice(0,2).map(h),limits:all.slice(2,7).map(h),model_id:h(id),salt:h(salt),count:h(BigInt(count)),faces:faces.map(h),vertices:rows.map(p=>p.map(h))}
 }
 export const settings={ipaAccumulation:false,oracleHashType:'poseidon2',disableZk:false,optimizedSolidityVerifier:false}
-// The prefix keeps new model IDs apart from the 64-character IDs of ProofBIM 0.5 and 0.6.
-export const idPattern=/^pb2-[0-9a-f]{64}$/
-export const writeId=x=>'pb2-'+hex(x)
-export function readId(id){
- if(typeof id!=='string'||!idPattern.test(id))throw Error('Invalid model ID.')
- const x=BigInt('0x'+id.slice(4))
+// The prefix keeps the kinds of model ID apart: pb2- for limit proofs and pb3- for envelope
+// proofs. IDs from ProofBIM 0.5 and 0.6 have none.
+export const writeId=(x,prefix='pb2-')=>prefix+hex(x)
+export function readId(id,prefix='pb2-'){
+ if(typeof id!=='string'||!id.startsWith(prefix)||!/^[0-9a-f]{64}$/.test(id.slice(prefix.length)))throw Error('Invalid model ID.')
+ const x=BigInt('0x'+id.slice(prefix.length))
  if(x>=R)throw Error('Invalid model ID.') // Never reduce an ID to fit the field.
  return x
 }

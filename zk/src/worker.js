@@ -6,6 +6,7 @@ import initACVM from '@noir-lang/acvm_js'
 import initAbi from '@noir-lang/noirc_abi'
 import {setWasm} from './wasm-url.js'
 import * as S from './statement.js'
+import * as E from './envelope.js'
 /* global FILES, ABI, SETUP */ // Filled in by build.mjs.
 let api,ready=0,tools
 const tell=(stage,done=0,total=0)=>postMessage({stage,done,total})
@@ -47,50 +48,64 @@ async function setup(points){
  for(const p of parts){pointsBuf.set(p.subarray(0,Math.min(p.length,pointsBuf.length-at)),at);at+=p.length}
  await api.srsInitSrs({pointsBuf,numPoints:points,g2Point:fromBase64(SETUP.g2)});ready=points
 }
-const known=slots=>{if(!S.sizes.includes(slots))throw Error('Unknown circuit size.');return 'box-'+slots}
-async function identify({slots,salt,count,faces,points}){
- const rows=S.encode(points,slots),fields=S.idFields({slots,salt:BigInt('0x'+salt),count,faces:S.limbs(faces),rows})
- const id=S.number((await api.poseidon2Hash({inputs:fields.map(S.bytes)})).hash)
- return {id,rows}
+// The two kinds of proof. Each has its own circuits, hash domain and ID prefix.
+const kinds={
+ box:{
+  prefix:'pb2-',
+  model:({points,faces,slots,salt})=>({slots,salt:BigInt('0x'+salt),count:points.length,faces:S.limbs(faces),rows:S.encode(points,slots)}),
+  fields:S.idFields,
+  publics:(x,id)=>S.publicFields(x.request,x.limits,id),
+  inputs:(x,m,id)=>S.circuitInputs({request:x.request,limits:x.limits,id,...m})
+ },
+ envelope:{
+  prefix:'pb3-',
+  model:({points,parts,faces,slots,salt})=>({slots,salt:BigInt('0x'+salt),faces:S.limbs(faces),...E.encodeModel(points,parts,slots)}),
+  fields:E.idFields,
+  publics:(x,id)=>E.publicFields(x.envelope,x.boxes,id),
+  inputs:(x,m,id)=>E.circuitInputs({envelope:x.envelope,boxes:x.boxes,id,...m})
+ }
 }
-async function check({slots,request,limits,id,proof}){
- known(slots)
- const publicInputs=S.publicFields(request,limits,S.readId(id)).map(S.bytes)
- const {verified}=await api.circuitVerify({verificationKey:fromBase64(FILES['box-'+slots+'.vk'].data),publicInputs,proof,settings:S.settings})
+function known({kind='box',slots}){
+ if(!Object.hasOwn(kinds,kind)||!S.sizes.includes(slots))throw Error('Unknown circuit.')
+ return {...kinds[kind],name:kind+'-'+slots}
+}
+const hash=async fields=>S.number((await api.poseidon2Hash({inputs:fields.map(S.bytes)})).hash)
+async function check(name,publicInputs,proof){
+ const {verified}=await api.circuitVerify({verificationKey:fromBase64(FILES[name+'.vk'].data),publicInputs,proof,settings:S.settings})
  return verified===true
 }
 const actions={
  // A new ID always gets 248 fresh random bits. A given salt recomputes an agreed ID.
- async identify({points,faces,slots=S.slotsFor(points.length),salt}){
-  known(slots);await start();tell('Calculating')
-  salt??=Array.from(crypto.getRandomValues(new Uint8Array(31)),x=>x.toString(16).padStart(2,'0')).join('')
-  const {id}=await identify({slots,salt,count:points.length,faces,points})
-  return {id:S.writeId(id),slots,salt}
+ async identify(x){
+  const slots=x.slots??S.slotsFor(x.points.length),salt=x.salt??Array.from(crypto.getRandomValues(new Uint8Array(31)),b=>b.toString(16).padStart(2,'0')).join('')
+  const {model,fields,prefix}=known({...x,slots}),m=model({...x,slots,salt})
+  await start();tell('Calculating')
+  return {id:S.writeId(await hash(fields(m)),prefix),slots,salt}
  },
- async prove({points,faces,slots,salt,request,limits,id}){
-  const name=known(slots);await start()
+ async prove(x){
+  const {name,prefix,model,fields,publics,inputs}=known(x);await start()
   const [circuit,...wasm]=await load([name+'.bin',...tools?[]:['acvm.wasm.gz','noirc_abi.wasm.gz']])
-  const size=ABI[slots].rows;await setup(size)
+  const {rows,abi}=ABI[name];await setup(rows)
   if(!tools){const [a,b]=await Promise.all(wasm.map(gunzip));await Promise.all([initACVM({module_or_path:a}),initAbi({module_or_path:b})]);tools=true}
   tell('Checking the model')
-  const begin=performance.now(),own=await identify({slots,salt,count:points.length,faces,points})
-  if(S.writeId(own.id)!==id)throw Error('The model does not match its ID.')
-  const inputs=S.circuitInputs({request,limits,id:own.id,salt:BigInt('0x'+salt),count:points.length,faces:S.limbs(faces),rows:own.rows})
+  const begin=performance.now(),m=model(x),id=await hash(fields(m))
+  if(S.writeId(id,prefix)!==x.id)throw Error('The model does not match its ID.')
+  const publicInputs=publics(x,id).map(S.bytes),values=inputs(x,m,id)
   let witness
-  try{({witness}=await new Noir({bytecode:base64(circuit),abi:ABI[slots].abi}).execute(inputs))}catch{throw Error('The model does not meet the limits.')}
+  try{({witness}=await new Noir({bytecode:base64(circuit),abi}).execute(values))}catch{throw Error('The model does not meet the limits.')}
   tell('Proving')
   const bytecode=await gunzip(circuit),verificationKey=fromBase64(FILES[name+'.vk'].data)
   const {proof}=await api.circuitProve({witness:await gunzip(witness),circuit:{name,bytecode,verificationKey},settings:S.settings})
   const ms=performance.now()-begin
   tell('Checking the proof')
-  if(!await check({slots,request,limits,id,proof}))throw Error('The new proof did not verify.')
+  if(!await check(name,publicInputs,proof))throw Error('The new proof did not verify.')
   return {proof:S.writeProof(proof),ms}
  },
- async verify({slots,request,limits,id,proof}){
-  const fields=S.readProof(proof);known(slots);S.readId(id)
+ async verify(x){
+  const {name,prefix,publics}=known(x),proof=S.readProof(x.proof),publicInputs=publics(x,S.readId(x.id,prefix)).map(S.bytes)
   await start();await setup(1);tell('Verifying')
   // Barretenberg aborts on some malformed proofs. That is a rejection, and this worker is not reused.
-  const begin=performance.now(),valid=await check({slots,request,limits,id,proof:fields}).catch(()=>false)
+  const begin=performance.now(),valid=await check(name,publicInputs,proof).catch(()=>false)
   return {valid,ms:performance.now()-begin}
  }
 }

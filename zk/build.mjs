@@ -6,7 +6,7 @@ import {createRequire} from 'node:module'
 import {build} from 'esbuild'
 import {Barretenberg} from '@aztec-foundation/bb.js'
 import {compile} from './compile.mjs'
-import {entry,sizes} from './circuits.mjs'
+import {entry,envelope,sizes} from './circuits.mjs'
 import {setupPoints,sha256} from './setup.mjs'
 import {settings,sizes as shipped} from './src/statement.js'
 const root=import.meta.dirname,out=path.join(root,'..','fast'),modules=path.join(root,'node_modules')
@@ -25,13 +25,13 @@ for(const [name,data] of Object.entries(wasm))await put(name,pack(data))
 // Circuits and verification keys.
 const api=await Barretenberg.new({backend:'Wasm',threads:1,skipSrsInit:true}),abi={},circuits={}
 await api.srsInitSrs(await setupPoints(65536))
-for(const slots of sizes){
- const program=await compile(entry(slots)),gz=Buffer.from(program.bytecode,'base64'),name='box-'+slots
+for(const [kind,source] of [['box',entry],['envelope',envelope]])for(const slots of sizes){
+ const program=await compile(source(slots)),gz=Buffer.from(program.bytecode,'base64'),name=kind+'-'+slots
  const bytecode=gunzipSync(gz),stats=await api.circuitStats({circuit:{name,bytecode,verificationKey:new Uint8Array()},includeGatesPerOpcode:false,settings})
  const {bytes}=await api.circuitComputeVk({circuit:{name,bytecode},settings})
  await put(name+'.bin',pack(bytecode));await put(name+'.vk',bytes)
  files[name+'.vk'].data=Buffer.from(bytes).toString('base64')
- abi[slots]={abi:program.abi,rows:stats.numGatesDyadic}
+ abi[name]={abi:program.abi,rows:stats.numGatesDyadic}
  circuits[name]={slots,gates:stats.numGates,rows:stats.numGatesDyadic,noir:program.noir_version,bytecode_sha256:sha256(bytecode),vk_sha256:sha256(bytes)}
 }
 await api.destroy()

@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Envelope workspace · ProofBIM</title>
+<style>COMMON_CSS
+WORKSPACE_CSS
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 14px 14px;margin:14px 0 0;min-width:0}.box .tools{min-height:32px}.box h3{margin:0;font-size:16px}.trio{display:grid;grid-template-columns:44px 1fr 1fr 1fr;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}.trio b{text-align:center;color:var(--ink)}.panel .trio input{margin:0;padding:8px 6px;font-size:16px}.box .btn{padding:5px 11px;font-size:13px}.role{display:inline-block;font:600 12px/1.5 'Courier New',monospace;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:5px;background:#e8f0fe;color:#1048ad}.role.private{background:#fdf3dc;color:#6b4608}.limits li{margin:7px 0;color:var(--muted);font-size:14px}.limits ul{margin:8px 0 0;padding-left:20px}.limits{margin-top:20px}.pending{color:var(--muted)}
+</style>
+SITE_NAV
+<main class="wrap">
+<div class="eyebrow"><i></i> Envelope workspace</div>
+<h1 id="heading"></h1>
+<div class="tabs"><a href="#envelope">01 &nbsp;Envelope</a><a href="#model">02 &nbsp;Private model</a><a href="#check">03 &nbsp;Customer check</a></div>
+<section id="envelope" class="grid">
+<form class="panel" id="editor"><div class="tools"><span class="role">Supplier</span><small>Public</small></div><h2>Describe the outer space</h2>
+<p>Cover the equipment with 1 to 6 boxes. The customer uses this envelope for coordination, so everything here is public. Boxes may overlap.</p>
+<label>Project reference<input id="ref" required maxlength="80"></label>
+<label>Request ID<input id="request" required maxlength="32" pattern="[0-9a-f]{32}" autocomplete="off" spellcheck="false"></label>
+<div class="actions"><button class="btn" type="button" id="newRequest">New random ID</button></div><p class="muted">Use the ID from the customer's request, or create a new one for each project. The proof is valid only for this request.</p>
+<div id="boxList"></div>
+<div class="actions"><button class="btn" type="button" id="addBox">Add a box</button><button class="btn" type="button" id="resetBoxes">Reset</button></div>
+<p class="muted">Whole millimetres. Sides up to 20 m. Put the origin where the customer expects it: the centre of the bay at floor level, +X right, +Y rear, Z up.</p>
+<div class="note" id="boxError" role="alert"></div>
+</form>
+<div><div class="panel"><div class="tools"><small>What the customer sees</small><div class="switch"><button type="button" id="boxIso">3D</button><button type="button" id="boxPlan">Plan</button></div></div><h2 id="overall"></h2>
+<canvas id="boxCanvas" role="img" aria-label="The envelope as transparent boxes"></canvas><div id="sizes"></div>
+<div class="actions"><button class="btn blue" type="button" id="saveEnvelope">Download envelope JSON ↓</button><button class="btn" type="button" id="saveBoxes">Download OBJ ↓</button></div>
+<p class="muted">Send both. The JSON is the file that the proof is bound to. The OBJ shows the same boxes in coordination software. After any change, send new files and a new proof.</p>
+<a class="btn controls" href="#model">Next: the private model →</a></div>
+<div class="panel"><h3>Continue with an existing envelope</h3><label>Envelope (.json)<input type="file" accept=".json" id="openEnvelope"></label><div class="note" id="openNote" role="status"></div></div></div>
+</section>
+<section id="model" class="grid" hidden><div>
+<div class="panel"><div class="tools"><span class="role private">Supplier view / Private</span><div class="switch"><button id="iso">3D</button><button id="flat">Plan</button></div></div>
+<h2 id="modelName"></h2><p id="subtitle"></p>
+<canvas id="modelCanvas" role="img" aria-label="The private model inside the transparent envelope"></canvas>
+<p id="summary"></p><div id="advice" class="note" role="status"></div></div>
+<div class="panel" id="load"><h2>Load your model</h2><p>Use a non-confidential OBJ. It stays in this browser.</p>
+<label>Model (.obj)<input type="file" accept=".obj" id="obj"></label>
+<div class="pair"><label>Units<select id="unit"><option value="1">Metres</option><option value=".01">Centimetres</option><option value=".001">Millimetres</option></select></label><label>Up axis<select id="up"><option>Z</option><option>Y</option></select></label></div>
+<div class="note error" id="loadError" role="alert"></div>
+<details><summary>How the model is split</summary><p>Each triangle goes to the first box that holds all three of its corners. A corner shared by two boxes is copied, so every box has its own part. Loose vertices count too. Coordinates are rounded to whole millimetres. Nothing else is moved, cut or left out.</p><p>Y-up converts to (X, −Z, Y). Proofs support 3–2,048 vertices after copying. The local check supports up to 12 MB, 150,000 vertices and 250,000 triangles.</p></details></div>
+</div>
+<div><div class="panel"><small>Local check</small><h2 id="state" role="status"></h2><div id="metrics"></div></div>
+<div class="panel"><small>Supplier / Submission</small><h2>Prepare a proof</h2>
+<p>Send the model ID to the customer through a separate trusted channel before the proof. Each new ID uses fresh random values. The proof software loads from this site when you start, up to 10 MB in total.</p>
+<div class="actions"><button class="btn blue" id="bind">Create model ID</button></div>
+<div id="bound" hidden><label>Model ID<input readonly id="mid"></label><div class="actions"><button class="btn" id="copy">Copy ID</button></div>
+<div class="actions"><button class="btn blue" id="prove">Generate proof</button></div></div>
+<progress id="progress" hidden></progress><div class="note" role="status" id="info"></div><button class="btn controls" id="cancel" hidden>Cancel</button>
+<div id="ready" hidden><div class="actions"><button class="btn blue" id="save">Download proof ↓</button><button class="btn" id="preview">Test as customer →</button></div>
+<p class="muted">The customer needs the envelope JSON, the model ID and this proof. Keep the model to yourself.</p></div></div></div></section>
+<section id="check" class="grid" hidden>
+<div><form id="reviewForm" class="panel"><div class="tools"><span class="role">Customer view</span><small>No model needed</small></div><h2>Check a submission</h2><p>Use the envelope you coordinate with and the model ID you received separately.</p>
+<label>Envelope (.json)<input type="file" accept=".json" id="original" required></label>
+<label>Agreed model ID<input id="expected" required pattern="pb3-[a-f0-9]{64}" maxlength="68" placeholder="pb3- and 64 hexadecimal characters" autocomplete="off" spellcheck="false"></label>
+<label>Proof (.json)<input type="file" accept=".json" id="proofFile" required></label>
+<div class="actions"><button class="btn blue" id="verifyBtn">Verify proof</button><button class="btn" id="clear" type="button">Clear</button><button class="btn" id="verifyCancel" type="button" hidden>Cancel</button></div>
+<div class="note" role="status" id="message"></div>
+<p class="muted">Is the ID without a prefix, or does it start with pb2-? Those files belong to the <a href="review.html#verify"><u>bay limit check</u></a> or the <a href="legacy.html"><u>legacy verifier</u></a>.</p></form></div>
+<div><div class="panel"><small>Public envelope</small><h2 id="envelopeName">No envelope yet</h2><canvas id="checkCanvas" role="img" aria-label="The public envelope as transparent boxes" hidden></canvas><p id="envelopeText">Load the envelope JSON to see it here.</p></div>
+<div class="panel record" id="record"><small>Result 1 / Private model</small><div id="receipt"><h3>Proof not checked yet</h3><p>Shows whether the private model behind the agreed ID fits inside this envelope.</p></div><button class="btn controls" id="print" hidden>Print / Save PDF</button></div></div>
+</section>
+<div class="panel limits"><h3>What the proof does not show</h3><ul>
+<li>Before handover it covers the committed vertices only. Hidden faces are first checked at handover.</li>
+<li>It reveals the envelope, whether the model has up to 256 or up to 2,048 vertices, and a model ID that links files about the same model.</li>
+<li>Curved surfaces are checked as exported triangles. The real surface may stick out slightly.</li>
+<li>It does not prove that the model is complete or that the physical unit was built to it.</li>
+<li>Experimental and unaudited. Use non-confidential test files only.</li></ul></div>
+</main>SITE_FOOTER
+<script>ENVELOPE_JS</script></html>

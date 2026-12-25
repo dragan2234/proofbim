@@ -47,6 +47,22 @@
    "noir": "1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c",
    "bytecode_sha256": "293d15aa9e63bafc4449496709290e7d0dccb1249414feb1181545a67dde447b",
    "vk_sha256": "da2e6a610af55245f5e91af4ccb2b25ca7dedc20773bf2d191531ecc9a8506e9"
+  },
+  "envelope-256": {
+   "slots": 256,
+   "gates": 10680,
+   "rows": 16384,
+   "noir": "1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+   "bytecode_sha256": "dd49375f4d4442a0c0a23e512f01b91db127e54430f2baff388317470c150e81",
+   "vk_sha256": "e8b849fcacb80887e86f69fd2a132ea0bc5e094e52bd3a2cba233a3e9b8c4daf"
+  },
+  "envelope-2048": {
+   "slots": 2048,
+   "gates": 63295,
+   "rows": 65536,
+   "noir": "1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+   "bytecode_sha256": "2b7c425a005f4a5783ac67bcc712d2d0e774f751408c4c5dc836256fef68e54d",
+   "vk_sha256": "9cda7f669f098d4265e091d5c45022fbc22819ca4553f54b422ed37bf703719e"
   }
  },
  "files": {
@@ -78,6 +94,22 @@
    "bytes": 3680,
    "sha256": "da2e6a610af55245f5e91af4ccb2b25ca7dedc20773bf2d191531ecc9a8506e9"
   },
+  "envelope-256.bin": {
+   "bytes": 40267,
+   "sha256": "cce9bc9401334efbee96a42547a092fcee966d0e7f92731f4aecbc6c1c2ff2ee"
+  },
+  "envelope-256.vk": {
+   "bytes": 3680,
+   "sha256": "e8b849fcacb80887e86f69fd2a132ea0bc5e094e52bd3a2cba233a3e9b8c4daf"
+  },
+  "envelope-2048.bin": {
+   "bytes": 306778,
+   "sha256": "124f1a591aff15fb464fb4d62dac71f2488ec523ea593344a088318010114bd5"
+  },
+  "envelope-2048.vk": {
+   "bytes": 3680,
+   "sha256": "9cda7f669f098d4265e091d5c45022fbc22819ca4553f54b422ed37bf703719e"
+  },
   "setup-16384.dat": {
    "bytes": 1048576,
    "sha256": "424e8de36519d1be0d9c894a203c5fad13038bd05710ffe8a270e2469db438a2"
@@ -87,12 +119,12 @@
    "sha256": "4d38d1e729b548ad0df1878bf9afec9f2b158e2df67f4876ab4deff39ce440de"
   },
   "worker.js": {
-   "bytes": 216096,
-   "sha256": "32943c4556dbe9ea3f5fb119b4544da7eee2488fec50c2d456f9744d8b88c7c4"
+   "bytes": 229931,
+   "sha256": "84923c17a3a49a4507cf96d6e720857b2f91ccb800985e62b707f15a9e684a69"
   },
   "LICENSES.txt": {
-   "bytes": 37994,
-   "sha256": "4108115e737d73dde6d08f463a305ac5fef08185f10bad29cce649d6de507c91"
+   "bytes": 38013,
+   "sha256": "1ebcd4391e0ef93472fb1b4c653f6a8157a4bbca450ed0ef1c59ab532d08af9c"
   }
  }
 }

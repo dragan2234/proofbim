@@ -3,13 +3,13 @@
 import assert from 'node:assert/strict'
 import {randomBytes} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
-import {Unpackr} from 'msgpackr'
 import {Barretenberg} from '@aztec-foundation/bb.js'
 import {Noir,acvm} from '@noir-lang/noir_js'
 import {compile} from './compile.mjs'
 import {readFileSync} from 'node:fs'
 import {entry,probe,sizes} from './circuits.mjs'
 import {setupPoints,sha256} from './setup.mjs'
+import {witnesses} from './harness.mjs'
 import * as S from './src/statement.js'
 process.exitCode=1 // Stays set if the run ends before the last check.
 const N=Number(process.argv[2]),part=process.argv[3];assert(sizes.includes(N)&&['inputs','altered','claims'].includes(part))
@@ -96,18 +96,7 @@ const forged=async(stack,publicInputs=pub)=>verify(await prove(stack),publicInpu
 assert.equal(sha256(vk),shipped.vk_sha256)
 if(part==='altered'){
 // Structure: every witness of the compiled circuit must be tied down by a constraint.
-const listing=new Unpackr({mapsAsObjects:false,useRecords:false,int64AsType:'bigint'}).unpack(bytecode.subarray(1))
-const uses=new Map(),use=(w,kind)=>uses.set(w,[...uses.get(w)||[],kind]),opcodes=listing[0][0][1]
-for(const op of opcodes){
- const [kind,x]=[...op][0]
- if(kind==='AssertZero'){for(const t of x[0]){use(t[1],'equation');use(t[2],'equation')}for(const t of x[1])use(t[1],'equation')}
- else if(kind==='BlackBoxFuncCall'){
-  const [name,args]=[...x][0]
-  if(name==='RANGE')use(args[0].get('Witness'),'range')
-  else{assert.equal(name,'Poseidon2Permutation');for(const w of args[0])if(w.has('Witness'))use(w.get('Witness'),'hashed');for(const w of args[1])use(w,'hash output')}
- }else assert.equal(kind,'BrilligCall') // Hints only. They constrain nothing.
-}
-const last=Math.max(...uses.keys()),only=k=>[...uses].filter(([,u])=>u.every(x=>x===k)).map(([w])=>w).sort((x,y)=>x-y)
+const {uses,last,only}=witnesses(bytecode)
 for(let w=0;w<=last;w++)assert(uses.has(w),'unconstrained witness '+w)
 assert.deepEqual(only('range'),[0,1]) // The brief digest is bound as a public input.
 const spare=only('hash output');assert.deepEqual(spare,[last-2,last-1,last]) // The three unused outputs of the final permutation.

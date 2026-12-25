@@ -230,7 +230,7 @@ MIT License
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
 
-== noir-lang/poseidon (part of box-*.bin)
+== noir-lang/poseidon (part of box-*.bin and envelope-*.bin)
 https://github.com/noir-lang/poseidon
 
                                  Apache License

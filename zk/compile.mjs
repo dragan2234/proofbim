@@ -6,7 +6,7 @@ const root=import.meta.dirname,target=path.join(root,'target')
 export async function compile({name,manifest,main},run=''){
  const base=path.join(target,name+run),dir=path.join(base,name)
  await fs.mkdir(path.join(dir,'src'),{recursive:true})
- for(const lib of ['statement','poseidon'])await fs.cp(path.join(root,'circuits',lib),path.join(base,lib),{recursive:true})
+ for(const lib of ['statement','envelope','poseidon'])await fs.cp(path.join(root,'circuits',lib),path.join(base,lib),{recursive:true})
  await fs.writeFile(path.join(dir,'Nargo.toml'),manifest)
  await fs.writeFile(path.join(dir,'src','main.nr'),main)
  const log=[],{program,warnings}=await compile_program(createFileManager(base),dir,x=>log.push(x),()=>{})
