@@ -1,6 +1,4 @@
 const xyz=['X','Y','Z'],mm=n=>n.toLocaleString('en',{maximumFractionDigits:3})+' mm',many=(n,x,xs=x+'s')=>n.toLocaleString('en')+' '+(n===1?x:xs)
-const sample=()=>({format:Envelope.kind,unit:'mm',ref:'Data hall 2 / Bay 07',request:'c001cafe0123456789abcdef01234567',boxes:[
- {min:[-1650,-450,0],max:[1250,850,2150]},{min:[-1450,-300,2050],max:[450,700,2450]},{min:[450,-150,2050],max:[1200,550,2750]}]})
 const dims=b=>b.max.map((v,k)=>(v-b.min[k]).toLocaleString('en')).join(' × ')+' mm'
 const overall=list=>dims({min:xyz.map((_,k)=>Math.min(...list.map(b=>b.min[k]))),max:xyz.map((_,k)=>Math.max(...list.map(b=>b.max[k])))})
 const make=(tag,props={},...inside)=>{const x=Object.assign(document.createElement(tag),props);x.append(...inside);return x}
@@ -48,7 +46,7 @@ $('addBox').onclick=()=>{
  fill([...list,ok?{min:[last.min[0],last.min[1],z],max:[last.max[0],last.max[1],z+500]}:{min:[0,0,0],max:[1000,1000,1000]}]);change()
 }
 for(let i=0;i<Envelope.maxBoxes;i++)$('drop'+i).onclick=()=>{if(shown>1){fill(typed().filter((_,j)=>j!==i));change()}}
-$('resetBoxes').onclick=()=>{$('openEnvelope').value='';note('openNote');useEnvelope(sample())}
+$('resetBoxes').onclick=()=>{$('openEnvelope').value='';note('openNote');useEnvelope(demoEnvelope())}
 $('openEnvelope').onchange=async()=>{
  const file=$('openEnvelope').files[0];if(!file)return
  try{useEnvelope(Envelope.read(await json(file,8192)));note('openNote','Loaded '+file.name+'.','good')}
@@ -57,7 +55,7 @@ $('openEnvelope').onchange=async()=>{
 $('saveEnvelope').onclick=()=>env&&save('Envelope-'+env.request.slice(0,8)+'.json',env)
 $('saveBoxes').onclick=()=>env&&save('Envelope-'+env.request.slice(0,8)+'.obj',Envelope.obj(env))
 // 02 Private model. Nothing from this step is shown in the customer check.
-let V=[],F=[],fit=null,filename='',flat=false,loading=0,job=0,checkJob=0,handoverJob=0,model=null,proof=null,opened=false
+let V=[],F=[],fit=null,filename='',demo=false,rev=false,flat=false,loading=0,job=0,checkJob=0,handoverJob=0,model=null,proof=null,opened=false
 const track=(...x)=>tracker(Envelope.status,...x)
 const usable=()=>!!(env&&fit?.ok&&fit.part.points.length<=Envelope.max)
 function invalidate(){
@@ -68,7 +66,7 @@ function invalidate(){
 }
 function visualize(){
  press('iso',!flat);press('flat',flat);$('modelCanvas').hidden=!env||!fit
- if(env&&fit)drawEnvelope($('modelCanvas'),{boxes:env.boxes,points:fit.points,faces:F,rejected:fit.rejected,outside:fit.outside,plan:flat})
+ if(env&&fit)drawEnvelope($('modelCanvas'),{boxes:env.boxes,points:fit.points,faces:F,rejected:fit.rejected,outside:fit.outside,plan:flat,art:demo?x=>unitArt({...x,swings:false,bad:p=>!env.boxes.some(b=>Envelope.within(p.map(v=>Math.round(v*1000)),b))}):null})
 }
 const advice=r=>[
  r.outside.length&&many(r.outside.length,'vertex is','vertices are')+' outside every box, by up to '+mm(r.furthest)+'. Enlarge or add a box, or revise the model.',
@@ -77,7 +75,9 @@ const advice=r=>[
 // Splits the model again after every change of the envelope or the file.
 function inspect(){
  fit=env&&V.length?Envelope.split(V,F,env.boxes):null;invalidate()
- text('modelName',filename||'Load a model');text('subtitle',env?'Envelope '+env.ref+' · '+many(env.boxes.length,'box','boxes'):'The envelope in step 01 is not valid yet.')
+ text('modelName',demo?'Cooling unit CU-07 · Rev '+(rev?'B':'A'):filename||'Load a model')
+ $('versions').hidden=!demo;$('demo').hidden=demo;press('first',!rev);press('second',rev);$('fix').hidden=!demo||rev;$('saveModel').hidden=!demo
+ text('subtitle',env?(demo?'Fictional example. Doors, fans and pipes are illustrative. Only the box vertices are checked. ':'')+'Envelope '+env.ref+' · '+many(env.boxes.length,'box','boxes'):'The envelope in step 01 is not valid yet.')
  $('metrics').innerHTML='';text('summary','');note('advice');visualize()
  if(!fit){text('state','Awaiting input');note('advice',env?'Select an OBJ below to start the local check.':'Correct the envelope in step 01 first.');return}
  text('state',fit.ok?'Fits the envelope':'Does not fit')
@@ -96,7 +96,7 @@ function inspect(){
 }
 async function loadModel(){
  const t=++loading,file=$('obj').files[0];if(!file)return
- V=[];F=[];filename='';note('loadError');inspect()
+ V=[];F=[];filename='';demo=false;note('loadError');inspect()
  try{
   if(file.size>12000000)throw Error('OBJ exceeds 12 MB.')
   const data=await file.text();if(t!==loading)return
@@ -104,6 +104,9 @@ async function loadModel(){
  }catch(e){if(t===loading){V=[];F=[];inspect();note('loadError',e.message,'error')}}
 }
 for(const k of ['obj','unit','up'])$(k).onchange=loadModel
+function showDemo(ok){loading++;demo=true;rev=ok;flat=false;filename='';[V,F]=envelopeDemo(ok);$('obj').value='';note('loadError');inspect()}
+$('first').onclick=$('demo').onclick=()=>showDemo(false);$('second').onclick=$('fix').onclick=()=>showDemo(true)
+$('saveModel').onclick=()=>save('Demo-unit-Rev-'+(rev?'B':'A')+'.obj',exportOBJ(V,F))
 $('iso').onclick=()=>{flat=false;visualize()};$('flat').onclick=()=>{flat=true;visualize()}
 $('bind').onclick=async()=>{
  if(!usable())return
@@ -144,7 +147,7 @@ function showEnvelope(e){
  text('envelopeText',e?many(e.boxes.length,'box','boxes')+' · '+overall(e.boxes)+' overall · Request '+e.request:'Load the envelope JSON to see it here.');checkSpace()
 }
 // The bay comparison is plain arithmetic on public numbers. It never touches the proof result.
-const exampleBay={width:4800,depth:3600,height:2800,left:600,right:900,front:1200,rear:800},bayInput=k=>$('bay-'+k)
+const bayInput=k=>$('bay-'+k)
 const sides=['Left','Right','Front','Rear']
 let room=null,hits=[]
 function checkSpace(){
@@ -195,7 +198,7 @@ async function verify(trial){
  }}finally{run.end();if(t===checkJob){$('verifyBtn').disabled=false;$('verifyCancel').hidden=true}}
 }
 $('reviewForm').onsubmit=e=>{e.preventDefault();return verify()}
-$('preview').onclick=()=>{if(!proof)return;opening++;$('reviewForm').reset();const trial={envelope:env,id:model.id,proof};location.hash='check';return verify(trial)}
+$('preview').onclick=()=>{if(!proof)return;opening++;$('reviewForm').reset();const trial={envelope:env,id:model.id,proof};if(demo)fillBay(exampleBay);location.hash='check';return verify(trial)}
 $('print').onclick=()=>window.print()
 // 04 Handover: split the delivered OBJ again and recompute the agreed ID.
 const emptyHandover=$('handoverReceipt').innerHTML
@@ -255,4 +258,4 @@ function route(){
 }
 function redraw(){if(!$('envelope').hidden)drawBoxes();if(!$('model').hidden)visualize();if(!$('check').hidden)drawGiven()}
 window.onhashchange=route;window.onresize=redraw
-checkSpace();useEnvelope(sample());route()
+checkSpace();useEnvelope(demoEnvelope());showDemo(false);route()

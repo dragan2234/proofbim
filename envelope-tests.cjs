@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),app=require('./test-app.cjs'),{file}=
 const open=()=>app('','envelope.html'),page=open(),api=page.run('Envelope'),plain=x=>JSON.parse(JSON.stringify(x))
 const submit={preventDefault(){}},last=(a,name)=>a.saved.filter(x=>x.name.startsWith(name)).at(-1)
 const R=21888242871839275222246405745257275088548364400416034343698204186575808495617n
-const sample=plain(page.run('sample()')),space=sample.boxes,m=p=>p.map(v=>v/1000)
+const sample=plain(page.run('demoEnvelope()')),space=sample.boxes,m=p=>p.map(v=>v/1000)
 const flip=(p,at,bit=1)=>{const d=Buffer.from(p.proof,'base64');d[at]^=bit;return {...p,proof:d.toString('base64')}}
 // A cabinet and a hood that share the ring at 2.1 m, and a separate pipe box. The ring lies in
 // boxes 1 and 2, and the underside of the pipe box in boxes 1 and 3, so both rings are copied.
@@ -40,7 +40,7 @@ const parts={
   const bytes=Buffer.from(JSON.parse(proof).proof,'base64').toString('hex');for(const secret of [salt,id.slice(4),s.run('model.faces')])assert(!proof.includes(secret)&&!bytes.includes(secret))
   const c=open(),check=async(e=envelope,i=id,p=proof)=>{c.get('original').files=file(e);await c.get('original').onchange();c.get('proofFile').files=file(p);c.get('expected').value=i;await c.get('reviewForm').onsubmit(submit);return c.get('message').textContent}
   assert.match(await check(),/^Proof verified/);assert.match(c.words('receipt'),/✓ Proof verified .*Up to 256 · exact number stays private/);assert.equal(c.get('print').hidden,false)
-  assert.equal(c.run('V.length+F.length'),0) // The customer's page never had a model.
+  assert.equal(c.run('demo'),true);assert.deepEqual(plain(c.run('[V,F]')),plain(c.run('envelopeDemo(false)'))) // Only the public demo, nothing from the supplier.
   for(const bad of [[JSON.stringify(sample)],[envelope,id.slice(0,-1)+(id.endsWith('0')?'1':'0')],[envelope,id,JSON.stringify(flip(JSON.parse(proof),9000))]]){assert.match(await check(...bad),/^Verification failed/);assert.match(c.words('receipt'),/× Proof not verified/);assert.equal(c.get('print').hidden,true)}
   for(const junk of ['','{','null','[]','{}'])for(const at of [0,2]){const x=[envelope,id,proof];x[at]=junk;assert.match(await check(...x),/failed/)}
   // Every change of the envelope or model removes the ID and proof.
@@ -193,6 +193,22 @@ const parts={
   for(const change of [{boxes:space.with(2,{min:space[2].min,max:[1149,550,2750]})},{boxes:[space[1],space[0],space[2]]}])await assert.rejects(worker('prove',{...ask,...change}),/does not meet the limits/)
   for(const change of [{parts},{points:part.points.with(0,[0,0,0])},{id}])await assert.rejects(worker('prove',{...ask,...change}),/does not match its ID/)
   for(const change of [{kind:'box'},{kind:'__proto__'},{slots:512}])await assert.rejects(worker('prove',{...ask,...change}))
+ },
+ // The demo, what each side sees, and the texts that must stay on the page.
+ async demo(){
+  const s=open();assert.match(s.get('modelName').textContent,/Rev A$/);assert.equal(s.get('state').textContent,'Does not fit');assert.match(s.get('advice').textContent,/^4 vertices are outside every box, by up to 600 mm/)
+  assert.equal(s.get('bind').disabled,true);await s.get('bind').onclick();assert.equal(s.run('model'),null)
+  // Rev A can't be proven even when the page's check is skipped.
+  const [A,FA]=plain(s.run('envelopeDemo(false)')),near=A.map(p=>[0,1,2].find(i=>api.within(p.map(v=>Math.round(v*1000)),space[i]))??0),forced={points:A.map(p=>p.map(v=>Math.round(v*1000))),parts:near,faces:[]}
+  await assert.rejects(api.issue(await api.register(forced),sample),/does not meet the limits/);assert.equal(FA.length,52)
+  s.get('fix').onclick();assert.match(s.get('modelName').textContent,/Rev B$/);assert.equal(s.get('state').textContent,'Fits the envelope');assert.equal(s.run('fit.part.points.length'),40)
+  s.run('var drawn=[];const real=drawEnvelope;drawEnvelope=(c,x)=>{drawn.push([c===$("checkCanvas"),plain(x)]);real(c,x)};function plain(x){return Object.keys(x).filter(k=>x[k]!==null)}')
+  await s.get('bind').onclick();s.get('skip').checked=true;s.get('skip').onchange();await s.get('prove').onclick();await s.get('preview').onclick();assert.match(s.words('receipt'),/✓ Proof verified Same-session test/);assert.match(s.words('spaceResult'),/^✓ Envelope fits your bay/)
+  // The customer's drawing receives the envelope and the bay, never the model.
+  const seen=plain(s.run('drawn')).filter(x=>x[0]);assert(seen.length);for(const [,keys] of seen)for(const k of keys)assert(['boxes','bay','hits'].includes(k),k)
+  const read=f=>require('node:fs').readFileSync(f,'utf8').replace(/<[^>]+>/g,'').replace(/[`*]/g,'').replace(/\s+/g,' '),home=read('index.html'),work=read('envelope.html'),about=read('README.md')
+  assert(home.includes('Share the envelope. Protect the design.')&&home.includes('Suppliers share a simplified 3D model. ProofBIM proves that the confidential design fits inside it.'))
+  for(const [name,t] of Object.entries({home,work,about}))for(const x of [/covers the committed vertices only\. Hidden faces are first checked at handover/,/reveals the envelope, whether the model has up to 256 or up to 2,048 vertices, and a model ID that links/,/Curved surfaces are checked as exported triangles.{0,4} (so t|T)he real surface may stick out slightly/,/does not prove that the model is complete or that the physical unit was built to it/,/[Uu]naudited\. Use non-confidential test files only/])assert.match(t,x,name)
  },
  // The bay comparison is separate from the proof and exact to the millimetre.
  async space(){

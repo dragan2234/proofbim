@@ -1,268 +1,198 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Check that equipment fits before you get the model</title>
-<meta name="description" content="Set your bay size, height limit and service clearances. A supplier shows that a private 3D model meets them, and you check the same model again at handover.">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Share the envelope. Protect the design.</title>
+<meta name="description" content="Suppliers share a simplified 3D model. ProofBIM proves that the confidential design fits inside it.">
 <style>*{box-sizing:border-box}html{--ink:#112338;--muted:#516279;--line:#d9e1e9;--blue:#165fe0;--paper:#f4f7fa;--green:#08735d;--red:#b93a14;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}body,h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-decoration:none;font-weight:600}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #68a2ff;outline-offset:3px}.wrap{width:min(89%,1280px);margin:auto}.bar,.logo,nav,.btn,.actions,figcaption,.switch,.eyebrow{display:flex;align-items:center}.bar{gap:34px;min-height:83px}.logo{gap:9px;font-size:25px;letter-spacing:-1.2px;font-weight:750}.logo,nav a,footer a{color:inherit}.logo:hover,.btn:hover{text-decoration:none}nav{gap:32px;margin-left:auto;font-size:14px}header,footer{background:white}header{border-bottom:1px solid var(--line)}.btn{display:inline-flex;justify-content:center;gap:17px;padding:13px 21px;font-size:15px;line-height:1.4;font-weight:600;border-radius:8px;background:white;border:1px solid #cbd4de;color:var(--ink)}.btn span{font-size:19px;line-height:1}.btn:hover:not(:disabled){border-color:#4777b8;background:#ebf2ff}.dark,.blue{background:var(--ink);color:white;border-color:transparent}.dark{padding:10px 16px;font-size:14px}.blue{background:var(--blue)}.dark:hover:not(:disabled),.blue:hover:not(:disabled){background:#1048ad}.actions{gap:12px;flex-wrap:wrap;margin-top:30px}.hero{background:linear-gradient(110deg,#fafbfd 12%,#edf3f9);border-bottom:1px solid var(--line);overflow:hidden}.split{display:grid;grid-template-columns:45% 55%;align-items:center;padding:32px 0 36px}.intro{position:relative;z-index:1;pointer-events:none}.intro a{pointer-events:auto}.eyebrow,small,.result{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}i{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:11px}h1,h2,h3{line-height:1.06;letter-spacing:-.055em}h1{font-size:clamp(42px,4.9vw,72px);margin:24px 0}p{color:var(--muted)}.intro p{font-size:clamp(18px,1.48vw,22px);max-width:455px;line-height:1.55}.hero figure{position:relative}canvas{display:block;width:100%;aspect-ratio:1.3}.hero canvas{width:114%;margin-left:-8%;aspect-ratio:1.39}figcaption{justify-content:space-between;border-top:1px solid #bdcad9;padding-top:14px;font-size:15px}figcaption small{letter-spacing:0;text-transform:none;color:var(--muted);font:14px Arial}.switch{border:1px solid #cbd7e2;background:#fff;padding:3px;border-radius:8px}.switch button{background:transparent;font-size:13px;font-weight:600;padding:5px 12px;border:0;border-radius:5px}.switch [aria-pressed=true]{background:var(--ink);color:white}.result{color:var(--green);letter-spacing:.5px;margin-top:-5px}.fail{color:var(--red)}.pad{padding:73px 0 80px}h2{font-size:clamp(32px,3.4vw,50px);margin:17px 0 36px}h3{font-size:23px;letter-spacing:-.035em;margin:14px 0 10px}.steps,.scope{display:grid;gap:4%;grid-template-columns:repeat(3,1fr)}.steps>div{padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column}.steps a{margin-top:auto;padding-top:18px;font-size:15px}.steps.four{grid-template-columns:repeat(4,1fr);gap:28px}.answer p+p{margin-top:14px}.answer .actions{margin-top:22px}.answer b{color:var(--ink)}.intro .caution{font-size:14px;margin-top:22px}.scope{grid-template-columns:40% 1fr;padding:70px 0;border-top:1px solid var(--line)}summary{font-weight:bold}details{border-bottom:1px solid var(--line);padding:18px 0}details:first-child{padding-top:0}details p{margin-top:10px}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}footer b{margin-right:auto}
 @media(max-width:980px){.wrap{width:92%}nav,.bar{gap:18px}.btn{padding:12px 14px;font-size:14px}.hero canvas{width:108%;margin-left:-4%}figcaption small{display:block}.result{font-size:11px;margin-top:6px}.split{padding:50px 0}.intro p{max-width:95%}}
 @media(max-width:1080px){.steps.four{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.wrap{width:90%}nav{display:none}.bar{min-height:68px;justify-content:space-between}.logo{font-size:21px;gap:6px}.logo svg{width:29px}.dark{padding:9px 11px;font-size:13px;gap:8px}.split,.steps,.steps.four,.scope{grid-template-columns:1fr;gap:30px}.split,.pad,.scope{padding:40px 0}.hero canvas{width:108%;margin-left:-4%}.intro p{font-size:18px;max-width:490px}.intro h1{font-size:clamp(38px,10.7vw,65px);margin:16px 0}.actions{margin-top:20px;gap:8px}.hero .btn{gap:8px}.scope h2{margin-bottom:0}footer .bar{flex-wrap:wrap;justify-content:start;padding:22px 0;font-size:12px}footer b{width:100%}.switch button{padding:5px 9px}.steps a{padding-top:12px}}
 [hidden]{display:none!important}
-</style>
-<header><div class="wrap bar"><a class="logo" href="./?v=07" aria-label="ProofBIM home"><svg viewBox="0 0 40 42" width="36" height="39" fill="none" stroke="currentColor" stroke-width="3.1"><path d="M3 12 20 2l17 10v18L20 40 3 30zM3 12l17 10 17-10M20 22v18M11 17v-5l9-5 9 5-9 5" stroke-linejoin="round"/><path stroke="#126bfa" stroke-width="4" d="m24 27 4 3 10-13"/></svg>ProofBIM</a><nav><a href="./?v=07#workflow">How it works</a><a href="./?v=07#why">Why a proof</a><a href="./?v=07#scope">Scope</a><a href="review.html#verify">Verify proof</a></nav><a class="btn dark" href="review.html">Open workspace <span>↗</span></a></div></header>
+
+h1 span{display:block}.limits{padding-left:20px;margin:0}.limits b{color:var(--ink)}.limits li{color:var(--muted);margin:0 0 12px}.limits li:last-child{margin:0}</style>
+<header><div class="wrap bar"><a class="logo" href="./?v=08" aria-label="ProofBIM home"><svg viewBox="0 0 40 42" width="36" height="39" fill="none" stroke="currentColor" stroke-width="3.1"><path d="M3 12 20 2l17 10v18L20 40 3 30zM3 12l17 10 17-10M20 22v18M11 17v-5l9-5 9 5-9 5" stroke-linejoin="round"/><path stroke="#126bfa" stroke-width="4" d="m24 27 4 3 10-13"/></svg>ProofBIM</a><nav><a href="./?v=08#workflow">How it works</a><a href="./?v=08#why">Why a proof</a><a href="./?v=08#limits">Limits</a><a href="envelope.html#check">Check a submission</a></nav><a class="btn dark" href="envelope.html">Open workspace <span>↗</span></a></div></header>
 
 <main><div class="hero"><div class="wrap split">
-<div class="intro"><div class="eyebrow"><i></i> Equipment fit checks</div>
-<h1>Know it fits before you get the model.</h1>
-<p>Set your bay size, height limit and service clearances. Suppliers show that their private 3D model meets all five limits. At handover, you check that the model you receive is the same one.</p>
-<div class="actions"><a class="btn blue" href="review.html#model">Try the demo <span>→</span></a><a class="btn" href="review.html#brief">Create a brief</a></div>
-<p class="caution">Experimental and unaudited. Use non-confidential files only.</p>
+<div class="intro"><div class="eyebrow"><i></i> For equipment suppliers and contractors</div>
+<h1><span>Share the envelope.</span> <span>Protect the design.</span></h1>
+<p>Suppliers share a simplified 3D model. ProofBIM proves that the confidential design fits inside it.</p>
+<div class="actions"><a class="btn blue" href="envelope.html#model">Try the demo <span>→</span></a><a class="btn" href="envelope.html#check">Check a submission</a></div>
+<p class="caution">Experimental and unaudited. Use non-confidential test files only.</p>
 </div>
-<figure><canvas id="drawing" role="img" aria-label="Drawing of a cooling unit in a data center bay, with its service clearances marked on the floor and a dashed blue outline showing the permitted space"></canvas>
-<figcaption><div><b>Cooling unit CU-07</b> <small>Fictional example</small></div><div class="switch"><button id="a">Rev A</button><button id="b" aria-pressed="true">Rev B</button></div></figcaption>
+<figure><canvas id="drawing" role="img" aria-label="A cooling unit in a data center bay, shown as transparent blue boxes"></canvas>
+<figcaption><div><b>Cooling unit CU-07</b> <small>Fictional example</small></div><div class="switch"><button id="customer">Customer sees</button><button id="supplier">Supplier sees</button></div></figcaption>
 <div class="result" id="outcome" aria-live="polite"></div></figure>
 </div></div>
-<section id="workflow" class="wrap pad"><div class="eyebrow"><i></i> How it works</div><h2>From bay limits to handover</h2>
-<div class="steps four"><div><small>01 &nbsp; / &nbsp; Customer</small><h3>Set the limits</h3><p>Enter the bay width and depth, the maximum height and four service clearances. Send the same brief to every supplier.</p><a href="review.html#brief">Create brief →</a></div>
-<div><small>02 &nbsp; / &nbsp; Supplier</small><h3>Check the unit</h3><p>Load an OBJ in the browser. See which clearance is blocked, revise the unit, then generate a proof for the agreed model ID.</p><a href="review.html#model">Check model →</a></div>
-<div><small>03 &nbsp; / &nbsp; Reviewer</small><h3>Verify the fit</h3><p>Use your original brief, the agreed ID and the proof. Print a record of the result. The 3D file stays with the supplier.</p><a href="review.html#verify">Verify proof →</a></div>
-<div><small>04 &nbsp; / &nbsp; Handover</small><h3>Check the delivery</h3><p>When the model is delivered, recompute its ID and compare it with the one you agreed. A changed model gives a different ID.</p><a href="review.html#handover">Check handover →</a></div></div></section>
-<section id="why" class="wrap scope"><div><div class="eyebrow"><i></i> Why a proof</div><h2>Why not just send the outer dimensions?</h2></div>
-<div class="answer"><p><b>For a simple box, dimensions may be enough.</b> If width, depth and height settle the question, ask for those.</p>
-<p>Equipment is often not a simple box. Pipe connections, door handles and roof units stick out, and designs change after the quote. A dimension sheet doesn't tell you which version of the model it describes.</p>
-<p><b>The proof ties the result to one specific model.</b> It covers every vertex in the supplier's export and is bound to that model's ID. You can check the same ID again at handover, when the supplier gives you the file.</p></div></section>
-<section id="examples" class="wrap scope"><div><div class="eyebrow"><i></i> Second example</div><h2>Also for a building envelope</h2></div>
-<div class="answer"><p>The same five limits describe a rectangular plot: a height cap and four setbacks. Riverside House is a fictional concept design that starts 3 m too close to its east boundary.</p>
-<div class="actions"><a class="btn" href="review.html?example=building#model">Open the building example <span>→</span></a></div></div></section>
-<section class="wrap scope" id="scope"><div><div class="eyebrow"><i></i> Scope & privacy</div><h2>Before you share</h2></div><div>
-<details open><summary>What does the proof establish?</summary><p>The committed vertices, rounded to millimetres, meet five limits for a rectangular bay or site. The brief determines the limits. This prototype cannot establish model completeness, authorship, actual placement on site or regulatory approval.</p></details>
-<details><summary>What is private and what is public?</summary><p>Only the model is private. The brief is public: every supplier receives it and each proof is bound to it. A proof also reveals whether the model has up to 256 or up to 2,048 vertices, and can be linked to its model ID and brief. It contains no raw vertex coordinates, materials or textures.</p></details>
-<details><summary>Why does the model ID have to be agreed first?</summary><p>Agree on the ID through a separate channel before review. Otherwise the supplier can substitute a different model.</p></details>
-<details><summary>What does the handover check show?</summary><p>That the delivered OBJ reproduces the agreed model ID, with coordinates compared after rounding to millimetres. It needs the supplier's private opening file and reveals the model to whoever runs the check. Until then the opening file must stay private, because it lets others test guesses of the model against its ID. A match does not prove that the physical product was built to the model.</p></details>
-<details><summary>Can I use a full BIM project?</summary><p>Use a non-confidential, simplified OBJ export. Local checks support up to 150,000 vertices and proofs support 3–2,048. A simplified export proves only that export. The experimental protocol has not been independently audited.</p></details>
+<section id="workflow" class="wrap pad"><div class="eyebrow"><i></i> How it works</div><h2>Coordinate now, check the model later</h2>
+<div class="steps four"><div><small>01 &nbsp; / &nbsp; Supplier</small><h3>Share the envelope</h3><p>Cover the equipment with 1 to 6 simple boxes. The customer gets them as an OBJ for coordination and as a JSON file for the check.</p><a href="envelope.html#envelope">Draw an envelope →</a></div>
+<div><small>02 &nbsp; / &nbsp; Supplier</small><h3>Prove the fit</h3><p>Load the detailed model in your browser. Parts that stick out are marked. When everything fits, create a model ID and a proof.</p><a href="envelope.html#model">Check a model →</a></div>
+<div><small>03 &nbsp; / &nbsp; Customer</small><h3>Check both answers</h3><p>See whether the hidden model fits the envelope, and whether the envelope fits your bay and service clearances. These are two separate results.</p><a href="envelope.html#check">Check a submission →</a></div>
+<div><small>04 &nbsp; / &nbsp; After the order</small><h3>Check the delivery</h3><p>When the detailed model is delivered, recompute its ID. A model changed by 1 mm no longer matches the ID you agreed.</p><a href="envelope.html#handover">Check handover →</a></div></div></section>
+<section id="why" class="wrap scope"><div><div class="eyebrow"><i></i> Why a proof</div><h2>Why isn't a simplified model enough?</h2></div>
+<div class="answer"><p><b>A simplified model is a separate drawing.</b> Nothing in the file shows that the real design still fits inside it. A pipe connection can stick out, or the design can change after the simplified model was sent.</p>
+<p><b>The proof connects the two.</b> It shows that every vertex of one specific detailed model lies inside the boxes you received, without showing you that model. The model gets an ID, and you agree on that ID before the order.</p>
+<p><b>You can hold the supplier to it.</b> At handover you check that the delivered model is the one behind the ID. If a simplified model from a supplier you trust is all you need, use that.</p></div></section>
+<section id="limits" class="wrap scope"><div><div class="eyebrow"><i></i> Limits</div><h2>What it does not show</h2></div>
+<ul class="limits"><li><b>Vertices first, faces later.</b> Before handover, the proof covers the committed vertices only. Hidden faces are first checked at handover.</li>
+<li><b>Some things are public.</b> The proof reveals the envelope, whether the model has up to 256 or up to 2,048 vertices, and a model ID that links files about the same model.</li>
+<li><b>Curves are approximate.</b> Curved surfaces are checked as exported triangles, so the real surface may stick out slightly.</li>
+<li><b>It is about a file.</b> It does not prove that the model is complete or that the physical unit was built to it.</li>
+<li><b>It is an experiment.</b> The software is unaudited. Use non-confidential test files only.</li></ul></section>
+<section class="wrap scope" id="scope"><div><div class="eyebrow"><i></i> Questions</div><h2>Before you share</h2></div><div>
+<details open><summary>Where do my files go?</summary><p>Nowhere. The model is read and the proof is made in your browser. No server receives the OBJ, and the pages load nothing from other sites.</p></details>
+<details><summary>Why does the model ID have to be agreed first?</summary><p>The proof is about one ID. Send the ID through a separate channel you both trust. Otherwise someone can swap in a proof for a different model.</p></details>
+<details><summary>What if a triangle crosses two boxes?</summary><p>Each triangle must fit in one box. If it doesn't, the page marks it and explains what to do: overlap the boxes there or split the mesh. It never moves your geometry to make it fit.</p></details>
+<details><summary>What does the customer need at handover?</summary><p>The delivered OBJ, the supplier's private opening file and the agreed ID. This step reveals the model to whoever runs it.</p></details>
+<details><summary>Can I still use the earlier checks?</summary><p>Yes. The <a href="review.html"><u>bay limit check</u></a> from version 0.7 and the <a href="legacy.html"><u>legacy verifier</u></a> for 0.5 and 0.6 keep working. Their proofs are not accepted as envelope proofs, or the other way round.</p></details>
 </div></section></main>
-<footer><div class="wrap bar"><b>ProofBIM &nbsp; / &nbsp; Research prototype 0.7</b><a href="ProofBIM-MVP.html">Srpski demo</a><a href="legacy.html">Legacy verifier 0.5–0.6</a><a href="Verifier.html?v=04">Verifier 0.4</a><a href="https://github.com/dragan2234/proofbim">GitHub ↗</a></div></footer>
+<footer><div class="wrap bar"><b>ProofBIM &nbsp; / &nbsp; Research prototype 0.8</b><a href="ProofBIM-MVP.html">Srpski demo</a><a href="review.html">Bay limit check 0.7</a><a href="legacy.html">Legacy verifier 0.5–0.6</a><a href="Verifier.html?v=04">Verifier 0.4</a><a href="https://github.com/dragan2234/proofbim">GitHub ↗</a></div></footer>
 
-<script>// Shared scenes and canvas drawing. Both examples are fictional.
-// +X right / east, +Y rear / north, Z up. The camera looks from the front right.
-function sample(kind='equipment'){
- return kind==='building'
-  ?{format:'ProofBIM/brief/v1',request:'beef0123456789ab0123456789abcdef',ref:'Riverside House / 01',width:40000,depth:30000,height:25000,east:5000,west:4000,north:4000,south:6000}
-  :{format:'ProofBIM/brief/v1',request:'c001cafe0123456789abcdef01234567',ref:'Data hall 2 / Bay 07',width:4800,depth:3600,height:2800,east:900,west:600,north:800,south:1200}
+<script>// The fictional cooling unit. v holds three boxes of eight vertices in metres: cabinet, fan deck
+// and pipe connection. Doors, fans and pipes are illustrative. Only the door swings
+// in the bay plan reach outside these boxes.
+// Visible walls of a box: side 0 is the front (-Y), side 1 is the right (+X).
+const wallPainter=path=>([x,y,z],[X,Y,Z])=>(side,a,b,c,d,fill,edge,size=.45)=>{
+ const p=(t,h)=>side?[X,y+(Y-y)*t,h]:[x+(X-x)*t,y,h]
+ path([p(a,c),p(b,c),p(b,d),p(a,d)],fill,edge,size)
 }
-// Each box is [x0,x1,y0,y1,z0,z1] in metres and adds eight vertices.
-const boxes=list=>list.flatMap(([x,X,y,Y,z,Z])=>[z,Z].flatMap(h=>[[x,y,h],[X,y,h],[X,Y,h],[x,Y,h]]))
-function building(ok){
- const x=ok?3:6
- return boxes([[24,15,0,15.6,0,0],[18,12,15.6,22.2,-1,-.5],[8,6,22.2,23.6,-2,-1]]
-  .map(([w,d,z,t,dx,dy])=>[x+dx-w/2,x+dx+w/2,dy-d/2,dy+d/2,z,t]))
+function unitArt({path,rect,plan,v,bad,swings=true}){
+ const red='#d84a18',wall=wallPainter(path)
+ const ring=(at,n=28)=>Array.from({length:n},(_,i)=>at(Math.cos(i*2*Math.PI/n),Math.sin(i*2*Math.PI/n)))
+ const flat=(x,y,z,r)=>ring((a,b)=>[x+a*r,y+b*r,z]),upright=(x,y,z,r)=>ring((a,b)=>[x,y+a*r,z+b*r])
+ const [cab,deck,conn]=[0,8,16].map(i=>({a:v[i],b:v[i+6],warn:v.slice(i,i+8).some(bad)}))
+ const line='#5d7183'
+ function shell(m,front,side,lid){
+  const p=wall(m.a,m.b),edge=m.warn?red:line,s=m.warn?1.4:.8
+  if(!plan){p(0,0,1,m.a[2],m.b[2],front,edge,s);p(1,0,1,m.a[2],m.b[2],side,edge,s)}
+  path(rect(m.a[0],m.a[1],m.b[0],m.b[1],m.b[2]),lid,edge,s)
+  return p
+ }
+ const p=shell(cab,'#e6ebf0','#a9b7c4','#f5f8fa')
+ const doors=3,width=(cab.b[0]-cab.a[0])/doors
+ if(plan&&swings)for(let i=0;i<doors;i++){
+  // Door swings show why the front clearance exists.
+  const x=cab.a[0]+i*width,y=cab.a[1],arc=Array.from({length:13},(_,k)=>[x+Math.cos(k*Math.PI/24)*width,y-Math.sin(k*Math.PI/24)*width,0])
+  for(let k=1;k<arc.length;k++)path([arc[k-1],arc[k]],null,line,.8)
+  path([[x,y,0],[x,y-width,0]],null,line,1.4)
+ }else if(!plan){
+  p(0,0,1,0,.12,'#33475a');p(1,0,1,0,.12,'#263748')
+  for(let i=0;i<doors;i++){
+   const a=i/doors+.012,d=(i+1)/doors-.012
+   p(0,a,d,.17,2.03,i===1?'#d5dde5':'#eff3f6','#8296a8',.7)
+   p(0,d-.03,d-.016,.95,1.25,'#2d4254')
+   if(i===1){
+    p(0,a+.05,d-.07,1.42,1.8,'#1c3144','#0f2131')
+    p(0,a+.07,a+.15,1.54,1.7,'#53c2a3');p(0,a+.17,d-.1,1.64,1.69,'#8fb5d6');p(0,a+.17,d-.13,1.54,1.58,'#5f86a8')
+    for(let k=0;k<5;k++)p(0,a+.05,d-.07,.34+k*.09,.375+k*.09,'#8fa2b3')
+   }else for(let k=0;k<17;k++)p(0,a+.035,d-.055,.3+k*.095,.345+k*.095,'#7f94a6')
+  }
+  for(const [a,d] of [[.06,.48],[.52,.94]]){
+   p(1,a,d,.2,1.98,'#98a8b7','#73889b',.7)
+   for(let k=0;k<6;k++)p(1,a+.05,d-.05,1.55+k*.055,1.575+k*.055,'#6d8295')
+  }
+ }
+ shell(deck,'#c3ced8','#8496a7','#e3e9ee')
+ const y=(deck.a[1]+deck.b[1])/2,step=(deck.b[0]-deck.a[0])/2,z=deck.b[2]
+ for(const x of [deck.a[0]+step/2,deck.a[0]+step*1.5]){
+  path(flat(x,y,z,.37),'#41586c','#2a3e50',1);path(flat(x,y,z,.33),'#24394b')
+  for(let k=0;k<7;k++){
+   const t=k*2*Math.PI/7,q=(r,s)=>[x+Math.cos(t+s)*r,y+Math.sin(t+s)*r,z]
+   path([q(.08,0),q(.32,.12),q(.32,.55),q(.08,.5)],'#8ba0b2')
+  }
+  path(flat(x,y,z,.09),'#d9e1e8','#2a3e50',.6)
+  for(const r of [.18,.27])path(flat(x,y,z,r),null,'#dfe7ee80',.6)
+ }
+ const box=conn.warn?['#f7c4ad','#e79a78','#fbdccd']:['#ccd9e4','#8fa5b8','#e8eff5']
+ shell(conn,...box)
+ const [ax,ay,az]=conn.a,[bx,by,bz]=conn.b,roof=az>=cab.b[2]
+ for(const t of [.29,.71])for(const [r,fill] of [[.115,'#54697c'],[.07,t<.5?'#c46a43':'#3f7fb8']]){
+  if(roof||plan)path(flat(ax+(bx-ax)*(plan&&!roof?.5:t),plan&&!roof?ay+(by-ay)*t:(ay+by)/2,bz,r),fill,'#2f4456',.7)
+  else path(upright(bx,ay+(by-ay)*t,(az+bz)/2,r),fill,'#2f4456',.7)
+ }
 }
-// Cabinet, fan deck and pipe connection box. Rev A mounts the box on the right
-// side, inside the service clearance. Rev B moves the same box to the roof.
-function equipment(ok){
- return boxes([[-1.6,1.2,-.4,.8,0,2.1],[-1.4,.4,-.25,.65,2.1,2.4],
-  ok?[.5,1.15,-.1,.5,2.1,2.7]:[1.2,1.85,-.1,.5,.7,1.3]])
-}
-const demoModel=(kind,ok)=>kind==='building'?building(ok):equipment(ok)
-function paint(c,b,v,f,{scene='equipment',demo=false,hero=false,plan=false}={}){
+// Draws the public envelope as transparent boxes. A model appears only where it is passed in.
+// +X right, +Y rear, Z up, seen from the front right. Input in millimetres.
+function drawEnvelope(c,{boxes=[],bay=null,hits=[],points=[],faces=[],rejected=[],outside=[],plan=false,hero=false,names=!hero,art=null}){
  const g=c.getContext('2d'),r=Math.min(devicePixelRatio||1,2.5),W=c.clientWidth,H=c.clientHeight
- if(!W||!H)return
+ if(!W||!H||!boxes.length)return
  c.width=W*r;c.height=H*r;g.scale(r,r)
- const bay=scene==='equipment'
- const w=b.width/2000,l=b.depth/2000,h=b.height/1000,L=-w+b.west/1000,R=w-b.east/1000,T=-l+b.south/1000,B=l-b.north/1000
+ const m=p=>p.map(v=>v/1000),rooms=boxes.map(b=>({a:m(b.min),b:m(b.max)})),v=points.map(m)
  const project=([x,y,z])=>plan?[x,-y,z]:[.844*x+.63*y,.31*x-.42*y-.91*z,x*.63-y*.844+z*.57]
  const rect=(x,y,X,Y,z=0)=>[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]]
- const plot=rect(-w,-l,w,l),top=rect(L,T,R,B,h),base=rect(L,T,R,B)
- const walls=[[[-w,l,0],[w,l,0],[w,l,h],[-w,l,h]],[[-w,-l,0],[-w,l,0],[-w,l,h],[-w,-l,h]]]
- let x1=Infinity,x2=-Infinity,y1=Infinity,y2=-Infinity
- for(const p of [...plot,...top,...v,...(bay&&!plan?walls.flat():[])]){
-  let [x,y]=project(p);x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y)
- }
- const scale=Math.min(W/(x2-x1)*(hero?.81:.82),H/(y2-y1)*.84)
- const pt=p=>{let [x,y]=project(p);return [W/2+scale*(x-(x1+x2)/2),H/2+scale*(y-(y1+y2)/2)]}
- function path(arr,fill,col,size=.7,dash=[]){
-  g.beginPath();for(let p of arr)g.lineTo(...pt(p));if(arr.length>2)g.closePath()
+ const corners=[...rooms.flatMap(({a,b})=>[a,b,[a[0],b[1],a[2]],[b[0],a[1],a[2]],[a[0],a[1],b[2]],[b[0],a[1],b[2]],[a[0],b[1],b[2]],[b[0],b[1],a[2]]]),...v]
+ const range=k=>corners.reduce(([a,b],p)=>[Math.min(a,p[k]),Math.max(b,p[k])],[Infinity,-Infinity])
+ const [x0,x1]=range(0),[y0,y1]=range(1),pad=.14*Math.max(x1-x0,y1-y0),ground=bay?0:Math.min(0,range(2)[0])
+ const w=bay&&bay.width/2000,l=bay&&bay.depth/2000,h=bay&&bay.height/1000
+ const floor=bay?rect(-w,-l,w,l):rect(x0-pad,y0-pad,x1+pad,y1+pad,ground)
+ const walls=bay&&!plan?[[[-w,l,0],[w,l,0],[w,l,h],[-w,l,h]],[[-w,-l,0],[-w,l,0],[-w,l,h],[-w,-l,h]]]:[]
+ let left=Infinity,right=-Infinity,high=Infinity,low=-Infinity
+ for(const p of [...floor,...walls.flat(),...corners]){const [x,y]=project(p);left=Math.min(left,x);right=Math.max(right,x);high=Math.min(high,y);low=Math.max(low,y)}
+ const scale=Math.min(W/(right-left)*(hero?.84:.88),H/(low-high)*.86),pt=p=>{const [x,y]=project(p);return [W/2+scale*(x-(left+right)/2),H/2+scale*(y-(high+low)/2)]}
+ function path(list,fill,col,size=.7,dash=[]){
+  g.beginPath();for(const p of list)g.lineTo(...pt(p));if(list.length>2)g.closePath()
   if(fill){g.fillStyle=fill;g.fill()}
   if(col){g.lineWidth=size;g.strokeStyle=col;g.setLineDash(dash);g.stroke();g.setLineDash([])}
  }
- const blue='#1965ef',red='#d84a18',ink='#657d97',amber='#b87514'
- const bad=([x,y,z])=>x<L-1e-9||x>R+1e-9||y<T-1e-9||y>B+1e-9||z>h+1e-9
- const fail=v.some(bad),color=fail?red:blue
- if(hero){
-  const k=b.width/40000
-  for(let i=-80;i<=80;i+=4){
-   path([[i*k,-80*k,0],[i*k,80*k,0]],null,'#cbdae873',.6)
-   path([[-80*k,i*k,0],[80*k,i*k,0]],null,'#cbdae873',.6)
-  }
-  for(const [x,y,X,Y] of [[-54,-15,-26,15],[-20,-48,20,-21],[26,-15,55,15],[-20,21,20,42]]){
-   const p=rect(x*k,y*k,X*k,Y*k)
-   path(p,'#f3f7fb99','#cad7e4');path(p.map(([x,y])=>[x+k,y+k,0]),null,'#d7e1ec')
-  }
+ function label(p,words,col,dy=0){
+  const [x,y]=pt(p);g.font='bold '+(W<460?10:12)+'px monospace'
+  const d=g.measureText(words).width/2+8,a=Math.max(d+2,Math.min(W-d-2,x)),t=Math.max(13,Math.min(H-13,y+dy))
+  g.fillStyle=col;g.fillRect(a-d,t-11,2*d,22);g.fillStyle='white';g.textAlign='center';g.textBaseline='middle';g.fillText(words,a,t+1)
  }
- g.shadowColor='#2a466635';g.shadowBlur=19;g.shadowOffsetY=12
- path(plot,'#fff',ink);g.shadowColor='transparent';g.shadowOffsetY=g.shadowBlur=0
- // Clearance strips around the permitted footprint: front, rear, left, right.
- const zones=[
-  ['Front',rect(-w,-l,w,T),b.south,v.some(p=>p[1]<T-1e-9)],['Rear',rect(-w,B,w,l),b.north,v.some(p=>p[1]>B+1e-9)],
-  ['Left',rect(-w,T,L,B),b.west,v.some(p=>p[0]<L-1e-9)],['Right',rect(R,T,w,B),b.east,v.some(p=>p[0]>R+1e-9)]
- ].filter(z=>z[2]>0)
- function hatch(poly,col){
-  g.save();g.beginPath();for(const p of poly)g.lineTo(...pt(p));g.closePath();g.clip()
-  const n=2*l,s=(w+l)/26
-  for(let x=-w-n;x<w;x+=s)path([[x,-l,0],[x+n,l,0]],null,col,1)
-  g.restore()
- }
+ const blue='#1965ef',red='#d84a18',amber='#b87514'
+ path(floor,'#fff','#657d97')
  if(bay){
-  if(!plan){path(walls[0],'#eef3f8','#b4c4d4');path(walls[1],'#e3ebf3','#b4c4d4')}
-  if(b.width<=30000&&b.depth<=30000){
+  if(walls.length){path(walls[0],'#eef3f8','#b4c4d4');path(walls[1],'#e3ebf3','#b4c4d4')}
+  if(w<=15&&l<=15){
    for(let x=-w+.6;x<w-1e-6;x+=.6)path([[x,-l,0],[x,l,0]],null,'#d5dfe9',.6)
    for(let y=-l+.6;y<l-1e-6;y+=.6)path([[-w,y,0],[w,y,0]],null,'#d5dfe9',.6)
   }
-  for(const [,poly,,hit] of zones){path(poly,hit?'#ffddcb':'#fdf1d8',hit?red:'#d9a441',.8);hatch(poly,hit?'#d84a1866':'#d9a44159')}
- }
- path(base,bay?'#e3ecfacc':'#e3ecfa',blue,1,[4,3])
- if(demo&&!plan){
-  path((bay?[[-1.5,-.7],[1.05,-.7],[1.2,-.4],[1.2,.8],[-1.6,.8],[-1.75,-.45]]:[[-9,7],[14,7],[19,-7],[10,-13],[-13,-10]]).map(p=>[...p,0]),'#25456925')
-  for(let i=0;i<4;i++)path([base[i],top[i]],null,'#3478e5a6',1,[4,4])
-  path(top,'#528ffc09',blue,1,[5,4])
- }
- function tree(x,y,d){
-  const [a,t]=pt([x,y,0])
-  g.fillStyle='#16435118';g.beginPath();g.ellipse(a,t,d*scale*1.35,d*scale*.48,-.25,0,Math.PI*2);g.fill()
-  g.strokeStyle='#607465';g.lineWidth=1;g.beginPath();g.moveTo(a,t);g.lineTo(a,t-scale*2);g.stroke()
-  for(let k=0;k<60;k++){
-   const u=Math.sin(k*41.4)*.9,M=Math.cos(k*2.4)*Math.sqrt(1-u*u)
-   g.beginPath();g.arc(a+u*d*scale,t+(M*1.2-2.4)*d*scale,scale*d*(.18+.14*Math.abs(Math.sin(k*35))),0,Math.PI*2)
-   g.fillStyle=['#72896d','#8ea486','#a7bb93','#c2d1af'][Math.max(0,Math.min(3,Math.floor(1.6-M-u+Math.sin(k*3))))];g.fill()
+  const L=-w+bay.left/1000,R=w-bay.right/1000,T=-l+bay.front/1000,B=l-bay.rear/1000
+  const zones=[['Front',rect(-w,-l,w,T),bay.front],['Rear',rect(-w,B,w,l),bay.rear],['Left',rect(-w,T,L,B),bay.left],['Right',rect(R,T,w,B),bay.right]].filter(z=>z[2]>0)
+  for(const [name,poly] of zones){
+   const hit=hits.includes(name)
+   path(poly,hit?'#ffddcb':'#fdf1d8',hit?red:'#d9a441',.8)
+   g.save();g.beginPath();for(const p of poly)g.lineTo(...pt(p));g.closePath();g.clip()
+   for(let x=-w-2*l;x<w;x+=(w+l)/26)path([[x,-l,0],[x+2*l,l,0]],null,hit?'#d84a1866':'#d9a44159',1)
+   g.restore()
   }
  }
- // Visible walls of a box: side 0 is the front (-Y), side 1 is the right (+X).
- const wall=([x,y,z],[X,Y,Z])=>(side,a,b,c,d,fill,edge,size=.45)=>{
-  const p=(t,h)=>side?[X,y+(Y-y)*t,h]:[x+(X-x)*t,y,h]
-  path([p(a,c),p(b,c),p(b,d),p(a,d)],fill,edge,size)
+ // Far faces, then the model, then near faces, so the model shows through the envelope.
+ const sides=({a:[x,y,z],b:[X,Y,Z]})=>({
+  far:[rect(x,y,X,Y,z),[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],[[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]]],
+  near:[[[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],[[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],rect(x,y,X,Y,Z)]})
+ const solid=!v.length&&!art
+ for(const b of rooms)for(const f of sides(b).far)path(f,'#3478e514','#1965ef66',.8,[4,3])
+ if(art)art({path,rect,plan,v})
+ else if(v.length){
+  const wrong=new Set(rejected),list=[],stride=Math.max(1,Math.ceil(faces.length/20000))
+  for(let i=0;i<faces.length;i+=stride)if(!wrong.has(i)){const t=faces[i].map(j=>v[j]);list.push([t.reduce((s,p)=>s+project(p)[2],0),t])}
+  for(const [,t] of list.sort((a,b)=>a[0]-b[0]))path(t,'#adbfce','#667f95',.5)
  }
- function drawBuilding(){
-  if(!plan)for(const [x,y,d] of [[-17,11,1],[-17,7,1.35],[17,11,1.3],[-17,-5,.93],[-17,-10,1.25]])tree(x,y,d)
-  for(let i=0;i<v.length;i+=8){
-   const [x,y,z]=v[i],[X,Y,Z]=v[i+6],warn=v.slice(i,i+8).some(bad)
-   if(!plan)for(const side of [0,1]){
-    const n=i===16?0:i===8?2:5,N=side?7:11
-    const paintFace=wall(v[i],v[i+6]),face=(...a)=>paintFace(side,...a)
-    face(0,1,z,Z,side?'#9cabb7':'#e1e5e8','#657584')
-    for(let j=0;j<n;j++){
-     let a=z+j*(Z-z)/n,t=a+(Z-z)/n
-     face(0,1,a+.24,t-.18,side?'#233948':'#345165')
-     for(let k=0;k<N;k++){
-      const left=k/N,right=(k+1)/N
-      const glass=side?['#3e586a','#486477','#314856']:['#90abbd','#7593ab','#637f91','#b4c6d0']
-      face(left+.004,right-.004,a+.37,t-.42,glass[(k+2*j)%glass.length])
-      face(left+.004,right-.004,t-.81,t-.42,'#142c455c')
-      face(left,left+.012,a+.12,t,side?'#a6b2b8':'#f9f8f2')
-      if(k%4===1)face(left+.012,left+.023,a+.24,t-.2,side?'#956445':'#c99261')
-     }
-     face(0,1,a,a+.24,side?'#97a9b7':'#f9faf7','#687d90')
-    }
-   }
-   path(rect(x,y,X,Y,Z),'#fafbfc',warn?red:'#788fa3',1)
-   path(rect(x+.45,y+.45,X-.45,Y-.45,Z),'#e5ebef','#acbbc6',.6)
-   if(i===16)for(let k=0;k<5;k++)path(rect(x+1+k*1.24,y+1,x+2+k*1.24,Y-1,Z),'#b8cad3','#8299aa',.4)
-  }
-  if(!plan)for(const [x,y,d] of [[13,-12,1.1],[17,-10,1.28],[-8,-12,1],[-12,-12,1.3]])tree(x,y,d)
- }
- function drawEquipment(){
-  const ring=(at,n=28)=>Array.from({length:n},(_,i)=>at(Math.cos(i*2*Math.PI/n),Math.sin(i*2*Math.PI/n)))
-  const flat=(x,y,z,r)=>ring((a,b)=>[x+a*r,y+b*r,z]),upright=(x,y,z,r)=>ring((a,b)=>[x,y+a*r,z+b*r])
-  const [cab,deck,conn]=[0,8,16].map(i=>({a:v[i],b:v[i+6],warn:v.slice(i,i+8).some(bad)}))
-  const line='#5d7183'
-  function shell(m,front,side,lid){
-   const p=wall(m.a,m.b),edge=m.warn?red:line,s=m.warn?1.4:.8
-   if(!plan){p(0,0,1,m.a[2],m.b[2],front,edge,s);p(1,0,1,m.a[2],m.b[2],side,edge,s)}
-   path(rect(m.a[0],m.a[1],m.b[0],m.b[1],m.b[2]),lid,edge,s)
-   return p
-  }
-  const p=shell(cab,'#e6ebf0','#a9b7c4','#f5f8fa')
-  const doors=3,width=(cab.b[0]-cab.a[0])/doors
-  if(plan)for(let i=0;i<doors;i++){
-   // Door swings show why the front clearance exists.
-   const x=cab.a[0]+i*width,y=cab.a[1],arc=Array.from({length:13},(_,k)=>[x+Math.cos(k*Math.PI/24)*width,y-Math.sin(k*Math.PI/24)*width,0])
-   for(let k=1;k<arc.length;k++)path([arc[k-1],arc[k]],null,line,.8)
-   path([[x,y,0],[x,y-width,0]],null,line,1.4)
-  }else{
-   p(0,0,1,0,.12,'#33475a');p(1,0,1,0,.12,'#263748')
-   for(let i=0;i<doors;i++){
-    const a=i/doors+.012,d=(i+1)/doors-.012
-    p(0,a,d,.17,2.03,i===1?'#d5dde5':'#eff3f6','#8296a8',.7)
-    p(0,d-.03,d-.016,.95,1.25,'#2d4254')
-    if(i===1){
-     p(0,a+.05,d-.07,1.42,1.8,'#1c3144','#0f2131')
-     p(0,a+.07,a+.15,1.54,1.7,'#53c2a3');p(0,a+.17,d-.1,1.64,1.69,'#8fb5d6');p(0,a+.17,d-.13,1.54,1.58,'#5f86a8')
-     for(let k=0;k<5;k++)p(0,a+.05,d-.07,.34+k*.09,.375+k*.09,'#8fa2b3')
-    }else for(let k=0;k<17;k++)p(0,a+.035,d-.055,.3+k*.095,.345+k*.095,'#7f94a6')
-   }
-   for(const [a,d] of [[.06,.48],[.52,.94]]){
-    p(1,a,d,.2,1.98,'#98a8b7','#73889b',.7)
-    for(let k=0;k<6;k++)p(1,a+.05,d-.05,1.55+k*.055,1.575+k*.055,'#6d8295')
-   }
-  }
-  shell(deck,'#c3ced8','#8496a7','#e3e9ee')
-  const y=(deck.a[1]+deck.b[1])/2,step=(deck.b[0]-deck.a[0])/2,z=deck.b[2]
-  for(const x of [deck.a[0]+step/2,deck.a[0]+step*1.5]){
-   path(flat(x,y,z,.37),'#41586c','#2a3e50',1);path(flat(x,y,z,.33),'#24394b')
-   for(let k=0;k<7;k++){
-    const t=k*2*Math.PI/7,q=(r,s)=>[x+Math.cos(t+s)*r,y+Math.sin(t+s)*r,z]
-    path([q(.08,0),q(.32,.12),q(.32,.55),q(.08,.5)],'#8ba0b2')
-   }
-   path(flat(x,y,z,.09),'#d9e1e8','#2a3e50',.6)
-   for(const r of [.18,.27])path(flat(x,y,z,r),null,'#dfe7ee80',.6)
-  }
-  const box=conn.warn?['#f7c4ad','#e79a78','#fbdccd']:['#ccd9e4','#8fa5b8','#e8eff5']
-  shell(conn,...box)
-  const [ax,ay,az]=conn.a,[bx,by,bz]=conn.b,roof=az>=cab.b[2]
-  for(const t of [.29,.71])for(const [r,fill] of [[.115,'#54697c'],[.07,t<.5?'#c46a43':'#3f7fb8']]){
-   if(roof||plan)path(flat(ax+(bx-ax)*(plan&&!roof?.5:t),plan&&!roof?ay+(by-ay)*t:(ay+by)/2,bz,r),fill,'#2f4456',.7)
-   else path(upright(bx,ay+(by-ay)*t,(az+bz)/2,r),fill,'#2f4456',.7)
-  }
- }
- if(demo)bay?drawEquipment():drawBuilding()
- else{
-  const faces=[],stride=Math.max(1,Math.ceil(f.length/20000))
-  for(let i=0;i<f.length;i+=stride){
-   const a=f[i].map(j=>v[j]);faces.push([a.reduce((s,p)=>s+project(p)[2],0),a])
-  }
-  faces.sort((a,b)=>a[0]-b[0])
-  for(const [,a] of faces)path(a,a.some(bad)?'#f5a27f':'#adbfce','#667f95',.5)
- }
- path(top,null,blue,1.3,[6,4])
- if(!plan)for(let j of [0,1,2])path([top[j],base[j]],null,blue,1.2,[5,4])
- if(fail)for(let j=0;j<v.length;j+=Math.ceil(v.length/1500))if(bad(v[j])){let [x,y]=pt(v[j]);g.fillStyle=red;g.fillRect(x-2,y-2,4,4)}
- function label(p,text,dx,dy,col){
-  let [x,y]=pt(p);g.font='bold '+(W<460?10:12)+'px monospace'
-  const d=g.measureText(text).width/2+8
-  const a=Math.max(d+2,Math.min(W-d-2,x+dx)),t=Math.max(13,Math.min(H-13,y+dy))
-  g.fillStyle=col;g.fillRect(a-d,t-11,2*d,22)
-  g.fillStyle='white';g.textAlign='center';g.textBaseline='middle';g.fillText(text,a,t+1)
- }
- const metres=n=>Number(n.toFixed(3))+' m'
- if(bay)for(const [name,poly,size,hit] of zones){
-  if(!plan&&name==='Rear')continue
-  const mid=poly[0].map((_,k)=>poly.reduce((s,p)=>s+p[k],0)/4)
-  // Amber labels show the required clearance. The right side shows the measured gap.
-  if(demo&&name==='Right'){
-   const x=Math.max(...v.map(p=>p[0])),y=plan?.2:T
-   path([[x,y,0],[w,y,0]],null,color,2)
-   for(const k of [x,w])path([[k,y-.08,0],[k,y+.08,0]],null,color,2)
-   label(plan?[(x+w)/2,-.32,0]:[w,.1,0],'RIGHT '+metres(w-x),plan?0:W*.09,plan?0:10,color)
-  }else label(mid,name.toUpperCase()+(W<460?'':' ≥ '+metres(size/1000)),0,0,hit?red:amber)
- }
- if(!plan)label(top[3],h+' m MAX',0,-10,blue)
- label(plot[1],w*2+' × '+l*2+' m',0,19,'#243c55')
- if(demo&&!bay)label([v[1][0],0,0],(w-v[1][0])+' m EAST',W*.075,0,color)
+ for(const b of rooms)for(const f of sides(b).near)path(f,solid?'#3478e52b':'#3478e512',blue,1.2)
+ // Rejected triangles are drawn last so that nothing hides them.
+ for(let i=0;i<rejected.length;i+=Math.max(1,Math.ceil(rejected.length/4000)))path(faces[rejected[i]].map(j=>v[j]),'#d84a1844',red,1)
+ for(let i=0;i<outside.length;i+=Math.max(1,Math.ceil(outside.length/1500))){const [x,y]=pt(v[outside[i]]);g.fillStyle=red;g.fillRect(x-2.5,y-2.5,5,5)}
+ if(names)rooms.forEach(({a,b},i)=>label(plan?[(a[0]+b[0])/2,(a[1]+b[1])/2,b[2]]:[a[0]+.2*(b[0]-a[0]),a[1],(a[2]+b[2])/2],'BOX '+(i+1),blue))
+ if(bay&&(!hero||W>460))for(const [name,p] of [['Front',[0,-l,0]],['Right',[w,0,0]]])label(p,name.toUpperCase(),hits.includes(name)?red:amber,plan?0:8)
 }
+// Fictional cooling unit CU-07 for the envelope demo, in metres. The fan deck stands on the cabinet
+// and shares four vertices with it. Rev A has the pipe connection on the right side, outside the
+// envelope. Rev B moves it to the roof. Rev B has 32 vertices, or 40 after copying shared ones.
+function envelopeDemo(ok){
+ const ring=([x,X,y,Y],z)=>[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],band=(a,b)=>[0,1,2,3].flatMap(i=>{const j=(i+1)%4;return [[a+i,a+j,b+j],[a+i,b+j,b+i]]})
+ const under=a=>[[a,a+2,a+1],[a,a+3,a+2]],over=a=>[[a,a+1,a+2],[a,a+2,a+3]],solid=a=>[...under(a),...band(a,a+4),...over(a+4)]
+ const cabinet=[-1.6,1.2,-.4,.8],deck=[-1.4,.4,-.25,.65],panel=[-.6,.18,-.44,-.4],[pipe,low,high]=ok?[[.5,1.15,-.1,.5],2.1,2.7]:[[1.2,1.85,-.1,.5],.7,1.3]
+ return [[...ring(cabinet,0),...ring(cabinet,2.1),...ring(deck,2.1),...ring(deck,2.4),...ring(pipe,low),...ring(pipe,high),...ring(panel,1.42),...ring(panel,1.8)],
+  [...under(0),...band(0,4),...band(4,8),...band(8,12),...over(12),...solid(16),...solid(24)]]
+}
+const demoEnvelope=()=>({format:'ProofBIM/envelope/v1',unit:'mm',ref:'Data hall 2 / Bay 07',request:'c001cafe0123456789abcdef01234567',boxes:[
+ {min:[-1650,-450,0],max:[1250,850,2150]},{min:[-1450,-300,2050],max:[450,700,2450]},{min:[450,-150,2050],max:[1200,550,2750]}]})
+const exampleBay={width:4800,depth:3600,height:2800,left:600,right:900,front:1200,rear:800}
 
-const a=document.querySelector('#a'),b=document.querySelector('#b'),o=document.querySelector('#outcome')
-let pass=true
+const $=id=>document.getElementById(id),[unitV,unitF]=envelopeDemo(true)
+let inside=false
 function render(){
- paint(document.querySelector('canvas'),sample(),equipment(pass),[],{demo:true,hero:true})
- a.setAttribute('aria-pressed',!pass);b.setAttribute('aria-pressed',pass)
- o.className='result '+(pass?'':'fail')
- o.textContent=pass?'✓  All five limits met  ·  Local preview':'Right clearance short by 0.35 m  ·  Local preview'
+ const m=unitV.map(p=>p.map(v=>Math.round(v*1000))),shown=inside?{points:m,faces:unitF,art:x=>unitArt({...x,swings:false,bad:()=>false})}:{}
+ drawEnvelope($('drawing'),{boxes:demoEnvelope().boxes,bay:exampleBay,hero:true,...shown})
+ $('customer').setAttribute('aria-pressed',!inside);$('supplier').setAttribute('aria-pressed',inside)
+ $('outcome').textContent=inside?'The private design inside the public envelope':'The public envelope only'
 }
-a.onclick=()=>{pass=false;render()};b.onclick=()=>{pass=true;render()};window.onresize=render;render()
+$('customer').onclick=()=>{inside=false;render()};$('supplier').onclick=()=>{inside=true;render()};window.onresize=render;render()
 </script></html>

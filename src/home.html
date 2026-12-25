@@ -1,46 +1,50 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Check that equipment fits before you get the model</title>
-<meta name="description" content="Set your bay size, height limit and service clearances. A supplier shows that a private 3D model meets them, and you check the same model again at handover.">
-<style>COMMON_CSS</style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Share the envelope. Protect the design.</title>
+<meta name="description" content="Suppliers share a simplified 3D model. ProofBIM proves that the confidential design fits inside it.">
+<style>COMMON_CSS
+h1 span{display:block}.limits{padding-left:20px;margin:0}.limits b{color:var(--ink)}.limits li{color:var(--muted);margin:0 0 12px}.limits li:last-child{margin:0}</style>
 SITE_NAV
 <main><div class="hero"><div class="wrap split">
-<div class="intro"><div class="eyebrow"><i></i> Equipment fit checks</div>
-<h1>Know it fits before you get the model.</h1>
-<p>Set your bay size, height limit and service clearances. Suppliers show that their private 3D model meets all five limits. At handover, you check that the model you receive is the same one.</p>
-<div class="actions"><a class="btn blue" href="review.html#model">Try the demo <span>→</span></a><a class="btn" href="review.html#brief">Create a brief</a></div>
-<p class="caution">Experimental and unaudited. Use non-confidential files only.</p>
+<div class="intro"><div class="eyebrow"><i></i> For equipment suppliers and contractors</div>
+<h1><span>Share the envelope.</span> <span>Protect the design.</span></h1>
+<p>Suppliers share a simplified 3D model. ProofBIM proves that the confidential design fits inside it.</p>
+<div class="actions"><a class="btn blue" href="envelope.html#model">Try the demo <span>→</span></a><a class="btn" href="envelope.html#check">Check a submission</a></div>
+<p class="caution">Experimental and unaudited. Use non-confidential test files only.</p>
 </div>
-<figure><canvas id="drawing" role="img" aria-label="Drawing of a cooling unit in a data center bay, with its service clearances marked on the floor and a dashed blue outline showing the permitted space"></canvas>
-<figcaption><div><b>Cooling unit CU-07</b> <small>Fictional example</small></div><div class="switch"><button id="a">Rev A</button><button id="b" aria-pressed="true">Rev B</button></div></figcaption>
+<figure><canvas id="drawing" role="img" aria-label="A cooling unit in a data center bay, shown as transparent blue boxes"></canvas>
+<figcaption><div><b>Cooling unit CU-07</b> <small>Fictional example</small></div><div class="switch"><button id="customer">Customer sees</button><button id="supplier">Supplier sees</button></div></figcaption>
 <div class="result" id="outcome" aria-live="polite"></div></figure>
 </div></div>
-<section id="workflow" class="wrap pad"><div class="eyebrow"><i></i> How it works</div><h2>From bay limits to handover</h2>
-<div class="steps four"><div><small>01 &nbsp; / &nbsp; Customer</small><h3>Set the limits</h3><p>Enter the bay width and depth, the maximum height and four service clearances. Send the same brief to every supplier.</p><a href="review.html#brief">Create brief →</a></div>
-<div><small>02 &nbsp; / &nbsp; Supplier</small><h3>Check the unit</h3><p>Load an OBJ in the browser. See which clearance is blocked, revise the unit, then generate a proof for the agreed model ID.</p><a href="review.html#model">Check model →</a></div>
-<div><small>03 &nbsp; / &nbsp; Reviewer</small><h3>Verify the fit</h3><p>Use your original brief, the agreed ID and the proof. Print a record of the result. The 3D file stays with the supplier.</p><a href="review.html#verify">Verify proof →</a></div>
-<div><small>04 &nbsp; / &nbsp; Handover</small><h3>Check the delivery</h3><p>When the model is delivered, recompute its ID and compare it with the one you agreed. A changed model gives a different ID.</p><a href="review.html#handover">Check handover →</a></div></div></section>
-<section id="why" class="wrap scope"><div><div class="eyebrow"><i></i> Why a proof</div><h2>Why not just send the outer dimensions?</h2></div>
-<div class="answer"><p><b>For a simple box, dimensions may be enough.</b> If width, depth and height settle the question, ask for those.</p>
-<p>Equipment is often not a simple box. Pipe connections, door handles and roof units stick out, and designs change after the quote. A dimension sheet doesn't tell you which version of the model it describes.</p>
-<p><b>The proof ties the result to one specific model.</b> It covers every vertex in the supplier's export and is bound to that model's ID. You can check the same ID again at handover, when the supplier gives you the file.</p></div></section>
-<section id="examples" class="wrap scope"><div><div class="eyebrow"><i></i> Second example</div><h2>Also for a building envelope</h2></div>
-<div class="answer"><p>The same five limits describe a rectangular plot: a height cap and four setbacks. Riverside House is a fictional concept design that starts 3 m too close to its east boundary.</p>
-<div class="actions"><a class="btn" href="review.html?example=building#model">Open the building example <span>→</span></a></div></div></section>
-<section class="wrap scope" id="scope"><div><div class="eyebrow"><i></i> Scope & privacy</div><h2>Before you share</h2></div><div>
-<details open><summary>What does the proof establish?</summary><p>The committed vertices, rounded to millimetres, meet five limits for a rectangular bay or site. The brief determines the limits. This prototype cannot establish model completeness, authorship, actual placement on site or regulatory approval.</p></details>
-<details><summary>What is private and what is public?</summary><p>Only the model is private. The brief is public: every supplier receives it and each proof is bound to it. A proof also reveals whether the model has up to 256 or up to 2,048 vertices, and can be linked to its model ID and brief. It contains no raw vertex coordinates, materials or textures.</p></details>
-<details><summary>Why does the model ID have to be agreed first?</summary><p>Agree on the ID through a separate channel before review. Otherwise the supplier can substitute a different model.</p></details>
-<details><summary>What does the handover check show?</summary><p>That the delivered OBJ reproduces the agreed model ID, with coordinates compared after rounding to millimetres. It needs the supplier's private opening file and reveals the model to whoever runs the check. Until then the opening file must stay private, because it lets others test guesses of the model against its ID. A match does not prove that the physical product was built to the model.</p></details>
-<details><summary>Can I use a full BIM project?</summary><p>Use a non-confidential, simplified OBJ export. Local checks support up to 150,000 vertices and proofs support 3–2,048. A simplified export proves only that export. The experimental protocol has not been independently audited.</p></details>
+<section id="workflow" class="wrap pad"><div class="eyebrow"><i></i> How it works</div><h2>Coordinate now, check the model later</h2>
+<div class="steps four"><div><small>01 &nbsp; / &nbsp; Supplier</small><h3>Share the envelope</h3><p>Cover the equipment with 1 to 6 simple boxes. The customer gets them as an OBJ for coordination and as a JSON file for the check.</p><a href="envelope.html#envelope">Draw an envelope →</a></div>
+<div><small>02 &nbsp; / &nbsp; Supplier</small><h3>Prove the fit</h3><p>Load the detailed model in your browser. Parts that stick out are marked. When everything fits, create a model ID and a proof.</p><a href="envelope.html#model">Check a model →</a></div>
+<div><small>03 &nbsp; / &nbsp; Customer</small><h3>Check both answers</h3><p>See whether the hidden model fits the envelope, and whether the envelope fits your bay and service clearances. These are two separate results.</p><a href="envelope.html#check">Check a submission →</a></div>
+<div><small>04 &nbsp; / &nbsp; After the order</small><h3>Check the delivery</h3><p>When the detailed model is delivered, recompute its ID. A model changed by 1 mm no longer matches the ID you agreed.</p><a href="envelope.html#handover">Check handover →</a></div></div></section>
+<section id="why" class="wrap scope"><div><div class="eyebrow"><i></i> Why a proof</div><h2>Why isn't a simplified model enough?</h2></div>
+<div class="answer"><p><b>A simplified model is a separate drawing.</b> Nothing in the file shows that the real design still fits inside it. A pipe connection can stick out, or the design can change after the simplified model was sent.</p>
+<p><b>The proof connects the two.</b> It shows that every vertex of one specific detailed model lies inside the boxes you received, without showing you that model. The model gets an ID, and you agree on that ID before the order.</p>
+<p><b>You can hold the supplier to it.</b> At handover you check that the delivered model is the one behind the ID. If a simplified model from a supplier you trust is all you need, use that.</p></div></section>
+<section id="limits" class="wrap scope"><div><div class="eyebrow"><i></i> Limits</div><h2>What it does not show</h2></div>
+<ul class="limits"><li><b>Vertices first, faces later.</b> Before handover, the proof covers the committed vertices only. Hidden faces are first checked at handover.</li>
+<li><b>Some things are public.</b> The proof reveals the envelope, whether the model has up to 256 or up to 2,048 vertices, and a model ID that links files about the same model.</li>
+<li><b>Curves are approximate.</b> Curved surfaces are checked as exported triangles, so the real surface may stick out slightly.</li>
+<li><b>It is about a file.</b> It does not prove that the model is complete or that the physical unit was built to it.</li>
+<li><b>It is an experiment.</b> The software is unaudited. Use non-confidential test files only.</li></ul></section>
+<section class="wrap scope" id="scope"><div><div class="eyebrow"><i></i> Questions</div><h2>Before you share</h2></div><div>
+<details open><summary>Where do my files go?</summary><p>Nowhere. The model is read and the proof is made in your browser. No server receives the OBJ, and the pages load nothing from other sites.</p></details>
+<details><summary>Why does the model ID have to be agreed first?</summary><p>The proof is about one ID. Send the ID through a separate channel you both trust. Otherwise someone can swap in a proof for a different model.</p></details>
+<details><summary>What if a triangle crosses two boxes?</summary><p>Each triangle must fit in one box. If it doesn't, the page marks it and explains what to do: overlap the boxes there or split the mesh. It never moves your geometry to make it fit.</p></details>
+<details><summary>What does the customer need at handover?</summary><p>The delivered OBJ, the supplier's private opening file and the agreed ID. This step reveals the model to whoever runs it.</p></details>
+<details><summary>Can I still use the earlier checks?</summary><p>Yes. The <a href="review.html"><u>bay limit check</u></a> from version 0.7 and the <a href="legacy.html"><u>legacy verifier</u></a> for 0.5 and 0.6 keep working. Their proofs are not accepted as envelope proofs, or the other way round.</p></details>
 </div></section></main>
 SITE_FOOTER
-<script>DRAW_JS
-const a=document.querySelector('#a'),b=document.querySelector('#b'),o=document.querySelector('#outcome')
-let pass=true
+<script>HOME_JS
+const $=id=>document.getElementById(id),[unitV,unitF]=envelopeDemo(true)
+let inside=false
 function render(){
- paint(document.querySelector('canvas'),sample(),equipment(pass),[],{demo:true,hero:true})
- a.setAttribute('aria-pressed',!pass);b.setAttribute('aria-pressed',pass)
- o.className='result '+(pass?'':'fail')
- o.textContent=pass?'✓  All five limits met  ·  Local preview':'Right clearance short by 0.35 m  ·  Local preview'
+ const m=unitV.map(p=>p.map(v=>Math.round(v*1000))),shown=inside?{points:m,faces:unitF,art:x=>unitArt({...x,swings:false,bad:()=>false})}:{}
+ drawEnvelope($('drawing'),{boxes:demoEnvelope().boxes,bay:exampleBay,hero:true,...shown})
+ $('customer').setAttribute('aria-pressed',!inside);$('supplier').setAttribute('aria-pressed',inside)
+ $('outcome').textContent=inside?'The private design inside the public envelope':'The public envelope only'
 }
-a.onclick=()=>{pass=false;render()};b.onclick=()=>{pass=true;render()};window.onresize=render;render()
+$('customer').onclick=()=>{inside=false;render()};$('supplier').onclick=()=>{inside=true;render()};window.onresize=render;render()
 </script></html>

@@ -29,8 +29,9 @@ SITE_NAV
 <section id="model" class="grid" hidden><div>
 <div class="panel"><div class="tools"><span class="role private">Supplier view / Private</span><div class="switch"><button id="iso">3D</button><button id="flat">Plan</button></div></div>
 <h2 id="modelName"></h2><p id="subtitle"></p>
+<div class="tools controls"><div class="switch" id="versions"><button id="first">Rev A</button><button id="second">Rev B</button></div><button class="btn" id="demo">Show the demo</button></div>
 <canvas id="modelCanvas" role="img" aria-label="The private model inside the transparent envelope"></canvas>
-<p id="summary"></p><div id="advice" class="note" role="status"></div></div>
+<p id="summary"></p><div id="advice" class="note" role="status"></div><button id="fix" class="btn controls" hidden>Move the pipe box to the roof · View Rev B →</button></div>
 <div class="panel" id="load"><h2>Load your model</h2><p>Use a non-confidential OBJ. It stays in this browser.</p>
 <label>Model (.obj)<input type="file" accept=".obj" id="obj"></label>
 <div class="pair"><label>Units<select id="unit"><option value="1">Metres</option><option value=".01">Centimetres</option><option value=".001">Millimetres</option></select></label><label>Up axis<select id="up"><option>Z</option><option>Y</option></select></label></div>
@@ -44,7 +45,7 @@ SITE_NAV
 <div id="bound" hidden><label>Model ID<input readonly id="mid"></label><div class="actions"><button class="btn" id="copy">Copy ID</button></div>
 <div class="keep"><h3>Save the private opening file</h3>
 <p>At handover, this file and the exact same OBJ reproduce the model ID. <b>Keep both private until then.</b> With this file and the ID, someone can test guesses of the model, and simple shapes can be guessed. If you lose the file, nobody can reproduce this ID.</p>
-<div class="actions"><button class="btn blue" id="saveOpening">Download opening file ↓</button></div>
+<div class="actions"><button class="btn blue" id="saveOpening">Download opening file ↓</button><button class="btn" id="saveModel" hidden>Download demo OBJ ↓</button></div>
 <label class="check" id="skipRow"><input type="checkbox" id="skip"> <span>Continue without it. I understand that this ID can't be checked at handover.</span></label>
 <div class="note" role="status" id="openingState"></div></div>
 <div class="actions"><button class="btn blue" id="prove" disabled>Generate proof</button></div></div>

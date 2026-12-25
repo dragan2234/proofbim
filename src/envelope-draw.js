@@ -60,6 +60,6 @@ function drawEnvelope(c,{boxes=[],bay=null,hits=[],points=[],faces=[],rejected=[
  // Rejected triangles are drawn last so that nothing hides them.
  for(let i=0;i<rejected.length;i+=Math.max(1,Math.ceil(rejected.length/4000)))path(faces[rejected[i]].map(j=>v[j]),'#d84a1844',red,1)
  for(let i=0;i<outside.length;i+=Math.max(1,Math.ceil(outside.length/1500))){const [x,y]=pt(v[outside[i]]);g.fillStyle=red;g.fillRect(x-2.5,y-2.5,5,5)}
- if(names)rooms.forEach(({a,b},i)=>label([(a[0]+b[0])/2,(a[1]+b[1])/2,b[2]],'BOX '+(i+1),blue,plan?0:-2))
+ if(names)rooms.forEach(({a,b},i)=>label(plan?[(a[0]+b[0])/2,(a[1]+b[1])/2,b[2]]:[a[0]+.2*(b[0]-a[0]),a[1],(a[2]+b[2])/2],'BOX '+(i+1),blue))
  if(bay&&(!hero||W>460))for(const [name,p] of [['Front',[0,-l,0]],['Right',[w,0,0]]])label(p,name.toUpperCase(),hits.includes(name)?red:amber,plan?0:8)
 }

@@ -155,7 +155,6 @@ $('saveOpening').onclick=()=>{
 }
 $('skip').onchange=()=>{allowProof();note('openingState',$('skip').checked?'Without the opening file, this ID can never be checked at handover.':'','error')}
 $('saveModel').onclick=()=>save('Demo-'+scene+'-Rev-'+(rev?'B':'A')+'.obj',exportOBJ(V,F))
-const exportOBJ=(V,F)=>['# Fictional ProofBIM demo. Metres, Z up.',...V.map(p=>'v '+p.map(n=>n.toFixed(3)).join(' ')),...F.map(t=>'f '+t.map(i=>i+1).join(' '))].join('\n')+'\n'
 $('cancel').onclick=()=>{job++;Proof.stop('supplier');$('progress').hidden=$('cancel').hidden=true;$('bind').disabled=!eligible;if(model)allowProof();note('info','Cancelled.')}
 $('prove').onclick=async()=>{
  if(!model||!eligible||!(opened||$('skip').checked))return

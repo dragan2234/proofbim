@@ -28,3 +28,4 @@ async function sha256(file){
  const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))
  return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')
 }
+const exportOBJ=(V,F)=>['# Fictional ProofBIM demo. Metres, Z up.',...V.map(p=>'v '+p.map(n=>n.toFixed(3)).join(' ')),...F.map(t=>'f '+t.map(i=>i+1).join(' '))].join('\n')+'\n'

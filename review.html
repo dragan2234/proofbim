@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review workspace · ProofBIM</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bay limit check · ProofBIM</title>
 <style>*{box-sizing:border-box}html{--ink:#112338;--muted:#516279;--line:#d9e1e9;--blue:#165fe0;--paper:#f4f7fa;--green:#08735d;--red:#b93a14;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}body,h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-decoration:none;font-weight:600}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #68a2ff;outline-offset:3px}.wrap{width:min(89%,1280px);margin:auto}.bar,.logo,nav,.btn,.actions,figcaption,.switch,.eyebrow{display:flex;align-items:center}.bar{gap:34px;min-height:83px}.logo{gap:9px;font-size:25px;letter-spacing:-1.2px;font-weight:750}.logo,nav a,footer a{color:inherit}.logo:hover,.btn:hover{text-decoration:none}nav{gap:32px;margin-left:auto;font-size:14px}header,footer{background:white}header{border-bottom:1px solid var(--line)}.btn{display:inline-flex;justify-content:center;gap:17px;padding:13px 21px;font-size:15px;line-height:1.4;font-weight:600;border-radius:8px;background:white;border:1px solid #cbd4de;color:var(--ink)}.btn span{font-size:19px;line-height:1}.btn:hover:not(:disabled){border-color:#4777b8;background:#ebf2ff}.dark,.blue{background:var(--ink);color:white;border-color:transparent}.dark{padding:10px 16px;font-size:14px}.blue{background:var(--blue)}.dark:hover:not(:disabled),.blue:hover:not(:disabled){background:#1048ad}.actions{gap:12px;flex-wrap:wrap;margin-top:30px}.hero{background:linear-gradient(110deg,#fafbfd 12%,#edf3f9);border-bottom:1px solid var(--line);overflow:hidden}.split{display:grid;grid-template-columns:45% 55%;align-items:center;padding:32px 0 36px}.intro{position:relative;z-index:1;pointer-events:none}.intro a{pointer-events:auto}.eyebrow,small,.result{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}i{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:11px}h1,h2,h3{line-height:1.06;letter-spacing:-.055em}h1{font-size:clamp(42px,4.9vw,72px);margin:24px 0}p{color:var(--muted)}.intro p{font-size:clamp(18px,1.48vw,22px);max-width:455px;line-height:1.55}.hero figure{position:relative}canvas{display:block;width:100%;aspect-ratio:1.3}.hero canvas{width:114%;margin-left:-8%;aspect-ratio:1.39}figcaption{justify-content:space-between;border-top:1px solid #bdcad9;padding-top:14px;font-size:15px}figcaption small{letter-spacing:0;text-transform:none;color:var(--muted);font:14px Arial}.switch{border:1px solid #cbd7e2;background:#fff;padding:3px;border-radius:8px}.switch button{background:transparent;font-size:13px;font-weight:600;padding:5px 12px;border:0;border-radius:5px}.switch [aria-pressed=true]{background:var(--ink);color:white}.result{color:var(--green);letter-spacing:.5px;margin-top:-5px}.fail{color:var(--red)}.pad{padding:73px 0 80px}h2{font-size:clamp(32px,3.4vw,50px);margin:17px 0 36px}h3{font-size:23px;letter-spacing:-.035em;margin:14px 0 10px}.steps,.scope{display:grid;gap:4%;grid-template-columns:repeat(3,1fr)}.steps>div{padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column}.steps a{margin-top:auto;padding-top:18px;font-size:15px}.steps.four{grid-template-columns:repeat(4,1fr);gap:28px}.answer p+p{margin-top:14px}.answer .actions{margin-top:22px}.answer b{color:var(--ink)}.intro .caution{font-size:14px;margin-top:22px}.scope{grid-template-columns:40% 1fr;padding:70px 0;border-top:1px solid var(--line)}summary{font-weight:bold}details{border-bottom:1px solid var(--line);padding:18px 0}details:first-child{padding-top:0}details p{margin-top:10px}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}footer b{margin-right:auto}
 @media(max-width:980px){.wrap{width:92%}nav,.bar{gap:18px}.btn{padding:12px 14px;font-size:14px}.hero canvas{width:108%;margin-left:-4%}figcaption small{display:block}.result{font-size:11px;margin-top:6px}.split{padding:50px 0}.intro p{max-width:95%}}
 @media(max-width:1080px){.steps.four{grid-template-columns:1fr 1fr}}
@@ -7,12 +7,12 @@
 
 body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}section.grid{scroll-margin-top:100vh}h1{font-size:clamp(34px,4vw,52px);margin:12px 0 16px}h2{font-size:26px;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px}.tabs{display:flex;gap:25px;border-bottom:1px solid #c5d3df;margin:24px 0}.tabs a{padding:12px 0;color:var(--muted);border-bottom:3px solid transparent}.tabs a[aria-current]{border-color:var(--blue);color:var(--blue)}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:25px;min-width:0;overflow-wrap:anywhere}.panel p,details,form{font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{margin:16px 0 0}.controls .btn{padding:10px 14px;font-size:14px}.panel label{display:block;font-size:14px;font-weight:600;margin-top:14px}.panel input,.panel select{display:block;background:#fafcfe;font-size:16px;width:100%;min-width:0;border:1px solid #b9c9da;border-radius:6px;padding:9px;margin-top:5px}.panel input[type=file]{font-size:14px}.panel .actions{margin-top:18px}.panel .btn{font-size:14px;padding:11px 15px}.panel small{display:block;margin-bottom:10px}.panel+.panel{margin-top:16px}.grid>.panel{margin-top:0}.grid>div{min-width:0}.line{display:flex;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.line b{text-align:right}.line small{margin:0;font-size:11px}.note{padding:13px 15px;border-radius:6px;margin-top:15px;font-size:14px;background:#edf4fc;color:#254879}.good{background:#e6f6ef;color:var(--green)}.error{background:#fff0e9;color:var(--red)}.note:empty{display:none}.panel canvas{margin:12px auto;max-width:600px;background:var(--paper);border-radius:6px}.status{margin:16px 0 0}.muted{font-size:13px;color:var(--muted);margin-top:12px}progress{width:100%;margin:16px 0 0;accent-color:var(--blue)}code{display:block;font-size:12px;word-break:break-all}.record h2{color:var(--green)}.record h2.fail{color:var(--red)}.warn{background:#fdf3dc;color:#6b4608}.keep{border:1px solid #e2c98e;background:#fffbf1;border-radius:8px;padding:15px;margin-top:16px}.keep p{margin-top:8px}.keep b{color:var(--ink)}.panel .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.panel .check input{width:auto;margin:4px 0 0;flex:none}#trial{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}#trial p{margin-top:6px}.grid>.wide{grid-column:1/-1;margin-top:0}.wide p{margin-top:8px}.panel>.tools:first-child{margin-bottom:10px}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.panel details{margin-top:12px}.panel summary{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}.tabs{gap:16px;font-size:14px}.panel{padding:17px}.line{font-size:13px}.pair{gap:8px}.panel label{min-width:0}main.wrap{padding-top:25px}}@media print{body{background:white}header,footer,main>*:not(section),#brief,#model,section>*:not(.record),.record button{display:none!important}#verify,#handover{display:block}main.wrap{padding:0;width:100%}.record{border:0;padding:0}}
 </style>
-<header><div class="wrap bar"><a class="logo" href="./?v=07" aria-label="ProofBIM home"><svg viewBox="0 0 40 42" width="36" height="39" fill="none" stroke="currentColor" stroke-width="3.1"><path d="M3 12 20 2l17 10v18L20 40 3 30zM3 12l17 10 17-10M20 22v18M11 17v-5l9-5 9 5-9 5" stroke-linejoin="round"/><path stroke="#126bfa" stroke-width="4" d="m24 27 4 3 10-13"/></svg>ProofBIM</a><nav><a href="./?v=07#workflow">How it works</a><a href="./?v=07#why">Why a proof</a><a href="./?v=07#scope">Scope</a><a href="review.html#verify">Verify proof</a></nav><a class="btn dark" href="review.html">Open workspace <span>↗</span></a></div></header>
+<header><div class="wrap bar"><a class="logo" href="./?v=08" aria-label="ProofBIM home"><svg viewBox="0 0 40 42" width="36" height="39" fill="none" stroke="currentColor" stroke-width="3.1"><path d="M3 12 20 2l17 10v18L20 40 3 30zM3 12l17 10 17-10M20 22v18M11 17v-5l9-5 9 5-9 5" stroke-linejoin="round"/><path stroke="#126bfa" stroke-width="4" d="m24 27 4 3 10-13"/></svg>ProofBIM</a><nav><a href="./?v=08#workflow">How it works</a><a href="./?v=08#why">Why a proof</a><a href="./?v=08#limits">Limits</a><a href="envelope.html#check">Check a submission</a></nav><a class="btn dark" href="envelope.html">Open workspace <span>↗</span></a></div></header>
 
 <main class="wrap">
-<div class="eyebrow"><i></i> Review workspace</div>
+<div class="eyebrow"><i></i> Bay limit check</div>
 <h1 id="heading"></h1>
-
+<div class="note"><b>This is the earlier bay limit check from ProofBIM 0.7.</b> It proves five limits for one rectangular bay or site and keeps working for existing files. To share a simplified model, use the <a href="envelope.html"><u>envelope workspace</u></a>. Files from one are never accepted by the other.</div>
 <div class="tabs"><a href="#brief">01 &nbsp;Brief</a><a href="#model">02 &nbsp;Model</a><a href="#verify">03 &nbsp;Verify</a><a href="#handover">04 &nbsp;Handover</a></div>
 <section id="brief" class="grid">
 <form class="panel" id="spec"><div class="tools"><small>Customer / Create request</small><div class="switch" id="briefKind"><button type="button" id="bayBrief">Equipment</button><button type="button" id="siteBrief">Building</button></div></div><h2 id="briefTitle"></h2>
@@ -81,9 +81,72 @@ body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}sect
 <div class="panel wide"><h3>What this check means</h3><p>A match means the delivered vertices and faces reproduce the agreed model ID. Coordinates are compared after rounding to millimetres, so smaller differences are not detected. A match does not prove that the physical product was built to the model, or that the model is complete.</p></div>
 </section>
 <p class="muted">Experimental, unaudited software. Use non-confidential examples only. The proof covers 3–2,048 committed vertices rounded to millimetres. It does not establish model completeness, survey accuracy or regulatory compliance.</p>
-</main><footer><div class="wrap bar"><b>ProofBIM &nbsp; / &nbsp; Research prototype 0.7</b><a href="ProofBIM-MVP.html">Srpski demo</a><a href="legacy.html">Legacy verifier 0.5–0.6</a><a href="Verifier.html?v=04">Verifier 0.4</a><a href="https://github.com/dragan2234/proofbim">GitHub ↗</a></div></footer>
+</main><footer><div class="wrap bar"><b>ProofBIM &nbsp; / &nbsp; Research prototype 0.8</b><a href="ProofBIM-MVP.html">Srpski demo</a><a href="review.html">Bay limit check 0.7</a><a href="legacy.html">Legacy verifier 0.5–0.6</a><a href="Verifier.html?v=04">Verifier 0.4</a><a href="https://github.com/dragan2234/proofbim">GitHub ↗</a></div></footer>
 
-<script>// Shared scenes and canvas drawing. Both examples are fictional.
+<script>// The fictional cooling unit. v holds three boxes of eight vertices in metres: cabinet, fan deck
+// and pipe connection. Doors, fans and pipes are illustrative. Only the door swings
+// in the bay plan reach outside these boxes.
+// Visible walls of a box: side 0 is the front (-Y), side 1 is the right (+X).
+const wallPainter=path=>([x,y,z],[X,Y,Z])=>(side,a,b,c,d,fill,edge,size=.45)=>{
+ const p=(t,h)=>side?[X,y+(Y-y)*t,h]:[x+(X-x)*t,y,h]
+ path([p(a,c),p(b,c),p(b,d),p(a,d)],fill,edge,size)
+}
+function unitArt({path,rect,plan,v,bad,swings=true}){
+ const red='#d84a18',wall=wallPainter(path)
+ const ring=(at,n=28)=>Array.from({length:n},(_,i)=>at(Math.cos(i*2*Math.PI/n),Math.sin(i*2*Math.PI/n)))
+ const flat=(x,y,z,r)=>ring((a,b)=>[x+a*r,y+b*r,z]),upright=(x,y,z,r)=>ring((a,b)=>[x,y+a*r,z+b*r])
+ const [cab,deck,conn]=[0,8,16].map(i=>({a:v[i],b:v[i+6],warn:v.slice(i,i+8).some(bad)}))
+ const line='#5d7183'
+ function shell(m,front,side,lid){
+  const p=wall(m.a,m.b),edge=m.warn?red:line,s=m.warn?1.4:.8
+  if(!plan){p(0,0,1,m.a[2],m.b[2],front,edge,s);p(1,0,1,m.a[2],m.b[2],side,edge,s)}
+  path(rect(m.a[0],m.a[1],m.b[0],m.b[1],m.b[2]),lid,edge,s)
+  return p
+ }
+ const p=shell(cab,'#e6ebf0','#a9b7c4','#f5f8fa')
+ const doors=3,width=(cab.b[0]-cab.a[0])/doors
+ if(plan&&swings)for(let i=0;i<doors;i++){
+  // Door swings show why the front clearance exists.
+  const x=cab.a[0]+i*width,y=cab.a[1],arc=Array.from({length:13},(_,k)=>[x+Math.cos(k*Math.PI/24)*width,y-Math.sin(k*Math.PI/24)*width,0])
+  for(let k=1;k<arc.length;k++)path([arc[k-1],arc[k]],null,line,.8)
+  path([[x,y,0],[x,y-width,0]],null,line,1.4)
+ }else if(!plan){
+  p(0,0,1,0,.12,'#33475a');p(1,0,1,0,.12,'#263748')
+  for(let i=0;i<doors;i++){
+   const a=i/doors+.012,d=(i+1)/doors-.012
+   p(0,a,d,.17,2.03,i===1?'#d5dde5':'#eff3f6','#8296a8',.7)
+   p(0,d-.03,d-.016,.95,1.25,'#2d4254')
+   if(i===1){
+    p(0,a+.05,d-.07,1.42,1.8,'#1c3144','#0f2131')
+    p(0,a+.07,a+.15,1.54,1.7,'#53c2a3');p(0,a+.17,d-.1,1.64,1.69,'#8fb5d6');p(0,a+.17,d-.13,1.54,1.58,'#5f86a8')
+    for(let k=0;k<5;k++)p(0,a+.05,d-.07,.34+k*.09,.375+k*.09,'#8fa2b3')
+   }else for(let k=0;k<17;k++)p(0,a+.035,d-.055,.3+k*.095,.345+k*.095,'#7f94a6')
+  }
+  for(const [a,d] of [[.06,.48],[.52,.94]]){
+   p(1,a,d,.2,1.98,'#98a8b7','#73889b',.7)
+   for(let k=0;k<6;k++)p(1,a+.05,d-.05,1.55+k*.055,1.575+k*.055,'#6d8295')
+  }
+ }
+ shell(deck,'#c3ced8','#8496a7','#e3e9ee')
+ const y=(deck.a[1]+deck.b[1])/2,step=(deck.b[0]-deck.a[0])/2,z=deck.b[2]
+ for(const x of [deck.a[0]+step/2,deck.a[0]+step*1.5]){
+  path(flat(x,y,z,.37),'#41586c','#2a3e50',1);path(flat(x,y,z,.33),'#24394b')
+  for(let k=0;k<7;k++){
+   const t=k*2*Math.PI/7,q=(r,s)=>[x+Math.cos(t+s)*r,y+Math.sin(t+s)*r,z]
+   path([q(.08,0),q(.32,.12),q(.32,.55),q(.08,.5)],'#8ba0b2')
+  }
+  path(flat(x,y,z,.09),'#d9e1e8','#2a3e50',.6)
+  for(const r of [.18,.27])path(flat(x,y,z,r),null,'#dfe7ee80',.6)
+ }
+ const box=conn.warn?['#f7c4ad','#e79a78','#fbdccd']:['#ccd9e4','#8fa5b8','#e8eff5']
+ shell(conn,...box)
+ const [ax,ay,az]=conn.a,[bx,by,bz]=conn.b,roof=az>=cab.b[2]
+ for(const t of [.29,.71])for(const [r,fill] of [[.115,'#54697c'],[.07,t<.5?'#c46a43':'#3f7fb8']]){
+  if(roof||plan)path(flat(ax+(bx-ax)*(plan&&!roof?.5:t),plan&&!roof?ay+(by-ay)*t:(ay+by)/2,bz,r),fill,'#2f4456',.7)
+  else path(upright(bx,ay+(by-ay)*t,(az+bz)/2,r),fill,'#2f4456',.7)
+ }
+}
+// Shared scenes and canvas drawing. Both examples are fictional.
 // +X right / east, +Y rear / north, Z up. The camera looks from the front right.
 function sample(kind='equipment'){
  return kind==='building'
@@ -176,11 +239,7 @@ function paint(c,b,v,f,{scene='equipment',demo=false,hero=false,plan=false}={}){
    g.fillStyle=['#72896d','#8ea486','#a7bb93','#c2d1af'][Math.max(0,Math.min(3,Math.floor(1.6-M-u+Math.sin(k*3))))];g.fill()
   }
  }
- // Visible walls of a box: side 0 is the front (-Y), side 1 is the right (+X).
- const wall=([x,y,z],[X,Y,Z])=>(side,a,b,c,d,fill,edge,size=.45)=>{
-  const p=(t,h)=>side?[X,y+(Y-y)*t,h]:[x+(X-x)*t,y,h]
-  path([p(a,c),p(b,c),p(b,d),p(a,d)],fill,edge,size)
- }
+ const wall=wallPainter(path)
  function drawBuilding(){
   if(!plan)for(const [x,y,d] of [[-17,11,1],[-17,7,1.35],[17,11,1.3],[-17,-5,.93],[-17,-10,1.25]])tree(x,y,d)
   for(let i=0;i<v.length;i+=8){
@@ -209,61 +268,7 @@ function paint(c,b,v,f,{scene='equipment',demo=false,hero=false,plan=false}={}){
   }
   if(!plan)for(const [x,y,d] of [[13,-12,1.1],[17,-10,1.28],[-8,-12,1],[-12,-12,1.3]])tree(x,y,d)
  }
- function drawEquipment(){
-  const ring=(at,n=28)=>Array.from({length:n},(_,i)=>at(Math.cos(i*2*Math.PI/n),Math.sin(i*2*Math.PI/n)))
-  const flat=(x,y,z,r)=>ring((a,b)=>[x+a*r,y+b*r,z]),upright=(x,y,z,r)=>ring((a,b)=>[x,y+a*r,z+b*r])
-  const [cab,deck,conn]=[0,8,16].map(i=>({a:v[i],b:v[i+6],warn:v.slice(i,i+8).some(bad)}))
-  const line='#5d7183'
-  function shell(m,front,side,lid){
-   const p=wall(m.a,m.b),edge=m.warn?red:line,s=m.warn?1.4:.8
-   if(!plan){p(0,0,1,m.a[2],m.b[2],front,edge,s);p(1,0,1,m.a[2],m.b[2],side,edge,s)}
-   path(rect(m.a[0],m.a[1],m.b[0],m.b[1],m.b[2]),lid,edge,s)
-   return p
-  }
-  const p=shell(cab,'#e6ebf0','#a9b7c4','#f5f8fa')
-  const doors=3,width=(cab.b[0]-cab.a[0])/doors
-  if(plan)for(let i=0;i<doors;i++){
-   // Door swings show why the front clearance exists.
-   const x=cab.a[0]+i*width,y=cab.a[1],arc=Array.from({length:13},(_,k)=>[x+Math.cos(k*Math.PI/24)*width,y-Math.sin(k*Math.PI/24)*width,0])
-   for(let k=1;k<arc.length;k++)path([arc[k-1],arc[k]],null,line,.8)
-   path([[x,y,0],[x,y-width,0]],null,line,1.4)
-  }else{
-   p(0,0,1,0,.12,'#33475a');p(1,0,1,0,.12,'#263748')
-   for(let i=0;i<doors;i++){
-    const a=i/doors+.012,d=(i+1)/doors-.012
-    p(0,a,d,.17,2.03,i===1?'#d5dde5':'#eff3f6','#8296a8',.7)
-    p(0,d-.03,d-.016,.95,1.25,'#2d4254')
-    if(i===1){
-     p(0,a+.05,d-.07,1.42,1.8,'#1c3144','#0f2131')
-     p(0,a+.07,a+.15,1.54,1.7,'#53c2a3');p(0,a+.17,d-.1,1.64,1.69,'#8fb5d6');p(0,a+.17,d-.13,1.54,1.58,'#5f86a8')
-     for(let k=0;k<5;k++)p(0,a+.05,d-.07,.34+k*.09,.375+k*.09,'#8fa2b3')
-    }else for(let k=0;k<17;k++)p(0,a+.035,d-.055,.3+k*.095,.345+k*.095,'#7f94a6')
-   }
-   for(const [a,d] of [[.06,.48],[.52,.94]]){
-    p(1,a,d,.2,1.98,'#98a8b7','#73889b',.7)
-    for(let k=0;k<6;k++)p(1,a+.05,d-.05,1.55+k*.055,1.575+k*.055,'#6d8295')
-   }
-  }
-  shell(deck,'#c3ced8','#8496a7','#e3e9ee')
-  const y=(deck.a[1]+deck.b[1])/2,step=(deck.b[0]-deck.a[0])/2,z=deck.b[2]
-  for(const x of [deck.a[0]+step/2,deck.a[0]+step*1.5]){
-   path(flat(x,y,z,.37),'#41586c','#2a3e50',1);path(flat(x,y,z,.33),'#24394b')
-   for(let k=0;k<7;k++){
-    const t=k*2*Math.PI/7,q=(r,s)=>[x+Math.cos(t+s)*r,y+Math.sin(t+s)*r,z]
-    path([q(.08,0),q(.32,.12),q(.32,.55),q(.08,.5)],'#8ba0b2')
-   }
-   path(flat(x,y,z,.09),'#d9e1e8','#2a3e50',.6)
-   for(const r of [.18,.27])path(flat(x,y,z,r),null,'#dfe7ee80',.6)
-  }
-  const box=conn.warn?['#f7c4ad','#e79a78','#fbdccd']:['#ccd9e4','#8fa5b8','#e8eff5']
-  shell(conn,...box)
-  const [ax,ay,az]=conn.a,[bx,by,bz]=conn.b,roof=az>=cab.b[2]
-  for(const t of [.29,.71])for(const [r,fill] of [[.115,'#54697c'],[.07,t<.5?'#c46a43':'#3f7fb8']]){
-   if(roof||plan)path(flat(ax+(bx-ax)*(plan&&!roof?.5:t),plan&&!roof?ay+(by-ay)*t:(ay+by)/2,bz,r),fill,'#2f4456',.7)
-   else path(upright(bx,ay+(by-ay)*t,(az+bz)/2,r),fill,'#2f4456',.7)
-  }
- }
- if(demo)bay?drawEquipment():drawBuilding()
+ if(demo)bay?unitArt({path,rect,plan,v,bad}):drawBuilding()
  else{
   const faces=[],stride=Math.max(1,Math.ceil(f.length/20000))
   for(let i=0;i<f.length;i+=stride){
@@ -470,6 +475,7 @@ async function sha256(file){
  const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))
  return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')
 }
+const exportOBJ=(V,F)=>['# Fictional ProofBIM demo. Metres, Z up.',...V.map(p=>'v '+p.map(n=>n.toFixed(3)).join(' ')),...F.map(t=>'f '+t.map(i=>i+1).join(' '))].join('\n')+'\n'
 // The brief format is the same for both examples. Only the wording differs.
 const scenes={
  equipment:{
@@ -627,7 +633,6 @@ $('saveOpening').onclick=()=>{
 }
 $('skip').onchange=()=>{allowProof();note('openingState',$('skip').checked?'Without the opening file, this ID can never be checked at handover.':'','error')}
 $('saveModel').onclick=()=>save('Demo-'+scene+'-Rev-'+(rev?'B':'A')+'.obj',exportOBJ(V,F))
-const exportOBJ=(V,F)=>['# Fictional ProofBIM demo. Metres, Z up.',...V.map(p=>'v '+p.map(n=>n.toFixed(3)).join(' ')),...F.map(t=>'f '+t.map(i=>i+1).join(' '))].join('\n')+'\n'
 $('cancel').onclick=()=>{job++;Proof.stop('supplier');$('progress').hidden=$('cancel').hidden=true;$('bind').disabled=!eligible;if(model)allowProof();note('info','Cancelled.')}
 $('prove').onclick=async()=>{
  if(!model||!eligible||!(opened||$('skip').checked))return

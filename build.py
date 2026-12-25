@@ -17,18 +17,19 @@ geometry=geometry.replace('Nepodržan ili neispravan OBJ, red','Invalid or unsup
 import json
 def layout(page):
     return (read(page).replace('WORKSPACE_CSS\n',read('workspace.css')).replace('COMMON_CSS',read('web.css')).replace('SITE_NAV',read('nav.html'))
-            .replace('SITE_FOOTER',read('footer.html')).replace('DRAW_JS',read('draw.js')))
+            .replace('SITE_FOOTER',read('footer.html')).replace('DRAW_JS',read('unit-art.js')+read('draw.js')))
 def workspace(name,protocol,words):
     page=layout('review.html').replace('REVIEW_JS',protocol+'\n'+geometry+'\n'+read('page.js')+read('review.js'))
     for key,value in words.items():
         page=page.replace(key,value)
     Path(name).write_text(page)
-Path('index.html').write_text(layout('home.html'))
+Path('index.html').write_text(layout('home.html').replace('HOME_JS',read('unit-art.js')+read('envelope-draw.js')+read('envelope-demo.js')))
 # Current protocol. The worker, circuits and keys in fast/ come from `npm run build` in zk/.
 worker=json.loads(Path('fast','manifest.json').read_text())['files']['worker.js']['sha256']
 jobs=read('jobs.js').rstrip().replace('WORKER_HASH',worker[:12])
 workspace('review.html',read('fast.js').replace('JOBS_JS',jobs).replace('BRIEF_JS',read('brief.js').rstrip()),{
-    'PAGE_TITLE':'Review workspace','PAGE_NOTE':'','TRIAL_STATE':'',
+    'PAGE_TITLE':'Bay limit check',
+    'PAGE_NOTE':'<div class="note"><b>This is the earlier bay limit check from ProofBIM 0.7.</b> It proves five limits for one rectangular bay or site and keeps working for existing files. To share a simplified model, use the <a href="envelope.html"><u>envelope workspace</u></a>. Files from one are never accepted by the other.</div>','TRIAL_STATE':'',
     'MAKE_TABS':'<a href="#brief">01 &nbsp;Brief</a><a href="#model">02 &nbsp;Model</a>',
     'ID_PATTERN':'pb2-[a-f0-9]{64}','ID_LENGTH':'68','ID_HINT':'pb2- and 64 hexadecimal characters',
     'OPENING_RISK':'With the opening file and the ID, someone can test guesses of the model, and simple shapes can be guessed.',
@@ -37,7 +38,7 @@ workspace('review.html',read('fast.js').replace('JOBS_JS',jobs).replace('BRIEF_J
     'PROOF_RANGE':'3–2,048','RANGE_NOTE':'1,048.576 m of the datum'})
 # Envelope proofs. They use the same worker with their own circuits and formats.
 Path('envelope.html').write_text(layout('envelope.html').replace('ENVELOPE_JS','\n'.join([
-    read('envelope.js').replace('JOBS_JS',jobs),geometry,read('page.js'),read('envelope-draw.js'),read('envelope-ui.js')])))
+    read('envelope.js').replace('JOBS_JS',jobs),geometry,read('page.js'),read('unit-art.js')+read('envelope-draw.js')+read('envelope-demo.js'),read('envelope-ui.js')])))
 # Protocol of versions 0.5 and 0.6, for proofs and openings that already exist.
 # The steps that create new files stay hidden. The tests still use them.
 workspace('legacy.html',core.replace('return {commit,prove,verify,legacy}',read('brief.js')+read('legacy.js')+read('opening.js')

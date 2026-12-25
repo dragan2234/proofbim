@@ -52,6 +52,7 @@ export async function open({headless=true}={}){
    return {run,until,go,
     async files(selector,...files){const {root}=await send('DOM.getDocument',{},sessionId),{nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector},sessionId);await send('DOM.setFileInputFiles',{nodeId,files},sessionId)},
     size:(width,height)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500},sessionId),
+    media:media=>send('Emulation.setEmulatedMedia',{media},sessionId),
     shot:async file=>fs.writeFile(file,Buffer.from((await send('Page.captureScreenshot',{captureBeyondViewport:true},sessionId)).data,'base64')),
     close:()=>send('Target.closeTarget',{targetId})}
   },
