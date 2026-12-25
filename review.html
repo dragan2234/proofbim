@@ -1,45 +1,46 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review workspace · ProofBIM</title>
-<style>*{box-sizing:border-box}html{--ink:#112338;--muted:#516279;--line:#d9e1e9;--blue:#165fe0;--paper:#f4f7fa;--green:#08735d;--red:#b93a14;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}body,h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-decoration:none;font-weight:600}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #68a2ff;outline-offset:3px}.wrap{width:min(89%,1280px);margin:auto}.bar,.logo,nav,.btn,.actions,figcaption,.switch,.eyebrow{display:flex;align-items:center}.bar{gap:34px;min-height:83px}.logo{gap:9px;font-size:25px;letter-spacing:-1.2px;font-weight:750}.logo,nav a,footer a{color:inherit}.logo:hover,.btn:hover{text-decoration:none}nav{gap:32px;margin-left:auto;font-size:14px}header,footer{background:white}header{border-bottom:1px solid var(--line)}.btn{display:inline-flex;justify-content:center;gap:17px;padding:13px 21px;font-size:15px;line-height:1.4;font-weight:600;border-radius:8px;background:white;border:1px solid #cbd4de;color:var(--ink)}.btn span{font-size:19px;line-height:1}.btn:hover:not(:disabled){border-color:#4777b8;background:#ebf2ff}.dark,.blue{background:var(--ink);color:white;border-color:transparent}.dark{padding:10px 16px;font-size:14px}.blue{background:var(--blue)}.dark:hover:not(:disabled),.blue:hover:not(:disabled){background:#1048ad}.actions{gap:12px;flex-wrap:wrap;margin-top:30px}.hero{background:linear-gradient(110deg,#fafbfd 12%,#edf3f9);border-bottom:1px solid var(--line);overflow:hidden}.split{display:grid;grid-template-columns:45% 55%;align-items:center;padding:32px 0 36px}.intro{position:relative;z-index:1;pointer-events:none}.intro a{pointer-events:auto}.eyebrow,small,.result{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}i{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:11px}h1,h2,h3{line-height:1.06;letter-spacing:-.055em}h1{font-size:clamp(42px,5.48vw,80px);margin:24px 0}p{color:var(--muted)}.intro p{font-size:clamp(18px,1.48vw,22px);max-width:455px;line-height:1.55}.hero figure{position:relative}canvas{display:block;width:100%;aspect-ratio:1.3}.hero canvas{width:114%;margin-left:-8%;aspect-ratio:1.39}figcaption{justify-content:space-between;border-top:1px solid #bdcad9;padding-top:14px;font-size:15px}figcaption small{letter-spacing:0;text-transform:none;color:var(--muted);font:14px Arial}.switch{border:1px solid #cbd7e2;background:#fff;padding:3px;border-radius:8px}.switch button{background:transparent;font-size:13px;font-weight:600;padding:5px 12px;border:0;border-radius:5px}.switch [aria-pressed=true]{background:var(--ink);color:white}.result{color:var(--green);letter-spacing:.5px;margin-top:-5px}.fail{color:var(--red)}.pad{padding:73px 0 80px}h2{font-size:clamp(32px,3.4vw,50px);margin:17px 0 36px}h3{font-size:23px;letter-spacing:-.035em;margin:14px 0 10px}.steps,.scope{display:grid;gap:4%;grid-template-columns:repeat(3,1fr)}.steps>div{padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column}.steps a{margin-top:auto;padding-top:18px;font-size:15px}.scope{grid-template-columns:40% 1fr;padding:70px 0;border-top:1px solid var(--line)}summary{font-weight:bold}details{border-bottom:1px solid var(--line);padding:18px 0}details:first-child{padding-top:0}details p{margin-top:10px}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}footer b{margin-right:auto}
+<style>*{box-sizing:border-box}html{--ink:#112338;--muted:#516279;--line:#d9e1e9;--blue:#165fe0;--paper:#f4f7fa;--green:#08735d;--red:#b93a14;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}body,h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-decoration:none;font-weight:600}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #68a2ff;outline-offset:3px}.wrap{width:min(89%,1280px);margin:auto}.bar,.logo,nav,.btn,.actions,figcaption,.switch,.eyebrow{display:flex;align-items:center}.bar{gap:34px;min-height:83px}.logo{gap:9px;font-size:25px;letter-spacing:-1.2px;font-weight:750}.logo,nav a,footer a{color:inherit}.logo:hover,.btn:hover{text-decoration:none}nav{gap:32px;margin-left:auto;font-size:14px}header,footer{background:white}header{border-bottom:1px solid var(--line)}.btn{display:inline-flex;justify-content:center;gap:17px;padding:13px 21px;font-size:15px;line-height:1.4;font-weight:600;border-radius:8px;background:white;border:1px solid #cbd4de;color:var(--ink)}.btn span{font-size:19px;line-height:1}.btn:hover:not(:disabled){border-color:#4777b8;background:#ebf2ff}.dark,.blue{background:var(--ink);color:white;border-color:transparent}.dark{padding:10px 16px;font-size:14px}.blue{background:var(--blue)}.dark:hover:not(:disabled),.blue:hover:not(:disabled){background:#1048ad}.actions{gap:12px;flex-wrap:wrap;margin-top:30px}.hero{background:linear-gradient(110deg,#fafbfd 12%,#edf3f9);border-bottom:1px solid var(--line);overflow:hidden}.split{display:grid;grid-template-columns:45% 55%;align-items:center;padding:32px 0 36px}.intro{position:relative;z-index:1;pointer-events:none}.intro a{pointer-events:auto}.eyebrow,small,.result{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}i{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:11px}h1,h2,h3{line-height:1.06;letter-spacing:-.055em}h1{font-size:clamp(42px,4.9vw,72px);margin:24px 0}p{color:var(--muted)}.intro p{font-size:clamp(18px,1.48vw,22px);max-width:455px;line-height:1.55}.hero figure{position:relative}canvas{display:block;width:100%;aspect-ratio:1.3}.hero canvas{width:114%;margin-left:-8%;aspect-ratio:1.39}figcaption{justify-content:space-between;border-top:1px solid #bdcad9;padding-top:14px;font-size:15px}figcaption small{letter-spacing:0;text-transform:none;color:var(--muted);font:14px Arial}.switch{border:1px solid #cbd7e2;background:#fff;padding:3px;border-radius:8px}.switch button{background:transparent;font-size:13px;font-weight:600;padding:5px 12px;border:0;border-radius:5px}.switch [aria-pressed=true]{background:var(--ink);color:white}.result{color:var(--green);letter-spacing:.5px;margin-top:-5px}.fail{color:var(--red)}.pad{padding:73px 0 80px}h2{font-size:clamp(32px,3.4vw,50px);margin:17px 0 36px}h3{font-size:23px;letter-spacing:-.035em;margin:14px 0 10px}.steps,.scope{display:grid;gap:4%;grid-template-columns:repeat(3,1fr)}.steps>div{padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column}.steps a{margin-top:auto;padding-top:18px;font-size:15px}.steps.four{grid-template-columns:repeat(4,1fr);gap:28px}.answer p+p{margin-top:14px}.answer .actions{margin-top:22px}.answer b{color:var(--ink)}.intro .caution{font-size:14px;margin-top:22px}.scope{grid-template-columns:40% 1fr;padding:70px 0;border-top:1px solid var(--line)}summary{font-weight:bold}details{border-bottom:1px solid var(--line);padding:18px 0}details:first-child{padding-top:0}details p{margin-top:10px}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}footer b{margin-right:auto}
 @media(max-width:980px){.wrap{width:92%}nav,.bar{gap:18px}.btn{padding:12px 14px;font-size:14px}.hero canvas{width:108%;margin-left:-4%}figcaption small{display:none}.result{font-size:11px;margin-top:6px}.split{padding:50px 0}.intro p{max-width:95%}}
-@media(max-width:800px){.wrap{width:90%}nav{display:none}.bar{min-height:68px;justify-content:space-between}.logo{font-size:21px;gap:6px}.logo svg{width:29px}.dark{padding:9px 11px;font-size:13px;gap:8px}.split,.steps,.scope{grid-template-columns:1fr;gap:30px}.split,.pad,.scope{padding:40px 0}.hero canvas{width:108%;margin-left:-4%}.intro p{font-size:18px;max-width:490px}.intro h1{font-size:clamp(38px,10.7vw,65px);margin:16px 0}.actions{margin-top:20px;gap:8px}.hero .btn{gap:8px}.scope h2{margin-bottom:0}footer .bar{flex-wrap:wrap;justify-content:start;padding:22px 0;font-size:12px}footer b{width:100%}.switch button{padding:5px 9px}.steps a{padding-top:12px}}
+@media(max-width:1080px){.steps.four{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.wrap{width:90%}nav{display:none}.bar{min-height:68px;justify-content:space-between}.logo{font-size:21px;gap:6px}.logo svg{width:29px}.dark{padding:9px 11px;font-size:13px;gap:8px}.split,.steps,.steps.four,.scope{grid-template-columns:1fr;gap:30px}.split,.pad,.scope{padding:40px 0}.hero canvas{width:108%;margin-left:-4%}.intro p{font-size:18px;max-width:490px}.intro h1{font-size:clamp(38px,10.7vw,65px);margin:16px 0}.actions{margin-top:20px;gap:8px}.hero .btn{gap:8px}.scope h2{margin-bottom:0}footer .bar{flex-wrap:wrap;justify-content:start;padding:22px 0;font-size:12px}footer b{width:100%}.switch button{padding:5px 9px}.steps a{padding-top:12px}}
 [hidden]{display:none!important}
 
-body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}h1{font-size:clamp(34px,4vw,52px);margin:12px 0 16px}h2{font-size:26px;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px}.tabs{display:flex;gap:25px;border-bottom:1px solid #c5d3df;margin:24px 0}.tabs a{padding:12px 0;color:var(--muted);border-bottom:3px solid transparent}.tabs a[aria-current]{border-color:var(--blue);color:var(--blue)}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:25px;min-width:0;overflow-wrap:anywhere}.panel p,details,form{font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{margin:16px 0 0}.controls .btn{padding:10px 14px;font-size:14px}.panel label{display:block;font-size:14px;font-weight:600;margin-top:14px}.panel input,.panel select{display:block;background:#fafcfe;font-size:16px;width:100%;min-width:0;border:1px solid #b9c9da;border-radius:6px;padding:9px;margin-top:5px}.panel input[type=file]{font-size:14px}.panel .actions{margin-top:18px}.panel .btn{font-size:14px;padding:11px 15px}.panel small{display:block;margin-bottom:10px}.panel+.panel{margin-top:16px}.grid>.panel{margin-top:0}.grid>div{min-width:0}.line{display:flex;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.line b{text-align:right}.line small{margin:0;font-size:11px}.note{padding:13px 15px;border-radius:6px;margin-top:15px;font-size:14px;background:#edf4fc;color:#254879}.good{background:#e6f6ef;color:var(--green)}.error{background:#fff0e9;color:var(--red)}.note:empty{display:none}.panel canvas{margin:12px auto;max-width:600px;background:var(--paper);border-radius:6px}.status{margin:16px 0 0}.muted{font-size:13px;color:var(--muted);margin-top:12px}progress{width:100%;margin:16px 0 0;accent-color:var(--blue)}code{display:block;font-size:12px;word-break:break-all}#record h2{color:var(--green)}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.panel details{margin-top:12px}.panel summary{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}.tabs{gap:16px;font-size:14px}.panel{padding:17px}.line{font-size:13px}.pair{gap:8px}.panel label{min-width:0}main.wrap{padding-top:25px}}@media print{body{background:white}header,footer,main>*:not(#verify),#verify>*:not(#record),#record button{display:none!important}#verify{display:block}main.wrap{padding:0;width:100%}#record{border:0;padding:0}}
+body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}section.grid{scroll-margin-top:100vh}h1{font-size:clamp(34px,4vw,52px);margin:12px 0 16px}h2{font-size:26px;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px}.tabs{display:flex;gap:25px;border-bottom:1px solid #c5d3df;margin:24px 0}.tabs a{padding:12px 0;color:var(--muted);border-bottom:3px solid transparent}.tabs a[aria-current]{border-color:var(--blue);color:var(--blue)}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:25px;min-width:0;overflow-wrap:anywhere}.panel p,details,form{font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{margin:16px 0 0}.controls .btn{padding:10px 14px;font-size:14px}.panel label{display:block;font-size:14px;font-weight:600;margin-top:14px}.panel input,.panel select{display:block;background:#fafcfe;font-size:16px;width:100%;min-width:0;border:1px solid #b9c9da;border-radius:6px;padding:9px;margin-top:5px}.panel input[type=file]{font-size:14px}.panel .actions{margin-top:18px}.panel .btn{font-size:14px;padding:11px 15px}.panel small{display:block;margin-bottom:10px}.panel+.panel{margin-top:16px}.grid>.panel{margin-top:0}.grid>div{min-width:0}.line{display:flex;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.line b{text-align:right}.line small{margin:0;font-size:11px}.note{padding:13px 15px;border-radius:6px;margin-top:15px;font-size:14px;background:#edf4fc;color:#254879}.good{background:#e6f6ef;color:var(--green)}.error{background:#fff0e9;color:var(--red)}.note:empty{display:none}.panel canvas{margin:12px auto;max-width:600px;background:var(--paper);border-radius:6px}.status{margin:16px 0 0}.muted{font-size:13px;color:var(--muted);margin-top:12px}progress{width:100%;margin:16px 0 0;accent-color:var(--blue)}code{display:block;font-size:12px;word-break:break-all}#record h2{color:var(--green)}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.panel details{margin-top:12px}.panel summary{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}.tabs{gap:16px;font-size:14px}.panel{padding:17px}.line{font-size:13px}.pair{gap:8px}.panel label{min-width:0}main.wrap{padding-top:25px}}@media print{body{background:white}header,footer,main>*:not(#verify),#verify>*:not(#record),#record button{display:none!important}#verify{display:block}main.wrap{padding:0;width:100%}#record{border:0;padding:0}}
 </style>
-<header><div class="wrap bar"><a class="logo" href="./?v=05" aria-label="ProofBIM home"><svg viewBox="0 0 40 42" width="36" height="39" fill="none" stroke="currentColor" stroke-width="3.1"><path d="M3 12 20 2l17 10v18L20 40 3 30zM3 12l17 10 17-10M20 22v18M11 17v-5l9-5 9 5-9 5" stroke-linejoin="round"/><path stroke="#126bfa" stroke-width="4" d="m24 27 4 3 10-13"/></svg>ProofBIM</a><nav><a href="./?v=05#workflow">How it works</a><a href="./?v=05#scope">Scope</a><a href="review.html#verify">Verify proof</a></nav><a class="btn dark" href="review.html">Open workspace <span>↗</span></a></div></header>
+<header><div class="wrap bar"><a class="logo" href="./?v=06" aria-label="ProofBIM home"><svg viewBox="0 0 40 42" width="36" height="39" fill="none" stroke="currentColor" stroke-width="3.1"><path d="M3 12 20 2l17 10v18L20 40 3 30zM3 12l17 10 17-10M20 22v18M11 17v-5l9-5 9 5-9 5" stroke-linejoin="round"/><path stroke="#126bfa" stroke-width="4" d="m24 27 4 3 10-13"/></svg>ProofBIM</a><nav><a href="./?v=06#workflow">How it works</a><a href="./?v=06#why">Why a proof</a><a href="./?v=06#scope">Scope</a><a href="review.html#verify">Verify proof</a></nav><a class="btn dark" href="review.html">Open workspace <span>↗</span></a></div></header>
 
 <main class="wrap">
 <div class="eyebrow"><i></i> Review workspace</div>
 <h1 id="heading"></h1>
 <div class="tabs"><a href="#brief">01 &nbsp;Brief</a><a href="#model">02 &nbsp;Model</a><a href="#verify">03 &nbsp;Verify</a></div>
 <section id="brief" class="grid">
-<form class="panel" id="spec"><small>Developer / Create request</small><h2>Set the building envelope</h2>
-<p>Each download creates a unique request. Keep one copy and send that same file to every design team.</p>
-<label>Project reference<input id="ref" required maxlength="80" value="Riverside House / 01"></label>
+<form class="panel" id="spec"><div class="tools"><small>Customer / Create request</small><div class="switch" id="briefKind"><button type="button" id="bayBrief">Equipment</button><button type="button" id="siteBrief">Building</button></div></div><h2 id="briefTitle"></h2>
+<p>Each download creates a unique request. Keep one copy and send that same file to every <span id="recipient"></span>. The brief is public. Only the model stays private.</p>
+<label>Project reference<input id="ref" required maxlength="80" value="Data hall 2 / Bay 07"></label>
 <div class="pair" id="dimensions"></div>
-<p class="muted">Metres, to 1 cm. Place the origin at the centre of the rectangular site. Each setback must stop short of the centre.</p>
+<p class="muted" id="briefHelp"></p>
 <div class="note" id="briefError" role="alert"></div>
 <div class="actions"><button class="btn blue">Download brief ↓</button><button class="btn" type="button" id="reset">Reset</button></div>
 </form>
-<div class="panel"><small>Site plan / North up</small><h2 id="area"></h2><canvas id="plan" aria-label="Site plan showing the buildable rectangle"></canvas><p id="planText"></p>
+<div class="panel"><small id="planTitle"></small><h2 id="area"></h2><canvas id="plan" aria-label="Plan showing the permitted footprint and the clearances around it"></canvas><p id="planText"></p>
 <div class="note" id="sent" role="status"></div><a class="btn controls" id="use" href="#model" hidden>Use this brief →</a>
 </div></section>
 <section id="model" class="grid" hidden><div>
-<div class="panel"><div class="tools"><small id="refName"></small><button class="btn" id="demo">Reset demo</button></div>
+<div class="panel"><div class="tools"><small id="refName"></small><div class="tools"><div class="switch" id="examples"><button id="bayDemo">Equipment</button><button id="siteDemo">Building</button></div><button class="btn" id="demo">Reset demo</button></div></div>
 <h2 id="modelName"></h2><p id="subtitle"></p>
 <div class="tools controls"><div class="switch" id="versions"><button id="first">Rev A</button><button id="second">Rev B</button></div><div class="switch"><button id="iso">3D</button><button id="flat">Plan</button></div></div>
-<canvas id="modelCanvas" aria-label="Model and permitted building envelope"></canvas>
+<canvas id="modelCanvas" aria-label="Model, permitted space and clearances"></canvas>
 <p id="summary"></p><div id="advice" class="note"></div>
-<button id="fix" class="btn controls" hidden>Move 3 m west · View Rev B →</button></div>
-<div class="panel" id="load"><h2>Check your own export</h2><p>Load the client's JSON brief and a non-confidential OBJ. Both files stay in this browser.</p>
+<button id="fix" class="btn controls" hidden></button></div>
+<div class="panel" id="load"><h2>Check your own export</h2><p>Load the customer's JSON brief and a non-confidential OBJ. Both files stay in this browser.</p>
 <label>Original brief<input type="file" accept=".json" id="requestFile"></label>
-<label>Massing model<input type="file" accept=".obj" id="obj"></label>
+<label>Model<input type="file" accept=".obj" id="obj"></label>
 <div class="pair"><label>Units<select id="unit"><option value="1">Metres</option><option value=".01">Centimetres</option><option value=".001">Millimetres</option></select></label><label>Up axis<select id="up"><option>Z</option><option>Y</option></select></label></div>
 <div class="note error" id="loadError" role="alert"></div>
-<details><summary>Export from 3ds Max</summary><p>Use a single massing OBJ without terrain, planting or context. Apply transforms before export. Centre the site at (0, 0, 0), +X east, +Y north, Z above the agreed datum. Y-up converts to (X, −Z, Y). No automatic centring. All vertices count, including unused ones. Up to 12 MB, 150,000 vertices and 250,000 triangles. The preview samples large meshes.</p><a href="Example.obj" download>Download sample OBJ ↓</a></details></div>
+<details><summary>Export from 3ds Max</summary><p>Export the unit alone, without the room, terrain or context. Apply transforms before export. The centre of the bay or site is (0, 0, 0). +X is right or east, +Y is rear or north, Z is height above the agreed floor level or datum. Y-up converts to (X, −Z, Y). No automatic centring. All vertices count, including unused ones. Up to 12 MB, 150,000 vertices and 250,000 triangles. The preview samples large meshes.</p><a href="Example.obj" download>Download building sample OBJ ↓</a></details></div>
 </div>
 <div><div class="panel"><small>Local check / metres</small><h2 id="state" role="status"></h2><div id="metrics"></div><div class="actions"><button class="btn" id="copyBrief">Save current brief ↓</button></div></div>
-<div class="panel"><small>Architect / Submission</small><h2>Prepare a proof</h2>
+<div class="panel"><small>Supplier / Submission</small><h2>Prepare a proof</h2>
 <p>Register this model ID with the reviewer through a separate trusted channel before sending the proof. It changes when you reload the model.</p>
 <div class="actions"><button class="btn blue" id="bind">Create model ID</button></div>
 <div id="bound" hidden><label>Model ID<input readonly id="mid"></label><div class="actions"><button class="btn" id="copy">Copy ID</button><button class="btn blue" id="prove">Generate proof</button></div></div>
@@ -57,25 +58,41 @@ body{background:var(--paper)}main.wrap{padding:40px 0 64px;max-width:1160px}h1{f
 <div class="panel" id="record"><small>ProofBIM / Review record</small><div id="receipt"><h3>Awaiting submission</h3><p>After verification you can print a record of the agreed limits, model ID and result.</p></div><button class="btn controls" id="print" hidden>Print / Save PDF</button></div>
 </section>
 <p class="muted">Experimental, unaudited software. Use non-confidential examples only. The proof covers 3–256 committed vertices rounded to millimetres. It does not establish model completeness, survey accuracy or regulatory compliance.</p>
-</main><footer><div class="wrap bar"><b>ProofBIM &nbsp; / &nbsp; Research prototype 0.5</b><a href="ProofBIM-MVP.html">Srpski demo</a><a href="Verifier.html?v=04">Legacy verifier</a><a href="https://github.com/dragan2234/proofbim">GitHub ↗</a></div></footer>
+</main><footer><div class="wrap bar"><b>ProofBIM &nbsp; / &nbsp; Research prototype 0.6</b><a href="ProofBIM-MVP.html">Srpski demo</a><a href="Verifier.html?v=04">Legacy verifier</a><a href="https://github.com/dragan2234/proofbim">GitHub ↗</a></div></footer>
 
-<script>function sample(){return {format:'ProofBIM/brief/v1',request:'beef0123456789ab0123456789abcdef',ref:'Riverside House / 01',width:40000,depth:30000,height:25000,east:5000,west:4000,north:4000,south:6000}}
-function building(ok){
- const x=ok?3:6,v=[]
- for(let [w,d,z,t,dx,dy] of [[24,15,0,15.6,0,0],[18,12,15.6,22.2,-1,-.5],[8,6,22.2,23.6,-2,-1]])
- for(let h of [z,t])for(let [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])v.push([x+dx+a*w/2,dy+b*d/2,h])
- return v
+<script>// Shared scenes and canvas drawing. Both examples are fictional.
+// +X right / east, +Y rear / north, Z up. The camera looks from the front right.
+function sample(kind='equipment'){
+ return kind==='building'
+  ?{format:'ProofBIM/brief/v1',request:'beef0123456789ab0123456789abcdef',ref:'Riverside House / 01',width:40000,depth:30000,height:25000,east:5000,west:4000,north:4000,south:6000}
+  :{format:'ProofBIM/brief/v1',request:'c001cafe0123456789abcdef01234567',ref:'Data hall 2 / Bay 07',width:4800,depth:3600,height:2800,east:900,west:600,north:800,south:1200}
 }
-function paint(c,b,v,f,demo,hero=false,plan=false){
+// Each box is [x0,x1,y0,y1,z0,z1] in metres and adds eight vertices.
+const boxes=list=>list.flatMap(([x,X,y,Y,z,Z])=>[z,Z].flatMap(h=>[[x,y,h],[X,y,h],[X,Y,h],[x,Y,h]]))
+function building(ok){
+ const x=ok?3:6
+ return boxes([[24,15,0,15.6,0,0],[18,12,15.6,22.2,-1,-.5],[8,6,22.2,23.6,-2,-1]]
+  .map(([w,d,z,t,dx,dy])=>[x+dx-w/2,x+dx+w/2,dy-d/2,dy+d/2,z,t]))
+}
+// Cabinet, fan deck and pipe connection box. Rev A mounts the box on the right
+// side, inside the service clearance. Rev B moves the same box to the roof.
+function equipment(ok){
+ return boxes([[-1.6,1.2,-.4,.8,0,2.1],[-1.4,.4,-.25,.65,2.1,2.4],
+  ok?[.5,1.15,-.1,.5,2.1,2.7]:[1.2,1.85,-.1,.5,.7,1.3]])
+}
+const demoModel=(kind,ok)=>kind==='building'?building(ok):equipment(ok)
+function paint(c,b,v,f,{scene='equipment',demo=false,hero=false,plan=false}={}){
  const g=c.getContext('2d'),r=Math.min(devicePixelRatio||1,2.5),W=c.clientWidth,H=c.clientHeight
  if(!W||!H)return
  c.width=W*r;c.height=H*r;g.scale(r,r)
+ const bay=scene==='equipment'
  const w=b.width/2000,l=b.depth/2000,h=b.height/1000,L=-w+b.west/1000,R=w-b.east/1000,T=-l+b.south/1000,B=l-b.north/1000
- const project=([x,y,z])=>plan?[x,-y,z]:[.844*x-.63*y,.31*x+.42*y-.91*z,x*.63+y*.844+z*.57]
+ const project=([x,y,z])=>plan?[x,-y,z]:[.844*x+.63*y,.31*x-.42*y-.91*z,x*.63-y*.844+z*.57]
  const rect=(x,y,X,Y,z=0)=>[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]]
  const plot=rect(-w,-l,w,l),top=rect(L,T,R,B,h),base=rect(L,T,R,B)
+ const walls=[[[-w,l,0],[w,l,0],[w,l,h],[-w,l,h]],[[-w,-l,0],[-w,l,0],[-w,l,h],[-w,-l,h]]]
  let x1=Infinity,x2=-Infinity,y1=Infinity,y2=-Infinity
- for(const p of [...plot,...top,...v]){
+ for(const p of [...plot,...top,...v,...(bay&&!plan?walls.flat():[])]){
   let [x,y]=project(p);x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y)
  }
  const scale=Math.min(W/(x2-x1)*(hero?.81:.82),H/(y2-y1)*.84)
@@ -85,23 +102,44 @@ function paint(c,b,v,f,demo,hero=false,plan=false){
   if(fill){g.fillStyle=fill;g.fill()}
   if(col){g.lineWidth=size;g.strokeStyle=col;g.setLineDash(dash);g.stroke();g.setLineDash([])}
  }
- const blue='#1965ef',red='#d84a18',ink='#657d97'
+ const blue='#1965ef',red='#d84a18',ink='#657d97',amber='#b87514'
  const bad=([x,y,z])=>x<L-1e-9||x>R+1e-9||y<T-1e-9||y>B+1e-9||z>h+1e-9
  const fail=v.some(bad),color=fail?red:blue
  if(hero){
+  const k=b.width/40000
   for(let i=-80;i<=80;i+=4){
-   path([[i,-80,0],[i,80,0]],null,'#cbdae873',.6)
-   path([[-80,i,0],[80,i,0]],null,'#cbdae873',.6)
+   path([[i*k,-80*k,0],[i*k,80*k,0]],null,'#cbdae873',.6)
+   path([[-80*k,i*k,0],[80*k,i*k,0]],null,'#cbdae873',.6)
   }
-  for(const p of [rect(-54,-15,-26,15),rect(-20,21,20,48),rect(26,-15,55,15),rect(-20,-42,20,-21)]){
-   path(p,'#f3f7fb99','#cad7e4');path(p.map(([x,y])=>[x+1,y+1,0]),null,'#d7e1ec')
+  for(const [x,y,X,Y] of [[-54,-15,-26,15],[-20,-48,20,-21],[26,-15,55,15],[-20,21,20,42]]){
+   const p=rect(x*k,y*k,X*k,Y*k)
+   path(p,'#f3f7fb99','#cad7e4');path(p.map(([x,y])=>[x+k,y+k,0]),null,'#d7e1ec')
   }
  }
  g.shadowColor='#2a466635';g.shadowBlur=19;g.shadowOffsetY=12
  path(plot,'#fff',ink);g.shadowColor='transparent';g.shadowOffsetY=g.shadowBlur=0
- path(base,'#e3ecfa',blue,1,[4,3])
+ // Clearance strips around the permitted footprint: front, rear, left, right.
+ const zones=[
+  ['Front',rect(-w,-l,w,T),b.south,v.some(p=>p[1]<T-1e-9)],['Rear',rect(-w,B,w,l),b.north,v.some(p=>p[1]>B+1e-9)],
+  ['Left',rect(-w,T,L,B),b.west,v.some(p=>p[0]<L-1e-9)],['Right',rect(R,T,w,B),b.east,v.some(p=>p[0]>R+1e-9)]
+ ].filter(z=>z[2]>0)
+ function hatch(poly,col){
+  g.save();g.beginPath();for(const p of poly)g.lineTo(...pt(p));g.closePath();g.clip()
+  const n=2*l,s=(w+l)/26
+  for(let x=-w-n;x<w;x+=s)path([[x,-l,0],[x+n,l,0]],null,col,1)
+  g.restore()
+ }
+ if(bay){
+  if(!plan){path(walls[0],'#eef3f8','#b4c4d4');path(walls[1],'#e3ebf3','#b4c4d4')}
+  if(b.width<=30000&&b.depth<=30000){
+   for(let x=-w+.6;x<w-1e-6;x+=.6)path([[x,-l,0],[x,l,0]],null,'#d5dfe9',.6)
+   for(let y=-l+.6;y<l-1e-6;y+=.6)path([[-w,y,0],[w,y,0]],null,'#d5dfe9',.6)
+  }
+  for(const [,poly,,hit] of zones){path(poly,hit?'#ffddcb':'#fdf1d8',hit?red:'#d9a441',.8);hatch(poly,hit?'#d84a1866':'#d9a44159')}
+ }
+ path(base,bay?'#e3ecfacc':'#e3ecfa',blue,1,[4,3])
  if(demo&&!plan){
-  path([[-9,-7,0],[14,-7,0],[19,7,0],[10,13,0],[-13,10,0]],'#25456925')
+  path((bay?[[-1.5,-.7],[1.05,-.7],[1.2,-.4],[1.2,.8],[-1.6,.8],[-1.75,-.45]]:[[-9,7],[14,7],[19,-7],[10,-13],[-13,-10]]).map(p=>[...p,0]),'#25456925')
   for(let i=0;i<4;i++)path([base[i],top[i]],null,'#3478e5a6',1,[4,4])
   path(top,'#528ffc09',blue,1,[5,4])
  }
@@ -115,14 +153,18 @@ function paint(c,b,v,f,demo,hero=false,plan=false){
    g.fillStyle=['#72896d','#8ea486','#a7bb93','#c2d1af'][Math.max(0,Math.min(3,Math.floor(1.6-M-u+Math.sin(k*3))))];g.fill()
   }
  }
- if(demo&&!plan)for(const [x,y,d] of [[-17,-10,1.25],[-17,-5,.93],[-17,7,1.35],[-17,11,1],[17,-11,1.3]])tree(x,y,d)
- if(demo){
+ // Visible walls of a box: side 0 is the front (-Y), side 1 is the right (+X).
+ const wall=([x,y,z],[X,Y,Z])=>(side,a,b,c,d,fill,edge,size=.45)=>{
+  const p=(t,h)=>side?[X,y+(Y-y)*t,h]:[x+(X-x)*t,y,h]
+  path([p(a,c),p(b,c),p(b,d),p(a,d)],fill,edge,size)
+ }
+ function drawBuilding(){
+  if(!plan)for(const [x,y,d] of [[-17,11,1],[-17,7,1.35],[17,11,1.3],[-17,-5,.93],[-17,-10,1.25]])tree(x,y,d)
   for(let i=0;i<v.length;i+=8){
    const [x,y,z]=v[i],[X,Y,Z]=v[i+6],warn=v.slice(i,i+8).some(bad)
    if(!plan)for(const side of [0,1]){
     const n=i===16?0:i===8?2:5,N=side?7:11
-    const p=(t,h)=>side?[X,y+(Y-y)*t,h]:[x+(X-x)*t,Y,h]
-    const face=(a,b,c,d,fill,edge)=>path([p(a,c),p(b,c),p(b,d),p(a,d)],fill,edge,.45)
+    const paintFace=wall(v[i],v[i+6]),face=(...a)=>paintFace(side,...a)
     face(0,1,z,Z,side?'#9cabb7':'#e1e5e8','#657584')
     for(let j=0;j<n;j++){
      let a=z+j*(Z-z)/n,t=a+(Z-z)/n
@@ -142,8 +184,64 @@ function paint(c,b,v,f,demo,hero=false,plan=false){
    path(rect(x+.45,y+.45,X-.45,Y-.45,Z),'#e5ebef','#acbbc6',.6)
    if(i===16)for(let k=0;k<5;k++)path(rect(x+1+k*1.24,y+1,x+2+k*1.24,Y-1,Z),'#b8cad3','#8299aa',.4)
   }
-  if(!plan)for(const [x,y,d] of [[-12,12,1.3],[-8,12,1],[13,12,1.1],[17,10,1.28]])tree(x,y,d)
- }else{
+  if(!plan)for(const [x,y,d] of [[13,-12,1.1],[17,-10,1.28],[-8,-12,1],[-12,-12,1.3]])tree(x,y,d)
+ }
+ function drawEquipment(){
+  const ring=(at,n=28)=>Array.from({length:n},(_,i)=>at(Math.cos(i*2*Math.PI/n),Math.sin(i*2*Math.PI/n)))
+  const flat=(x,y,z,r)=>ring((a,b)=>[x+a*r,y+b*r,z]),upright=(x,y,z,r)=>ring((a,b)=>[x,y+a*r,z+b*r])
+  const [cab,deck,conn]=[0,8,16].map(i=>({a:v[i],b:v[i+6],warn:v.slice(i,i+8).some(bad)}))
+  const line='#5d7183'
+  function shell(m,front,side,lid){
+   const p=wall(m.a,m.b),edge=m.warn?red:line,s=m.warn?1.4:.8
+   if(!plan){p(0,0,1,m.a[2],m.b[2],front,edge,s);p(1,0,1,m.a[2],m.b[2],side,edge,s)}
+   path(rect(m.a[0],m.a[1],m.b[0],m.b[1],m.b[2]),lid,edge,s)
+   return p
+  }
+  const p=shell(cab,'#e6ebf0','#a9b7c4','#f5f8fa')
+  const doors=3,width=(cab.b[0]-cab.a[0])/doors
+  if(plan)for(let i=0;i<doors;i++){
+   // Door swings show why the front clearance exists.
+   const x=cab.a[0]+i*width,y=cab.a[1],arc=Array.from({length:13},(_,k)=>[x+Math.cos(k*Math.PI/24)*width,y-Math.sin(k*Math.PI/24)*width,0])
+   for(let k=1;k<arc.length;k++)path([arc[k-1],arc[k]],null,line,.8)
+   path([[x,y,0],[x,y-width,0]],null,line,1.4)
+  }else{
+   p(0,0,1,0,.12,'#33475a');p(1,0,1,0,.12,'#263748')
+   for(let i=0;i<doors;i++){
+    const a=i/doors+.012,d=(i+1)/doors-.012
+    p(0,a,d,.17,2.03,i===1?'#d5dde5':'#eff3f6','#8296a8',.7)
+    p(0,d-.03,d-.016,.95,1.25,'#2d4254')
+    if(i===1){
+     p(0,a+.05,d-.07,1.42,1.8,'#1c3144','#0f2131')
+     p(0,a+.07,a+.15,1.54,1.7,'#53c2a3');p(0,a+.17,d-.1,1.64,1.69,'#8fb5d6');p(0,a+.17,d-.13,1.54,1.58,'#5f86a8')
+     for(let k=0;k<5;k++)p(0,a+.05,d-.07,.34+k*.09,.375+k*.09,'#8fa2b3')
+    }else for(let k=0;k<17;k++)p(0,a+.035,d-.055,.3+k*.095,.345+k*.095,'#7f94a6')
+   }
+   for(const [a,d] of [[.06,.48],[.52,.94]]){
+    p(1,a,d,.2,1.98,'#98a8b7','#73889b',.7)
+    for(let k=0;k<6;k++)p(1,a+.05,d-.05,1.55+k*.055,1.575+k*.055,'#6d8295')
+   }
+  }
+  shell(deck,'#c3ced8','#8496a7','#e3e9ee')
+  const y=(deck.a[1]+deck.b[1])/2,step=(deck.b[0]-deck.a[0])/2,z=deck.b[2]
+  for(const x of [deck.a[0]+step/2,deck.a[0]+step*1.5]){
+   path(flat(x,y,z,.37),'#41586c','#2a3e50',1);path(flat(x,y,z,.33),'#24394b')
+   for(let k=0;k<7;k++){
+    const t=k*2*Math.PI/7,q=(r,s)=>[x+Math.cos(t+s)*r,y+Math.sin(t+s)*r,z]
+    path([q(.08,0),q(.32,.12),q(.32,.55),q(.08,.5)],'#8ba0b2')
+   }
+   path(flat(x,y,z,.09),'#d9e1e8','#2a3e50',.6)
+   for(const r of [.18,.27])path(flat(x,y,z,r),null,'#dfe7ee80',.6)
+  }
+  const box=conn.warn?['#f7c4ad','#e79a78','#fbdccd']:['#ccd9e4','#8fa5b8','#e8eff5']
+  shell(conn,...box)
+  const [ax,ay,az]=conn.a,[bx,by,bz]=conn.b,roof=az>=cab.b[2]
+  for(const t of [.29,.71])for(const [r,fill] of [[.115,'#54697c'],[.07,t<.5?'#c46a43':'#3f7fb8']]){
+   if(roof||plan)path(flat(ax+(bx-ax)*(plan&&!roof?.5:t),plan&&!roof?ay+(by-ay)*t:(ay+by)/2,bz,r),fill,'#2f4456',.7)
+   else path(upright(bx,ay+(by-ay)*t,(az+bz)/2,r),fill,'#2f4456',.7)
+  }
+ }
+ if(demo)bay?drawEquipment():drawBuilding()
+ else{
   const faces=[],stride=Math.max(1,Math.ceil(f.length/20000))
   for(let i=0;i<f.length;i+=stride){
    const a=f[i].map(j=>v[j]);faces.push([a.reduce((s,p)=>s+project(p)[2],0),a])
@@ -152,7 +250,7 @@ function paint(c,b,v,f,demo,hero=false,plan=false){
   for(const [,a] of faces)path(a,a.some(bad)?'#f5a27f':'#adbfce','#667f95',.5)
  }
  path(top,null,blue,1.3,[6,4])
- if(!plan)for(let j of [1,2,3])path([top[j],base[j]],null,blue,1.2,[5,4])
+ if(!plan)for(let j of [0,1,2])path([top[j],base[j]],null,blue,1.2,[5,4])
  if(fail)for(let j=0;j<v.length;j+=Math.ceil(v.length/1500))if(bad(v[j])){let [x,y]=pt(v[j]);g.fillStyle=red;g.fillRect(x-2,y-2,4,4)}
  function label(p,text,dx,dy,col){
   let [x,y]=pt(p);g.font='bold '+(W<460?10:12)+'px monospace'
@@ -161,9 +259,21 @@ function paint(c,b,v,f,demo,hero=false,plan=false){
   g.fillStyle=col;g.fillRect(a-d,t-11,2*d,22)
   g.fillStyle='white';g.textAlign='center';g.textBaseline='middle';g.fillText(text,a,t+1)
  }
- if(!plan)label(top[0],h+' m MAX',0,-10,blue)
- label(plan?plot[1]:plot[2],w*2+' × '+l*2+' m',0,19,'#243c55')
- if(demo)label([v[1][0],-7.5,0],(w-v[1][0])+' m EAST',W*.075,0,color)
+ const metres=n=>Number(n.toFixed(3))+' m'
+ if(bay)for(const [name,poly,size,hit] of zones){
+  if(!plan&&name==='Rear')continue
+  const mid=poly[0].map((_,k)=>poly.reduce((s,p)=>s+p[k],0)/4)
+  // Amber labels show the required clearance. The right side shows the measured gap.
+  if(demo&&name==='Right'){
+   const x=Math.max(...v.map(p=>p[0])),y=plan?.2:T
+   path([[x,y,0],[w,y,0]],null,color,2)
+   for(const k of [x,w])path([[k,y-.08,0],[k,y+.08,0]],null,color,2)
+   label([(x+w)/2,plan?-.32:y,0],'RIGHT '+metres(w-x),plan?0:W*.03,plan?0:16,color)
+  }else label(mid,name.toUpperCase()+(W<460?'':' ≥ '+metres(size/1000)),0,0,hit?red:amber)
+ }
+ if(!plan)label(top[3],h+' m MAX',0,-10,blue)
+ label(plot[1],w*2+' × '+l*2+' m',0,19,'#243c55')
+ if(demo&&!bay)label([v[1][0],0,0],(w-v[1][0])+' m EAST',W*.075,0,color)
 }
 
 /*The MIT License (MIT)
@@ -980,8 +1090,30 @@ function parseOBJ(s,scale,axis){
  return [v,f]
 }
 
-const $=id=>document.getElementById(id),names=['Height','East','West','North','South']
-const text=(id,t)=>$(id).textContent=t
+const $=id=>document.getElementById(id)
+// The brief format is the same for both examples. Only the wording differs.
+const scenes={
+ equipment:{
+  names:['Height','Right clearance (+X)','Left clearance (−X)','Rear clearance (+Y)','Front clearance (−Y)'],
+  inputs:['Bay width · X','Bay depth · Y','Maximum height','Left clearance','Right clearance','Front clearance','Rear clearance'],
+  title:'Set the bay limits',recipient:'supplier',space:'Bay',plan:'Bay plan / Front at the bottom',free:' for the unit',
+  help:'Metres, to 1 cm. The origin is the centre of the bay at floor level. Each clearance must stop short of the centre.',
+  hint:'Blue marks the permitted footprint. Amber marks the service clearances.',
+  model:'Cooling unit CU-07',fix:'Move the pipe box to the roof · View Rev B →',
+  detail:'Fictional example. Doors, fans and pipe connections are illustrative. Only the box vertices are checked.'},
+ building:{
+  names:['Height','East setback (+X)','West setback (−X)','North setback (+Y)','South setback (−Y)'],
+  inputs:['Width · E–W','Depth · N–S','Height cap','West setback','East setback','South setback','North setback'],
+  title:'Set the building envelope',recipient:'design team',space:'Site',plan:'Site plan / North up',free:' buildable',
+  help:'Metres, to 1 cm. The origin is the centre of the rectangular site. Each setback must stop short of the centre.',
+  hint:'Blue marks the permitted footprint.',
+  model:'Riverside House',fix:'Move 3 m west · View Rev B →',
+  detail:'Fictional example. Windows and landscaping are illustrative. Only the massing vertices are checked.'}
+}
+const start=/[?&]example=building\b/.test(location.search||'')?'building':'equipment'
+let scene=start,briefScene=start
+const names=()=>scenes[scene].names
+const text=(id,t)=>{$(id).textContent=t},press=(id,on)=>$(id).setAttribute('aria-pressed',on)
 function note(id,t='',cls=''){text(id,t);$(id).className='note '+cls}
 function save(name,obj){
  const a=document.createElement('a')
@@ -997,35 +1129,43 @@ const keys=['width','depth','height','west','east','south','north']
 const fmt=n=>Number(n.toFixed(3))+' m'
 const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
 for(let [i,k] of keys.entries()){
- const l=document.createElement('label'),n=document.createElement('input')
- l.textContent=['Width · E–W','Depth · N–S','Height cap','West setback','East setback','South setback','North setback'][i]+' (m)'
+ const l=document.createElement('label'),t=document.createElement('span'),n=document.createElement('input')
+ t.id=k+'Label'
  Object.assign(n,{type:'number',required:true,min:i<3?'.01':'0',max:'500',step:'.01',id:k})
- l.append(n);$('dimensions').append(l)
+ l.append(t,n);$('dimensions').append(l)
 }
 let issued=null
 function draft(){
- const b=sample();b.ref=$('ref').value.trim()
+ const b=sample(briefScene);b.ref=$('ref').value.trim()
  for(let k of keys)b[k]=Math.round(Number($(k).value)*1000)
  return Proof.brief(b)
 }
 function plan(){
  try{
   const b=draft(),w=(b.width-b.east-b.west)/1000,d=(b.depth-b.north-b.south)/1000
-  note('briefError');text('area',fmt(w)+' × '+fmt(d)+' buildable')
-  text('planText','Site '+size(b)+' · Maximum elevation '+fmt(b.height/1000)+'. Blue marks the permitted footprint.')
-  $('plan').hidden=false;paint($('plan'),b,[],[],false,false,true)
- }catch{note('briefError','Check the project reference and dimensions. Use letters A–Z, numbers, spaces, /, dot, dash or underscore. Each setback must be less than half its site dimension.','error');$('plan').hidden=true;text('area','Invalid brief');text('planText','')}
+  note('briefError');text('area',fmt(w)+' × '+fmt(d)+scenes[briefScene].free)
+  text('planText',scenes[briefScene].space+' '+size(b)+' · Maximum height '+fmt(b.height/1000)+'. '+scenes[briefScene].hint)
+  $('plan').hidden=false;paint($('plan'),b,[],[],{scene:briefScene,plan:true})
+ }catch{note('briefError','Check the project reference and dimensions. Use letters A–Z, numbers, spaces, /, dot, dash or underscore. Each clearance must be less than half of its side.','error');$('plan').hidden=true;text('area','Invalid brief');text('planText','')}
 }
 function edit(){issued=null;$('use').hidden=true;note('sent');plan()}
-function reset(){const b=sample();$('ref').value=b.ref;for(let k of keys)$(k).value=b[k]/1000;edit()}
+function reset(){const b=sample(briefScene);$('ref').value=b.ref;for(let k of keys)$(k).value=b[k]/1000;edit()}
+function setBrief(name){
+ briefScene=name;const s=scenes[name]
+ press('bayBrief',name==='equipment');press('siteBrief',name==='building')
+ text('briefTitle',s.title);text('recipient',s.recipient);text('briefHelp',s.help);text('planTitle',s.plan)
+ for(let [i,k] of keys.entries())text(k+'Label',s.inputs[i]+' (m)')
+ reset()
+}
 $('spec').oninput=edit;$('reset').onclick=reset
+$('bayBrief').onclick=()=>setBrief('equipment');$('siteBrief').onclick=()=>setBrief('building')
 $('spec').onsubmit=e=>{
  e.preventDefault()
  try{issued={...draft(),request:uid()};save('Brief-'+issued.request+'.json',issued)
  note('sent','Request '+issued.request+' created. Keep this exact file. A new download creates a different request.','good');$('use').hidden=false}
  catch{plan()}
 }
-let V=[],F=[],b=sample(),demo=true,rev=false,flat=false,raw='',filename='',loading=0,job=0,checkJob=0,model,proof,eligible=false
+let V=[],F=[],b=sample(scene),demo=true,rev=false,flat=false,raw='',filename='',loading=0,job=0,checkJob=0,model,proof,eligible=false
 function invalidate(){
  job++;model=proof=null;eligible=false
  for(let k of ['bound','ready','progress','cancel'])$(k).hidden=true
@@ -1034,15 +1174,16 @@ function invalidate(){
 }
 function visualize(){
  if(!b||!V.length)return
- paint($('modelCanvas'),b,V,F,demo,false,flat)
- $('iso').setAttribute('aria-pressed',!flat);$('flat').setAttribute('aria-pressed',flat)
+ paint($('modelCanvas'),b,V,F,{scene,demo,plan:flat})
+ press('iso',!flat);press('flat',flat)
 }
 function update(){
  invalidate()
  $('versions').hidden=!demo;$('fix').hidden=true;$('modelCanvas').hidden=true
- $('first').setAttribute('aria-pressed',!rev);$('second').setAttribute('aria-pressed',rev)
- text('refName',b?b.ref:'Brief required');text('modelName',demo?'Riverside House · Rev '+(rev?'B':'A'):filename||'Load a model')
- text('subtitle',b?'Site '+size(b)+' · '+(demo?'Demo brief':'Request '+b.request):'Choose the original brief below.')
+ press('first',!rev);press('second',rev);press('bayDemo',demo&&scene==='equipment');press('siteDemo',demo&&scene==='building')
+ text('fix',scenes[scene].fix)
+ text('refName',b?b.ref:'Brief required');text('modelName',demo?scenes[scene].model+' · Rev '+(rev?'B':'A'):filename||'Load a model')
+ text('subtitle',b?scenes[scene].space+' '+size(b)+' · '+(demo?scenes[scene].detail:'Request '+b.request):'Choose the original brief below.')
  text('summary','');text('metrics','');text('state','Awaiting input');note('advice')
  $('copyBrief').disabled=!b
  if(!b||!V.length){note('advice','Select a brief and an OBJ below to start the local check.');return}
@@ -1055,28 +1196,29 @@ function update(){
   const delta=cap/1000-peak,bound=j===0?0:(k===0?b.width:b.depth)/2000
   const value=j===0?peak:bound-peak,target=j===0?cap/1000:bound-cap/1000
   const ok=delta>=-1e-9
-  metric($('metrics'),names[j]+' '+(j===0?'≤ ':'≥ ')+fmt(target),(ok?'✓ ':'× ')+fmt(value),ok?'':'fail')
-  if(!ok)failures.push(names[j]+(j?' setback short by ':' exceeds cap by ')+(-delta<.001?'<1 mm':fmt(-delta)))
+  metric($('metrics'),names()[j]+' '+(j===0?'≤ ':'≥ ')+fmt(target),(ok?'✓ ':'× ')+fmt(value),ok?'':'fail')
+  if(!ok)failures.push(names()[j].replace(/ \(.*/,'')+(j?' short by ':' exceeds the limit by ')+(-delta<.001?'<1 mm':fmt(-delta)))
  }
  text('state',failures.length?'Revision needed':'All five limits met')
  text('summary',V.length.toLocaleString('en')+' vertices · '+F.length.toLocaleString('en')+' triangles · Local preview only')
- note('advice',failures.length?failures.join('. ')+'.':'Within the brief. Generate a proof to share the result.',''+(failures.length?'error':'good'))
+ note('advice',failures.length?failures.join('. ')+'.':'Within the brief. Generate a proof to share the result.',(failures.length?'error':'good'))
  $('fix').hidden=!demo||rev
  eligible=!failures.length&&range&&V.length<=256
  $('bind').disabled=!eligible
  if(!eligible)note('info',failures.length?'Resolve the highlighted limits first.':!range?'A vertex is more than 1,048.575 m below the height cap.':'Local check only. Proofs support up to 256 vertices.','error')
 }
-function showDemo(ok){
- loading++;b=sample();demo=true;rev=ok;flat=false;filename=raw='';V=building(ok);F=[]
+function showDemo(ok,name=scene){
+ scene=name;loading++;b=sample(scene);demo=true;rev=ok;flat=false;filename=raw='';V=demoModel(scene,ok);F=[]
  for(let i=0;i<V.length;i+=8)for(const [a,c,d,e] of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])F.push([i+a,i+c,i+d],[i+a,i+d,i+e])
  $('requestFile').value=$('obj').value='';note('loadError');update()
 }
 $('first').onclick=$('demo').onclick=()=>showDemo(false)
 $('second').onclick=$('fix').onclick=()=>showDemo(true)
+$('bayDemo').onclick=()=>showDemo(false,'equipment');$('siteDemo').onclick=()=>showDemo(false,'building')
 $('iso').onclick=()=>{flat=false;visualize()};$('flat').onclick=()=>{flat=true;visualize()}
 $('copyBrief').onclick=()=>save('Brief-'+b.request+'.json',b)
 let ownBrief=null
-$('use').onclick=()=>{ownBrief=issued;$('requestFile').value='';loadInputs()}
+$('use').onclick=()=>{ownBrief=issued;scene=briefScene;$('requestFile').value='';loadInputs()}
 async function json(file,max){if(!file||file.size>max)throw Error();return JSON.parse(await file.text())}
 async function loadInputs(){
  const v=++loading
@@ -1114,7 +1256,7 @@ $('prove').onclick=async()=>{
  try{
   const result=await Proof.issue(model,b,(i,n)=>{
    if(t!==job)throw Error()
-   $('progress').value=i/n;note('info','Generating · '+names[Math.floor((i-1)*5/n)]+' · '+Math.round(i*100/n)+'%')
+   $('progress').value=i/n;note('info','Generating · '+names()[Math.floor((i-1)*5/n)]+' · '+Math.round(i*100/n)+'%')
   })
   if(t!==job)return
   proof=result;$('ready').hidden=false
@@ -1138,15 +1280,15 @@ async function verify(trial){
   if(t!==checkJob)return
   await Proof.review(p,id,brief,(i,n)=>{
    if(t!==checkJob)throw Error()
-   note('message',(trial?'Same-session test · ':'')+'Verifying '+names[Math.floor((i-1)*5/n)]+' · '+Math.round(i*100/n)+'%')
+   note('message',(trial?'Same-session test · ':'')+'Verifying '+names()[Math.floor((i-1)*5/n)]+' · '+Math.round(i*100/n)+'%')
   })
   if(t!==checkJob)return
   note('message',trial?'Verified using the current session. For independent review, use the original brief and a separately agreed ID.':'Proof verified for this request and model ID.','good')
   const el=$('receipt')
   el.innerHTML='<h2>✓ Five limits verified</h2><p></p>'
   el.querySelector('p').textContent=trial?'Same-session test · ID supplied by the model workspace':'File verification · ID supplied by reviewer'
-  metric(el,'Project',brief.ref);metric(el,'Site',size(brief));metric(el,'Vertices',p.C.length/3)
-  for(let [i,k] of ['height','east','west','north','south'].entries())metric(el,names[i],(i?'≥ ':'≤ ')+fmt(brief[k]/1000))
+  metric(el,'Project',brief.ref);metric(el,scenes[scene].space,size(brief));metric(el,'Vertices',p.C.length/3)
+  for(let [i,k] of ['height','east','west','north','south'].entries())metric(el,names()[i],(i?'≥ ':'≤ ')+fmt(brief[k]/1000))
   for(let [k,value] of [['Request',brief.request],['Model ID',id],['Brief SHA-256',p.request],['Local check time (UTC)',new Date().toISOString()]]){
    const x=document.createElement('code');x.textContent=k+' · '+value;x.style.marginTop='12px';el.append(x)
   }
@@ -1162,12 +1304,12 @@ function route(){
  const current=['brief','model','verify'].includes(location.hash.slice(1))?location.hash.slice(1):'brief'
  for(const id of ['brief','model','verify'])$(id).hidden=id!==current
  for(const link of document.querySelectorAll('.tabs a'))link.toggleAttribute('aria-current',link.hash==='#'+current)
- text('heading',{brief:'Create a project brief',model:'Check a design',verify:'Review a proof'}[current])
+ text('heading',{brief:'Create a brief',model:'Check a model',verify:'Review a proof'}[current])
  if(current==='model')visualize()
  if(current==='brief')plan()
  if(current!=='verify')clearResult()
  window.scrollTo(0,0)
 }
 window.onhashchange=route;window.onresize=()=>{if(!$('model').hidden)visualize();if(!$('brief').hidden)plan()}
-reset();showDemo(false);route()
+setBrief(briefScene);showDemo(false);route()
 </script></html>

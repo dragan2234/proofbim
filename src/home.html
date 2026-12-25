@@ -1,36 +1,46 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM — Private building envelope checks</title>
-<meta name="description" content="Check a concept design against a client's height and setback limits. Share a verifiable proof while keeping your OBJ file local.">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofBIM · Check that equipment fits before you get the model</title>
+<meta name="description" content="Set your bay size, height limit and service clearances. A supplier shows that a private 3D model meets them, and you check the same model again at handover.">
 <style>COMMON_CSS</style>
 SITE_NAV
 <main><div class="hero"><div class="wrap split">
-<div class="intro"><div class="eyebrow"><i></i> Private design review</div>
-<h1>Prove the fit.<br>Keep the model.</h1>
-<p>Show a client that your design meets their height and setback limits without handing over the 3D file.</p>
+<div class="intro"><div class="eyebrow"><i></i> Equipment fit checks</div>
+<h1>Know it fits before you get the model.</h1>
+<p>Set your bay size, height limit and service clearances. Suppliers show that their private 3D model meets all five limits. At handover, you check that the model you receive is the same one.</p>
 <div class="actions"><a class="btn blue" href="review.html#model">Try the demo <span>→</span></a><a class="btn" href="review.html#brief">Create a brief</a></div>
+<p class="caution">Experimental and unaudited. Use non-confidential files only.</p>
 </div>
-<figure><canvas id="drawing" role="img" aria-label="Axonometric drawing of a terraced building inside a blue construction envelope"></canvas>
-<figcaption><div><b>Riverside House</b> <small> / Concept review</small></div><div class="switch"><button id="a">Rev A</button><button id="b" aria-pressed="true">Rev B</button></div></figcaption>
+<figure><canvas id="drawing" role="img" aria-label="Drawing of a cooling unit in a data center bay, with its service clearances marked on the floor and a dashed blue outline showing the permitted space"></canvas>
+<figcaption><div><b>Cooling unit CU-07</b> <small> / Fictional example</small></div><div class="switch"><button id="a">Rev A</button><button id="b" aria-pressed="true">Rev B</button></div></figcaption>
 <div class="result" id="outcome" aria-live="polite"></div></figure>
 </div></div>
-<section id="workflow" class="wrap pad"><div class="eyebrow"><i></i> How it works</div><h2>From project brief to verified result</h2>
-<div class="steps"><div><small>01 &nbsp; / &nbsp; Developer</small><h3>Define the limits</h3><p>Set the plot size, maximum elevation and four setbacks. Send the brief to the shortlisted design teams.</p><a href="review.html#brief">Create brief →</a></div>
-<div><small>02 &nbsp; / &nbsp; Architect</small><h3>Check the proposal</h3><p>Load an OBJ locally. See which side crosses the boundary, revise the design and generate a proof for the agreed model ID.</p><a href="review.html#model">Check model →</a></div>
-<div><small>03 &nbsp; / &nbsp; Reviewer</small><h3>Verify the submission</h3><p>Use your original brief, the agreed ID and the proof. Print a review record without receiving the geometry.</p><a href="review.html#verify">Verify proof →</a></div></div></section>
+<section id="workflow" class="wrap pad"><div class="eyebrow"><i></i> How it works</div><h2>From bay limits to handover</h2>
+<div class="steps four"><div><small>01 &nbsp; / &nbsp; Customer</small><h3>Set the limits</h3><p>Enter the bay width and depth, the maximum height and four service clearances. Send the same brief to every supplier.</p><a href="review.html#brief">Create brief →</a></div>
+<div><small>02 &nbsp; / &nbsp; Supplier</small><h3>Check the unit</h3><p>Load an OBJ in the browser. See which clearance is blocked, revise the unit, then generate a proof for the agreed model ID.</p><a href="review.html#model">Check model →</a></div>
+<div><small>03 &nbsp; / &nbsp; Reviewer</small><h3>Verify the fit</h3><p>Use your original brief, the agreed ID and the proof. Print a record of the result. The 3D file stays with the supplier.</p><a href="review.html#verify">Verify proof →</a></div>
+<div><small>04 &nbsp; / &nbsp; Handover</small><h3>Check the delivery</h3><p>When the model is delivered, recompute its ID and compare it with the one you agreed. A changed model gives a different ID.</p><a href="review.html#handover">Check handover →</a></div></div></section>
+<section id="why" class="wrap scope"><div><div class="eyebrow"><i></i> Why a proof</div><h2>Why not just send the outer dimensions?</h2></div>
+<div class="answer"><p><b>For a simple box, dimensions may be enough.</b> If width, depth and height settle the question, ask for those.</p>
+<p>Equipment is often not a simple box. Pipe connections, door handles and roof units stick out, and designs change after the quote. A dimension sheet doesn't tell you which version of the model it describes.</p>
+<p><b>The proof ties the result to one specific model.</b> It covers every vertex in the supplier's export and is bound to that model's ID. You can check the same ID again at handover, when the supplier gives you the file.</p></div></section>
+<section id="examples" class="wrap scope"><div><div class="eyebrow"><i></i> Second example</div><h2>Also for a building envelope</h2></div>
+<div class="answer"><p>The same five limits describe a rectangular plot: a height cap and four setbacks. Riverside House is a fictional concept design that starts 3 m too close to its east boundary.</p>
+<div class="actions"><a class="btn" href="review.html?example=building#model">Open the building example <span>→</span></a></div></div></section>
 <section class="wrap scope" id="scope"><div><div class="eyebrow"><i></i> Scope & privacy</div><h2>Before you share</h2></div><div>
-<details open><summary>What does the proof establish?</summary><p>The committed vertices, rounded to millimetres, meet five limits for a rectangular site. The brief determines the limits. This prototype cannot establish model completeness, authorship, actual site alignment or regulatory approval.</p></details>
-<details><summary>What does the reviewer receive?</summary><p>A proof reveals the vertex count and can be linked to its model ID and brief. It contains no raw vertex coordinates, materials or textures. Agree on the ID independently before review. Otherwise the submitter can substitute a different model.</p></details>
-<details><summary>Can I use a full BIM project?</summary><p>Use a non-confidential OBJ massing export. Local checks support up to 150,000 vertices and proofs support 3–256. A simplified export proves only that export. The experimental protocol has not been independently audited.</p></details>
+<details open><summary>What does the proof establish?</summary><p>The committed vertices, rounded to millimetres, meet five limits for a rectangular bay or site. The brief determines the limits. This prototype cannot establish model completeness, authorship, actual placement on site or regulatory approval.</p></details>
+<details><summary>What is private and what is public?</summary><p>Only the model is private. The brief is public: every supplier receives it and each proof is bound to it. A proof also reveals the vertex count and can be linked to its model ID and brief. It contains no raw vertex coordinates, materials or textures.</p></details>
+<details><summary>Why does the model ID have to be agreed first?</summary><p>Agree on the ID through a separate channel before review. Otherwise the supplier can substitute a different model.</p></details>
+<details><summary>What does the handover check show?</summary><p>That the delivered OBJ reproduces the agreed model ID, with coordinates compared after rounding to millimetres. It needs the supplier's private opening file and reveals the model to whoever runs the check. A match does not prove that the physical product was built to the model.</p></details>
+<details><summary>Can I use a full BIM project?</summary><p>Use a non-confidential, simplified OBJ export. Local checks support up to 150,000 vertices and proofs support 3–256. A simplified export proves only that export. The experimental protocol has not been independently audited.</p></details>
 </div></section></main>
 SITE_FOOTER
 <script>DRAW_JS
 const a=document.querySelector('#a'),b=document.querySelector('#b'),o=document.querySelector('#outcome')
 let pass=true
 function render(){
- const brief=sample(),v=building(pass)
- paint(document.querySelector('canvas'),brief,v,[],true,true)
+ paint(document.querySelector('canvas'),sample(),equipment(pass),[],{demo:true,hero:true})
  a.setAttribute('aria-pressed',!pass);b.setAttribute('aria-pressed',pass)
  o.className='result '+(pass?'':'fail')
- o.textContent=pass?'✓  All five limits met  ·  Local preview':'East setback short by 3 m  ·  Local preview'
+ o.textContent=pass?'✓  All five limits met  ·  Local preview':'Right clearance short by 0.35 m  ·  Local preview'
 }
 a.onclick=()=>{pass=false;render()};b.onclick=()=>{pass=true;render()};window.onresize=render;render()
 </script></html>

@@ -10,7 +10,12 @@ function runtime(path){
  return {run,get}
 }
 ;(async()=>{
- const {run,get}=runtime('ProofBIM-MVP.html'),v=runtime('Verifier.html')
+ // Pass demo, samples or edges to run one independent part. Without it all parts run.
+ const part=process.argv[2]
+ assert([undefined,'demo','samples','edges'].includes(part))
+ const {run,get}=runtime('ProofBIM-MVP.html'),v=runtime('Verifier.html'),verify=v.run('Proof.verify')
+ const sample=JSON.parse(fs.readFileSync('Example-proof.json','utf8'))
+ if(!part||part==='demo'){
  assert.equal(run('V.length'),24)
  assert.equal(run('report.pass'),true)
  get('tall').onclick()
@@ -45,7 +50,6 @@ function runtime(path){
  await get('generate').onclick()
  const p=JSON.parse(run('JSON.stringify(artifact)'))
  assert.deepEqual(Object.keys(p),['format','h','d','mesh','C','rows'])
- const verify=v.run('Proof.verify')
  assert(await verify(p,id,24000,5000))
  v.get('#proof').files=[{size:JSON.stringify(p).length,text:async()=>JSON.stringify(p)}]
  v.get('#d').value=5;v.get('#h').value=24;v.get('#id').value=id
@@ -56,11 +60,15 @@ function runtime(path){
  await assert.rejects(verify(p,'0'.repeat(64),24000,5000))
  for(const change of [x=>x.rows.pop(),x=>x.C.reverse(),x=>x.rows[0][0][0][1]='0'.repeat(64),x=>x.rows[0].reverse(),x=>x.mesh='0'.repeat(64),x=>x.h=25000]){
  let copy=structuredClone(p);change(copy);await assert.rejects(verify(copy,id,copy.h,5000))}
- const sample=JSON.parse(fs.readFileSync('Example-proof.json','utf8'))
- assert(await v.run('Proof.legacy')(sample,fs.readFileSync('Example-ID.txt','utf8').trim(),24000))
-
  await assert.rejects(verify(sample,id,24000,5000))
+ console.log('Passed',get('msg').textContent,id)
+ }
+ if(!part||part==='samples'){
+ assert(await v.run('Proof.legacy')(sample,fs.readFileSync('Example-ID.txt','utf8').trim(),24000))
  assert(await verify(JSON.parse(fs.readFileSync('Parcel-proof.json')),fs.readFileSync('Parcel-ID.txt','utf8').trim(),24000,5000))
+ console.log('Passed samples')
+ }
+ if(!part||part==='edges'){
  const api=run('Proof'),vertices=[[-15,-10,0],[15,10,24],[0,0,1]]
  const m=await api.commit(vertices,[[0,1,2]])
  assert(await verify(await api.prove(m,24000,5000),m.id,24000,5000))
@@ -68,5 +76,6 @@ function runtime(path){
  const vv=structuredClone(vertices);vv[i][k]+=delta/1000
  await assert.rejects(api.prove(await api.commit(vv,[[0,1,2]]),24000,5000))
  }
- console.log('Passed',get('msg').textContent,id)
+ console.log('Passed edges')
+ }
 })()

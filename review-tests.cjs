@@ -1,22 +1,39 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-function app(){
- const elements={}
- const elem=()=>({clientWidth:600,clientHeight:400,files:[],style:{},setAttribute(){},append(){},reset(){},querySelector:()=>elem(),getContext:()=>new Proxy({},{get:(_,k)=>k==='measureText'?()=>({width:48}):()=>{}})})
- const get=id=>elements[id]??=elem()
- const ctx={console,crypto,performance,TextEncoder,Uint8Array,location:{hash:'#model'},window:{scrollTo(){}},setTimeout,devicePixelRatio:1,document:{createElement:elem,querySelectorAll:()=>[],getElementById:get}}
- vm.createContext(ctx)
- const run=s=>vm.runInContext(s,ctx)
- run(fs.readFileSync('review.html','utf8').split('<script>')[1].split('</script>')[0])
- return {get,run}
-}
+const fs=require('node:fs'),assert=require('node:assert/strict'),app=require('./test-app.cjs'),{file}=app
 ;(async()=>{
- const {get,run}=app()
+ // Equipment is the default demo. Rev A blocks one clearance and Rev B passes all five.
+ const unit=app(),limits=()=>JSON.parse(unit.run(`JSON.stringify(Proof.envelope(b).map(([k,sign,cap])=>cap-Math.max(...V.map(p=>sign*Math.round(p[k]*1000)))))`))
+ assert.equal(unit.run('scene'),'equipment')
+ assert.match(unit.get('modelName').textContent,/Cooling unit CU-07 · Rev A/)
+ assert.match(unit.get('subtitle').textContent,/Fictional example/)
+ assert.equal(unit.get('advice').textContent,'Right clearance short by 0.35 m.')
+ assert.equal(unit.get('bind').disabled,true)
+ assert.equal(unit.get('fix').hidden,false)
+ assert.deepEqual(limits().map(x=>x<0),[false,true,false,false,false])
+ assert.equal(limits()[1],-350)
+ unit.get('fix').onclick()
+ assert.match(unit.get('modelName').textContent,/Rev B/)
+ assert.match(unit.get('state').textContent,/All five limits met/)
+ assert(limits().every(x=>x>=0))
+ assert.equal(unit.get('bind').disabled,false)
+ assert.equal(unit.get('fix').hidden,true)
+ assert.equal(unit.run('V.length'),24)
+ unit.get('flat').onclick();unit.get('iso').onclick()
+ unit.get('siteDemo').onclick()
+ assert.match(unit.get('advice').textContent,/East setback short by 3 m/)
+ // The brief form keeps the same file format for both presets.
+ for(const name of ['equipment','building']){
+  unit.run(`setBrief('${name}')`)
+  assert.equal(unit.run('draft().ref'),unit.run(`sample('${name}').ref`))
+  assert.equal(unit.run('draft().height'),name==='building'?25000:2800)
+ }
+ // The building example remains available and keeps its original checks.
+ const {get,run}=app('?example=building')
  assert.equal(get('bind').disabled,true)
  assert.match(get('advice').textContent,/East setback short by 3 m/)
  get('fix').onclick()
  assert.equal(get('bind').disabled,false)
  assert.equal(run('V.length'),24)
- const api=run('Proof'),b=run('sample()')
+ const api=run('Proof'),b=run("sample('building')")
  const x=await api.commit([[-16,-9,0],[15,11,25],[0,0,1]],[[0,1,2]])
  const p=await api.issue(x,b)
  assert(await api.review(p,x.id,b))
@@ -33,7 +50,7 @@ function app(){
  await get('bind').onclick()
  await get('prove').onclick()
  assert.equal(get('ready').hidden,false)
- const other=app(),file=data=>[{size:data.length,text:async()=>data}]
+ const other=app()
  other.get('original').files=file(run('JSON.stringify(b)'))
  other.get('proofFile').files=file(run('JSON.stringify(proof)'))
  other.get('expected').value=get('mid').value
