@@ -1,0 +1,98 @@
+{
+ "format": "ProofBIM/fast/v1",
+ "proof_system": "Barretenberg UltraHonk, zero-knowledge flavor, Poseidon2 transcript",
+ "packages": {
+  "@aztec-foundation/bb.js": {
+   "version": "6.0.0",
+   "integrity": "sha512-w+rlVHbSbb1neDeJGMDSbNZCxuD6TeSrN/1lbnVgqhKcVfqdDXdTt2b6RUToCsk7Q2Dmx4oqU5tfBcFY//LQtg=="
+  },
+  "@noir-lang/noir_js": {
+   "version": "1.0.0",
+   "integrity": "sha512-LJKStl4X9MfPc0eAbGHV/AUy5zefil5n0+OVznpd4T9znwNbpAG6KsrcETyREzFEE5vehesCzR0IBOIAIngEaQ=="
+  },
+  "@noir-lang/acvm_js": {
+   "version": "1.0.0",
+   "integrity": "sha512-PmDnDgnq+oKWbUpDbLFXy+c+QRzznUH+mzoojZ4KKVgkQ/AmQZdE1d9JLgsmRnPQfvMifCIKvKpSkBXqO2b91A=="
+  },
+  "@noir-lang/noirc_abi": {
+   "version": "1.0.0",
+   "integrity": "sha512-psK2i0oq1c1QhqgBIl77gJND0X8a5egj6Lloa85FhTt+R+M2QtiOle3jCwg64HSddCjKZe8OwlCDeqaa630RIg=="
+  },
+  "@noir-lang/noir_wasm": {
+   "version": "1.0.0",
+   "integrity": "sha512-8gFTWQha73MdbdEzNCG2g6tkVbnvQVLuM5VCuu/VlDn4w51xHJPocOfhvN1I2BfiCxkFs6AEUqwtq+hnU81DfQ=="
+  },
+  "esbuild": {
+   "version": "0.25.12",
+   "integrity": "sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg=="
+  }
+ },
+ "libraries": {
+  "noir-lang/poseidon": "v0.4.0 (e105cdd5c79c222860d53c5dfdb8fa8012b291c0)"
+ },
+ "setup": "First 65536 points of the Aztec BN254 setup, checked against the hashes pinned in Barretenberg v6.0.0",
+ "circuits": {
+  "box-256": {
+   "slots": 256,
+   "gates": 10731,
+   "rows": 16384,
+   "noir": "1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+   "bytecode_sha256": "577f616300fd61daed1c6553902003ccc377d82f3e4044538ec63cba628e7cae",
+   "vk_sha256": "e08c762b5b446ca74b5a17b7f7d07a07419d7c911bf452f0ec7c1a56d5c43e6e"
+  },
+  "box-2048": {
+   "slots": 2048,
+   "gates": 64607,
+   "rows": 65536,
+   "noir": "1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+   "bytecode_sha256": "293d15aa9e63bafc4449496709290e7d0dccb1249414feb1181545a67dde447b",
+   "vk_sha256": "da2e6a610af55245f5e91af4ccb2b25ca7dedc20773bf2d191531ecc9a8506e9"
+  }
+ },
+ "files": {
+  "barretenberg.wasm.gz": {
+   "bytes": 4060966,
+   "sha256": "41d74f826ebbd2de0f762d307358a5b70bf1d48ea58b2b6700a0c2991581c3be"
+  },
+  "acvm.wasm.gz": {
+   "bytes": 845855,
+   "sha256": "6b5fda0274c88dbd02df8e95255b3aa2b7df750b72e83f050dcb73f1e40ccd14"
+  },
+  "noirc_abi.wasm.gz": {
+   "bytes": 303989,
+   "sha256": "e83bb8ab09139bab018dfbdd61feedba1a5cb043622b7e825a75fc415f818aad"
+  },
+  "box-256.bin": {
+   "bytes": 44550,
+   "sha256": "82c93f3a840b7614e34e85f45da4e90f1e9029a9d18e4181c3c4df859ce687ab"
+  },
+  "box-256.vk": {
+   "bytes": 3680,
+   "sha256": "e08c762b5b446ca74b5a17b7f7d07a07419d7c911bf452f0ec7c1a56d5c43e6e"
+  },
+  "box-2048.bin": {
+   "bytes": 334543,
+   "sha256": "7f28fc16bd800e951f1201fb297bb9d5f1529b28c7a41190165a1eb883b18b1e"
+  },
+  "box-2048.vk": {
+   "bytes": 3680,
+   "sha256": "da2e6a610af55245f5e91af4ccb2b25ca7dedc20773bf2d191531ecc9a8506e9"
+  },
+  "setup-16384.dat": {
+   "bytes": 1048576,
+   "sha256": "424e8de36519d1be0d9c894a203c5fad13038bd05710ffe8a270e2469db438a2"
+  },
+  "setup-65536.dat": {
+   "bytes": 3145728,
+   "sha256": "4d38d1e729b548ad0df1878bf9afec9f2b158e2df67f4876ab4deff39ce440de"
+  },
+  "worker.js": {
+   "bytes": 216096,
+   "sha256": "32943c4556dbe9ea3f5fb119b4544da7eee2488fec50c2d456f9744d8b88c7c4"
+  },
+  "LICENSES.txt": {
+   "bytes": 37994,
+   "sha256": "4108115e737d73dde6d08f463a305ac5fef08185f10bad29cce649d6de507c91"
+  }
+ }
+}

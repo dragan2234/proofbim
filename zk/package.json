@@ -1,0 +1,24 @@
+{
+ "name": "proofbim-fast-proofs",
+ "private": true,
+ "type": "module",
+ "description": "Build steps for the ProofBIM 0.7 proof engine. The output in ../fast is static.",
+ "engines": {
+  "node": ">=24"
+ },
+ "scripts": {
+  "build": "node build.mjs",
+  "test": "node test.mjs",
+  "test:browser": "node test-browser.mjs",
+  "bench": "node bench.mjs"
+ },
+ "devDependencies": {
+  "@aztec-foundation/bb.js": "6.0.0",
+  "@noir-lang/acvm_js": "1.0.0",
+  "@noir-lang/noir_js": "1.0.0",
+  "@noir-lang/noir_wasm": "1.0.0",
+  "@noir-lang/noirc_abi": "1.0.0",
+  "esbuild": "0.25.12",
+  "msgpackr": "1.12.1"
+ }
+}
