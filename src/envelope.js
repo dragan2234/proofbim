@@ -2,7 +2,7 @@
 // All lengths are whole millimetres. The worker in fast/ does the calculation.
 const Envelope=(()=>{
 JOBS_JS
- const kind='ProofBIM/envelope/v1',proofKind='ProofBIM/envelope-proof/v1',circuits={'envelope-256':256,'envelope-2048':2048}
+ const kind='ProofBIM/envelope/v1',proofKind='ProofBIM/envelope-proof/v1',openingKind='ProofBIM/envelope-opening/v1',circuits={'envelope-256':256,'envelope-2048':2048}
  const max=2048,maxBoxes=6,maxSide=20000,reach=100000
  const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k))
  const point=p=>Array.isArray(p)&&p.length===3&&p.every(v=>Number.isInteger(v)&&Math.abs(v)<=reach)
@@ -100,5 +100,49 @@ JOBS_JS
   })
   return rows.join('\n')+'\n'
  }
- return {kind,boxes,read,split,register,issue,review,obj,stop,status,whole,within,max,maxBoxes}
+ // Plain check of the public envelope against the customer's bay. It uses no proof and says
+ // nothing about the private model. The origin is the centre of the bay at floor level.
+ const bayFields=['width','depth','height','left','right','front','rear']
+ function bay(x){
+  check(exact(x,bayFields)&&bayFields.every(k=>Number.isInteger(x[k])&&x[k]>=0&&x[k]<=500000),'Enter all seven bay values in whole millimetres, up to 500 m')
+  check(x.width>0&&x.depth>0&&x.height>0,'The bay width, depth and height must be greater than zero')
+  check(x.left+x.right<x.width&&x.front+x.rear<x.depth,'The clearances leave no room in the bay')
+  return x
+ }
+ function space(e,x){
+  const {boxes:list}=read(e),b=bay(x),low=k=>Math.min(...list.map(r=>r.min[k])),high=k=>Math.max(...list.map(r=>r.max[k]))
+  const gap=(name,value,need)=>({name,value,need,ok:value>=need})
+  return [{name:'Height',value:high(2),need:b.height,most:true,ok:high(2)<=b.height},{name:'Above the floor',value:low(2),need:0,ok:low(2)>=0},
+   gap('Left',b.width/2+low(0),b.left),gap('Right',b.width/2-high(0),b.right),gap('Front',b.depth/2+low(1),b.front),gap('Rear',b.depth/2-high(1),b.rear)]
+ }
+ // The opening file holds the private randomness behind one model ID and the boxes that split the
+ // model. With the same OBJ it reproduces that ID. Nothing in it is taken as proof of a match.
+ const opening=(m,e)=>({format:openingKind,id:m.id,circuit:'envelope-'+m.slots,vertices:m.points.length,salt:m.salt,boxes:boxes(e.boxes)})
+ function readOpening(o){
+  const need=(ok,why)=>check(ok,'Invalid opening file: '+why)
+  need(o&&typeof o==='object'&&!Array.isArray(o),'expected a ProofBIM envelope opening')
+  need(!/^ProofBIM\/opening/.test(o.format),'it is from an earlier ProofBIM check. Use the earlier workspaces')
+  need(o.format===openingKind,'unknown format')
+  need(exact(o,['format','id','circuit','vertices','salt','boxes']),'unexpected or missing fields')
+  need(identity(o.id),'model ID')
+  need(typeof o.circuit==='string'&&Object.hasOwn(circuits,o.circuit),'unknown circuit')
+  need(Number.isInteger(o.vertices)&&o.vertices>=3&&o.vertices<=circuits[o.circuit],'vertex count')
+  need(typeof o.salt==='string'&&/^[0-9a-f]{62}$/.test(o.salt),'salt')
+  try{boxes(o.boxes)}catch(e){need(false,'boxes. '+e.message.slice(0,-1))}
+  return o
+ }
+ // Splits the delivered model again, confirms that no triangle uses two parts, and compares the
+ // recomputed ID with the agreed one. A wrong box list in the file can only cause a mismatch.
+ async function handover(V,F,o,id,tell){
+  const secret=readOpening(o);agreed(id)
+  const r=split(V,F,secret.boxes),result={match:false,id:null,single:false,expected:secret.vertices,hint:secret.id===id?null:secret.id,rejected:r.rejected.length,outside:r.outside.length,vertices:r.ok?r.part.points.length:null}
+  if(!r.ok)return {...result,why:'split'}
+  if(!whole(r.part))return {...result,why:'split'}
+  result.single=true
+  // The vertex count is part of the ID, so a different count can't match.
+  if(r.part.points.length!==secret.vertices)return {...result,why:'count'}
+  const again=await run('handover','identify',{...await shape(r.part),slots:circuits[secret.circuit],salt:secret.salt},tell)
+  return {...result,id:again.id,match:again.id===id,why:again.id===id?null:'id'}
+ }
+ return {kind,boxes,read,split,register,issue,review,obj,bayFields,bay,space,opening,handover,stop,status,whole,within,max,maxBoxes}
 })();

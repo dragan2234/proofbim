@@ -57,13 +57,14 @@ $('openEnvelope').onchange=async()=>{
 $('saveEnvelope').onclick=()=>env&&save('Envelope-'+env.request.slice(0,8)+'.json',env)
 $('saveBoxes').onclick=()=>env&&save('Envelope-'+env.request.slice(0,8)+'.obj',Envelope.obj(env))
 // 02 Private model. Nothing from this step is shown in the customer check.
-let V=[],F=[],fit=null,filename='',flat=false,loading=0,job=0,checkJob=0,model=null,proof=null
+let V=[],F=[],fit=null,filename='',flat=false,loading=0,job=0,checkJob=0,handoverJob=0,model=null,proof=null,opened=false
 const track=(...x)=>tracker(Envelope.status,...x)
 const usable=()=>!!(env&&fit?.ok&&fit.part.points.length<=Envelope.max)
 function invalidate(){
- job++;Envelope.stop('supplier');model=proof=null
+ job++;Envelope.stop('supplier');model=proof=null;opened=false
  for(const k of ['bound','ready','progress','cancel'])$(k).hidden=true
- $('mid').value='';$('bind').hidden=false;$('bind').disabled=!usable();$('prove').disabled=false;text('copy','Copy ID');note('info')
+ $('mid').value='';$('bind').hidden=false;$('bind').disabled=!usable();$('prove').disabled=true;text('copy','Copy ID');note('info');note('openingState')
+ $('skip').checked=false;$('skipRow').hidden=false
 }
 function visualize(){
  press('iso',!flat);press('flat',flat);$('modelCanvas').hidden=!env||!fit
@@ -114,15 +115,24 @@ $('bind').onclick=async()=>{
  finally{run.end();if(t===job)$('progress').hidden=$('cancel').hidden=true}
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(model.id);text('copy','Copied ✓')}catch{$('mid').select()}}
-$('cancel').onclick=()=>{job++;Envelope.stop('supplier');$('progress').hidden=$('cancel').hidden=true;$('bind').disabled=!usable();$('prove').disabled=false;note('info','Cancelled.')}
+// Proving starts only after the opening file is downloaded or explicitly skipped.
+const allowProof=()=>{$('prove').disabled=!(model&&(opened||$('skip').checked))}
+$('saveOpening').onclick=()=>{
+ if(!model||!env)return
+ save('PRIVATE-opening-'+model.id.slice(0,12)+'.json',Envelope.opening(model,env))
+ opened=true;$('skip').checked=false;$('skipRow').hidden=true;allowProof()
+ note('openingState','Download started. Check that the file is saved, then store it with the original OBJ.','good')
+}
+$('skip').onchange=()=>{allowProof();note('openingState',$('skip').checked?'Without the opening file, this ID can never be checked at handover.':'','error')}
+$('cancel').onclick=()=>{job++;Envelope.stop('supplier');$('progress').hidden=$('cancel').hidden=true;$('bind').disabled=!usable();allowProof();note('info','Cancelled.')}
 $('prove').onclick=async()=>{
- if(!model||!usable()||$('prove').disabled)return
+ if(!model||!usable()||!(opened||$('skip').checked))return
  const t=++job,run=track('info','progress');$('ready').hidden=true;proof=null;$('prove').disabled=true;$('progress').hidden=$('cancel').hidden=false
  try{
   const {file,ms}=await Envelope.issue(model,env,run.tell);if(t!==job)return
   proof=file;$('ready').hidden=false;note('info','Proof generated in '+(ms/1000).toFixed(2)+' s · '+Math.ceil(JSON.stringify(proof).length/1024)+' KiB.','good')
  }catch(e){if(t===job)note('info','Unable to generate proof. '+(e.message||'Check the model and envelope.'),'error')}
- finally{run.end();if(t===job){$('prove').disabled=false;$('progress').hidden=$('cancel').hidden=true}}
+ finally{run.end();if(t===job){allowProof();$('progress').hidden=$('cancel').hidden=true}}
 }
 $('save').onclick=()=>proof&&save('Proof-'+model.id.slice(0,12)+'.json',proof)
 // 03 Customer check. It draws and reads only the envelope file, never the model above.
@@ -130,10 +140,32 @@ let given=null,opening=0
 const waiting=$('receipt').innerHTML
 function clearResult(){checkJob++;Envelope.stop('verify');$('receipt').innerHTML=waiting;$('print').hidden=$('verifyCancel').hidden=true;$('verifyBtn').disabled=false;note('message')}
 function showEnvelope(e){
- given=e;$('checkCanvas').hidden=!e;text('envelopeName',e?e.ref:'No envelope yet')
- text('envelopeText',e?many(e.boxes.length,'box','boxes')+' · '+overall(e.boxes)+' overall · Request '+e.request:'Load the envelope JSON to see it here.');drawGiven()
+ given=e;$('checkCanvas').hidden=$('givenBoxes').hidden=!e;text('envelopeName',e?e.ref:'No envelope yet')
+ text('envelopeText',e?many(e.boxes.length,'box','boxes')+' · '+overall(e.boxes)+' overall · Request '+e.request:'Load the envelope JSON to see it here.');checkSpace()
 }
-function drawGiven(){if(given)drawEnvelope($('checkCanvas'),{boxes:given.boxes})}
+// The bay comparison is plain arithmetic on public numbers. It never touches the proof result.
+const exampleBay={width:4800,depth:3600,height:2800,left:600,right:900,front:1200,rear:800},bayInput=k=>$('bay-'+k)
+const sides=['Left','Right','Front','Rear']
+let room=null,hits=[]
+function checkSpace(){
+ const el=$('spaceResult'),typed=Envelope.bayFields.map(k=>String(bayInput(k).value??'').trim()),empty=typed.every(t=>t==='')
+ const say=(title,words,cls='')=>{el.innerHTML='';el.append(make('h3',{textContent:title,className:cls}),make('p',{textContent:words}))}
+ room=null;hits=[]
+ if(empty||!given)say('Space not checked yet',empty?'Enter your bay to compare it with the public envelope.':'Load the envelope to compare it with your bay.')
+ else try{
+  room=Envelope.bay(Object.fromEntries(Envelope.bayFields.map((k,i)=>[k,typed[i]===''?NaN:Number(typed[i])])))
+  const rows=Envelope.space(given,room),bad=rows.filter(r=>!r.ok);hits=bad.map(r=>r.name)
+  el.innerHTML='';el.append(make('h2',{className:bad.length?'fail':'',textContent:bad.length?'× Envelope does not fit your bay':'✓ Envelope fits your bay'}))
+  for(const r of rows)metric(el,(sides.includes(r.name)?r.name+' clearance':r.name)+(r.most?' ≤ ':' ≥ ')+mm(r.need),(r.ok?'✓ ':'× ')+mm(r.value),r.ok?'':'fail')
+  el.append(make('p',{className:'muted',textContent:'Compares the public envelope only. It says nothing about the private model. That is result 1.'}))
+ }catch(e){say('Space not checked',e.message,'fail')}
+ drawGiven()
+}
+function drawGiven(){if(given)drawEnvelope($('checkCanvas'),{boxes:given.boxes,bay:room,hits})}
+const fillBay=x=>{for(const k of Envelope.bayFields)bayInput(k).value=x?String(x[k]):'';checkSpace()}
+$('bayForm').oninput=checkSpace;$('bayForm').onsubmit=e=>e.preventDefault()
+$('demoBay').onclick=()=>fillBay(exampleBay);$('clearBay').onclick=()=>fillBay(null)
+$('givenBoxes').onclick=()=>given&&save('Envelope-'+given.request.slice(0,8)+'.obj',Envelope.obj(given))
 $('reviewForm').oninput=clearResult
 $('original').onchange=async()=>{
  const t=++opening;clearResult();showEnvelope(null);const file=$('original').files[0];if(!file)return
@@ -165,13 +197,62 @@ async function verify(trial){
 $('reviewForm').onsubmit=e=>{e.preventDefault();return verify()}
 $('preview').onclick=()=>{if(!proof)return;opening++;$('reviewForm').reset();const trial={envelope:env,id:model.id,proof};location.hash='check';return verify(trial)}
 $('print').onclick=()=>window.print()
-const titles={envelope:'Share the envelope',model:'Check the private model',check:'Check what you received'}
+// 04 Handover: split the delivered OBJ again and recompute the agreed ID.
+const emptyHandover=$('handoverReceipt').innerHTML
+function clearHandover(){
+ handoverJob++;Envelope.stop('handover');$('handoverReceipt').innerHTML=emptyHandover;$('handoverPrint').hidden=true;$('handoverBtn').disabled=false;note('handoverMessage')
+ $('trialSame').disabled=$('trialMoved').disabled=!model
+ text('trialText',model?'Uses the model and opening from step 02.':'Create a model ID in step 02 first. Then you can test a match and a mismatch here.')
+}
+$('handoverForm').oninput=clearHandover;$('handoverClear').onclick=()=>{$('handoverForm').reset();clearHandover()}
+async function checkHandover(trial){
+ clearHandover();const t=handoverJob
+ $('handoverBtn').disabled=true;note('handoverMessage','Recomputing the model ID…')
+ await new Promise(done=>setTimeout(done,20)) // Let the message appear first.
+ try{
+  let points,faces,secret,id,source
+  if(trial){
+   points=V.map(p=>[...p]);faces=F;id=model.id;secret=JSON.parse(JSON.stringify(Envelope.opening(model,env)))
+   if(trial==='moved')points[points.length-1][2]-=.001
+   source=[['Delivered model','Same-session test'+(trial==='moved'?' · last vertex lowered by 1 mm':'')]]
+  }else{
+   const file=$('delivered').files[0],scale=$('deliveredUnit').value,axis=$('deliveredUp').value
+   id=String($('agreed').value).trim()
+   if(!file)throw Error('Select the delivered OBJ.')
+   if(file.size>12000000)throw Error('OBJ exceeds 12 MB.')
+   try{secret=await json($('openingFile').files[0],65536)}catch{throw Error('Invalid opening file: not a readable ProofBIM JSON.')}
+   ;[points,faces]=parseOBJ(await file.text(),Number(scale),axis)
+   source=[['Delivered model',file.name],['Units',units[scale]],['Up axis',axis],['OBJ SHA-256',await sha256(file)]]
+  }
+  const result=await Envelope.handover(points,faces,secret,id,(...x)=>{if(t===handoverJob)note('handoverMessage',Envelope.status(...x)[0])})
+  if(t===handoverJob)showHandover(result,id,faces,source,trial)
+ }catch(e){if(t===handoverJob)note('handoverMessage','No result. '+(e.message||'Check the inputs.'),'error')}
+ finally{if(t===handoverJob)$('handoverBtn').disabled=false}
+}
+function showHandover(r,id,faces,source,trial){
+ const el=$('handoverReceipt'),code=(k,v)=>{const x=make('code',{textContent:k+' · '+v});x.style.marginTop='12px';el.append(x)}
+ el.innerHTML='';el.append(make('h2',{className:r.match?'':'fail',textContent:r.match?'✓ Match':'× Mismatch'}),make('p',{textContent:(trial?'Same-session test, not an independent check. ':'')+(r.match?'The delivered model reproduces the agreed model ID.':'The delivered model does not reproduce the agreed model ID.')}))
+ for(const [k,v] of source)if(!k.includes('SHA'))metric(el,k,v)
+ metric(el,'Vertices after copying',r.vertices===null?'Not counted':r.vertices+(r.vertices===r.expected?'':' · opening file expects '+r.expected),r.vertices===r.expected?'':'fail')
+ metric(el,'Triangles in one part',(faces.length-r.rejected)+' of '+faces.length,r.single?'':'fail')
+ code('Agreed model ID',id);code('Recomputed model ID',r.id||(r.why==='count'?'Not computed because the vertex count differs':'Not computed because the model does not fit the boxes'))
+ if(r.hint)code('The opening file names another model ID',r.hint)
+ for(const [k,v] of source)if(k.includes('SHA'))code(k,v)
+ code('Local check time (UTC)',new Date().toISOString())
+ if(!r.match)el.append(make('p',{className:'note error',textContent:r.hint?'The opening file belongs to a different model ID. Ask for the file saved with the agreed ID.':(r.why==='split'?'Some of the model does not fit in any single box. ':'')+'Possible causes: a vertex or face changed, the wrong units or up axis, a different OBJ export, or the wrong opening file.'}))
+ el.append(make('p',{className:'muted',textContent:'Experimental, unaudited check. Coordinates are compared after rounding to millimetres. A match does not prove that the physical unit was built to this model, or that the model is complete. This printout is unsigned.'}))
+ note('handoverMessage',r.match?'The IDs match.':'The model does not match.',r.match?'good':'error');$('handoverPrint').hidden=false
+}
+$('handoverForm').onsubmit=e=>{e.preventDefault();return checkHandover()}
+$('trialSame').onclick=()=>model&&checkHandover('same');$('trialMoved').onclick=()=>model&&checkHandover('moved')
+$('handoverPrint').onclick=()=>window.print()
+const titles={envelope:'Share the envelope',model:'Check the private model',check:'Check what you received',handover:'Check the delivered model'}
 function route(){
  const pages=Object.keys(titles),current=pages.includes(location.hash.slice(1))?location.hash.slice(1):pages[0]
  for(const id of pages)$(id).hidden=id!==current
  for(const link of document.querySelectorAll('.tabs a'))link.toggleAttribute('aria-current',link.hash==='#'+current)
- text('heading',titles[current]);redraw();window.scrollTo(0,0)
+ text('heading',titles[current]);if(current!=='check')clearResult();clearHandover();redraw();window.scrollTo(0,0)
 }
 function redraw(){if(!$('envelope').hidden)drawBoxes();if(!$('model').hidden)visualize();if(!$('check').hidden)drawGiven()}
 window.onhashchange=route;window.onresize=redraw
-useEnvelope(sample());route()
+checkSpace();useEnvelope(sample());route()
